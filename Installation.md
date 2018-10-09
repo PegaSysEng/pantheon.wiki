@@ -34,7 +34,7 @@
 Clone the **ConsenSys/pantheon** repo to your home directory (`/home/<user>`). When Git prompts you for your username and password, enter the PAT as the password. For example:
 
 ```
-$ git clone --recursive https://github.com/ConsenSys/pantheon.git
+$ git clone --recursive https://github.com/PegaSysEng/pantheon.git
 Cloning into 'pantheon'...
 Username: <username>
 Password: <personal-access-token>
@@ -74,7 +74,7 @@ In Git bash, go to your working directory for repositories. Clone the **ConsenSy
 
 When you invoke `git clone`, Git will prompt you for your username and password. Enter the PAT instead of your password. The command and response should look like the following:
 ```
-$ git clone --recursive https://github.com/ConsenSys/pantheon
+$ git clone --recursive https://github.com/PegaSysEng/pantheon
 Cloning into 'pantheon'...
 Username: <username>
 Password: <personal-access-token>
