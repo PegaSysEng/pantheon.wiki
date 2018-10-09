@@ -12,7 +12,7 @@
 
 ### Transactions
 
-Signed transactions can be sent using the [`eth_sendRawTransaction`](https://github.com/ConsenSys/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
+Signed transactions can be sent using the [`eth_sendRawTransaction`](JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
 
 **To avoid exposing your private keys, create signed transactions offline.**  
 
