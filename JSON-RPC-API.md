@@ -24,7 +24,7 @@ RPC is the remote procedure call protocol (RFC 1831), which is stateless and tra
 
 In this reference, the placeholder
 `<JSON-RPC-http-endpoint:port>` and `<JSON-RPC-ws-endpoint:port>` means an endpoint (IP address and port) of the JSON-RPC service of a Pantheon node respectively for http endpoint and for WebSocket endpoint.
-To activate JSON-RPC using http or WebSocket, see [--rpc-listen and --ws-listen options in the CLI documentation](https://github.com/ConsenSys/pantheon/wiki/Pantheon-CLI-Syntax).
+To activate JSON-RPC using http or WebSocket, see [--rpc-listen and --ws-listen options in the CLI documentation](Pantheon-CLI-Syntax).
 
 The transport attributes are:
 * HTTP: Listens by default on port 8545
@@ -753,7 +753,7 @@ ________________________________________
 
 Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract. 
 
-To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/ConsenSys/pantheon/wiki/Using-Pantheon#transactions).  
+To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](Using-Pantheon#transactions).  
 
 **Note: Pantheon does not implement `eth_sendTransaction` because sending unsigned transaction data can potentially be insecure.**  
 
