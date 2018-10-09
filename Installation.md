@@ -40,6 +40,12 @@ Username: <username>
 Password: <personal-access-token>
 ```
 
+Obtain required submodules:
+
+```bash
+$ git submodule update --init --recursive --progress
+
+```
 
 #### Build Pantheon
 
