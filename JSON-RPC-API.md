@@ -1,0 +1,1454 @@
+## Contents
+
+- [Pantheon JSON-RPC API](#json-rpc-api)
+- [Using the Pantheon JSON-RPC API](#using-the-pantheon-json-rpc-api)
+  - [Endpoint Address and Port](#endpoint-address-and-port)
+  - [HTTP and WebSocket Requests](#http-and-websocket-requests)
+  - [Default Block Parameter](#default-block-parameter)
+  - [JSON-RPC Methods](#json-rpc-methods)
+- [JSON-RPC API Reference](#json-rpc-api-reference)
+
+
+## Pantheon JSON-RPC API
+
+**[*This content is preliminary and will be published pending tech review for the Pantheon Alpha release.*]**
+
+The Pantheon JSON-RPC API uses the [JSON](http://json.org/) (RFC 4627) data format, which can represent objects and data fields as collections of name/value pairs, in a relatively readable, hierarchical form. Values have specific data types such as QUANTITIES (decimal integers, hexadecimal numbers, strings) and UNFORMATTED DATA (byte arrays, account addresses, hashes, and bytecode arrays).
+
+RPC is the remote procedure call protocol (RFC 1831), which is stateless and transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments.
+
+
+## Using the Pantheon JSON-RPC API
+
+### Endpoint Address and Port
+
+In this reference, the placeholder
+`<JSON-RPC-http-endpoint:port>` and `<JSON-RPC-ws-endpoint:port>` means an endpoint (IP address and port) of the JSON-RPC service of a Pantheon node respectively for http endpoint and for WebSocket endpoint.
+To activate JSON-RPC using http or WebSocket, see [--rpc-listen and --ws-listen options in the CLI documentation](https://github.com/ConsenSys/pantheon/wiki/Pantheon-CLI-Syntax).
+
+The transport attributes are:
+* HTTP: Listens by default on port 8545
+* WebSockets: Listens by default on port 8546
+* IPC Socket: Listens by default on $BASE/jsonrpc.ipc
+
+
+### HTTP and WebSocket Requests
+
+#### HTTP
+
+To make RPC over HTTP requests, you can use the `curl` tool, available in many systems using [curl source code or pre-compiled packages](https://curl.haxx.se/download.html).
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}' <JSON-RPC-http-endpoint:port>
+```
+
+#### WebSockets
+
+To make requests over WebSockets, this reference uses [wscat](https://github.com/websockets/wscat), a Node.js based command-line tool.
+
+First connect to the WebSockets server using `wscat` (you only need to connect once per session):
+
+```bash
+wscat -c ws://<JSON-RPC-ws-endpoint:port>
+```
+
+After the connection is established, the terminal will display a '>' prompt. Send individual requests as a JSON data package at each prompt:
+
+```json
+{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}
+```
+
+
+### Default Block Parameter
+
+When you make requests that affect the state of the blockchain, the last default block parameter determines the height of the block. Several methods, such as [eth_getStorageAt](#eth_getstorageat), have a default block parameter.
+
+The default block parameter can have the following values:
+* `blockNumber` : *QUANTITY* - Hexadecimal integer representing the 0-based index position of the block within the blockchain.
+* `earliest` : *TAG* - The earliest (genesis) block. 0 represents the genesis block.
+* `latest` : *TAG* - The latest mined block.
+* `pending` : *TAG* - The pending block (index of the next block to be mined).
+
+
+## JSON-RPC Methods
+
+**[*Note for Alpha release: The following lists only the Pantheon JSON-RPC API commands that are currently fully or partially implemented.*]**
+
+The following lists the Pantheon JSON-RPC API commands:
+
+#### web3 Methods
+
+* [web3_clientVersion](#web3_clientversion)
+* [web3_sha3](#web3_sha3)
+
+#### net Methods
+
+* [net_version](#net_version)
+* [net_listening](#net_listening)
+* [net_peerCount](#net_peercount)
+
+#### eth Methods
+
+* [eth_syncing](#eth_syncing)
+* [eth_coinbase](#eth_coinbase)
+* [eth_mining](#eth_mining)
+* [eth_gasPrice](#eth_gasprice)
+* [eth_accounts](#eth_accounts)
+* [eth_blockNumber](#eth_blocknumber)
+* [eth_getBalance](#eth_getbalance)
+* [eth_getStorageAt](#eth_getstorageat)
+* [eth_getTransactionCount](#eth_gettransactioncount)
+* [eth_getBlockTransactionCountByHash](#eth_getblocktransactioncountbyhash)
+* [eth_getBlockTransactionCountByNumber](#eth_getblocktransactioncountbynumber)
+* [eth_getUncleCountByBlockHash](#eth_getUncleCountbyblockhash)
+* [eth_getUncleCountByBlockNumber](#eth_getunclecountbyblocknumber)
+* [eth_getCode](#eth_getcode)
+* [eth_sendRawTransaction](#eth_sendrawtransaction)
+* [eth_call](#eth_call)
+* [eth_estimateGas](#eth_estimateGas)
+* [eth_getBlockByHash](#eth_getblockbyhash)
+* [eth_getBlockByNumber](#eth_getblockbynumber)
+* [eth_getTransactionByHash](#eth_gettransactionbyhash)
+* [eth_getTransactionByBlockHashAndIndex](#eth_gettransactionbyblockhashandindex)
+* [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex)
+* [eth_getTransactionReceipt](#eth_gettransactionreceipt)
+* [eth_newFilter](#eth_newfilter)
+* [eth_newBlockFilter](#eth_newblockfilter)
+* [eth_newPendingTransactionFilter](#eth_newpendingtransactionfilter)
+* [eth_uninstallFilter](#eth_uninstallfilter)
+* [eth_getFilterChanges](#eth_getfilterchanges)
+* [eth_getFilterLogs](#eth_getfilterlogs)
+* [eth_getLogs](#eth_getlogs)
+
+
+________________________________________
+## JSON-RPC API Reference
+
+________________________________________
+#### web3_clientVersion
+
+Returns the current client version.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *string* - The current client version.
+
+##### Request Data
+
+```json
+{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}
+```
+
+For an explanation of how to make an HTTP or WebSockets request using this data, see [HTTP and WebSocket Requests](#http-and-websocket-requests).
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "pantheon/1.0.0-SNAPSHOT"
+}
+```
+
+
+________________________________________
+#### web3_sha3
+
+Returns a [SHA3](https://en.wikipedia.org/wiki/SHA-3) hash of the specified data. The result value is a [Keccak-256](https://keccak.team/keccak.html) hash, not the standardized SHA3-256.
+
+##### Parameters
+
+`DATA` - The data to convert to a SHA3 hash.
+
+##### Returns
+
+`result` (*DATA*) - The SHA3 result of the input data.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"web3_sha3","params":["0x68656c6c6f20776f726c00"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x5e39a0a66544c0668bde22d61c47a8710000ece931f13b84d3b2feb44ec96d3f"
+}
+```
+
+
+________________________________________
+#### net_version
+
+Returns the current network ID.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *string* - The current network ID.
+- `1` - Ethereum Mainnet
+- `2` - Morden Testnet  (deprecated)
+- `3` - Ropsten Testnet
+- `4` - Rinkeby Testnet
+- `42` - Kovan Testnet
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_version","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+Mainnet:
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 51,
+  "result" : "1"
+}
+```
+
+Ropsten:
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "3"
+}
+```
+
+
+________________________________________
+#### net_listening
+
+Indicates whether the client is actively listening for network connections.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` (*BOOLEAN*) - `true` if the client is actively listening for network connections; otherwise false.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : true
+}
+```
+
+
+________________________________________
+#### net_peerCount
+
+Returns the number of peers currently connected to the client.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *integer* - The number of connected peers in hexadecimal.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x5"
+}
+```
+
+________________________________________
+#### eth_syncing
+
+Returns an object with data about the sync status, or FALSE if not syncing.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *Object|Boolean* - An object with sync status data or FALSE, when not syncing:
+* `startingBlock` : *QUANTITY* - The block at which the import started (will only be reset, after the sync reached his head).
+* `currentBlock` : *QUANTITY* - The current block, same as [eth_blockNumber](#eth_blockNumber).
+* `highestBlock`: *QUANTITY* - The estimated highest block.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":51}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 51,
+  "result" : {
+    "startingBlock" : "0x1d4bff",
+    "currentBlock" : "0x1d4bff",
+    "highestBlock" : "0x0"
+  }
+```
+
+
+________________________________________
+#### eth_coinbase
+
+Returns the client coinbase address.
+
+To set a coinbase address, call the pantheon CLI with the `--miner-coinbase` option set to a valid Ethereum account address. You can get the Ethereum account address from a client such as MetaMask or Etherscan. For example:
+
+```bash
+bin/pantheon --genesis=/home/donn/pantheon/ethereum/core/src/main/resources/ropsten.json --miner-coinbase="0xDD37f65dB31c107F773E82a4F85C693058fEf7a9" --dev-mode=true --rpc-enabled
+```
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` (*DATA, 20 bytes*) - The current coinbase address.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_coinbase","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0xdd37f65db31c107f773e82a4f85c693058fef7a9"
+}
+```
+
+##### Errors
+
+If you have not specified a coinbase, you will receive this message:
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "error" : {
+    "code" : -32000,
+    "message" : "Coinbase must be explicitly specified"
+  }
+}
+```
+
+________________________________________
+#### eth_mining
+
+Indicates whether the client is actively mining new blocks.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` (*BOOLEAN*) - `true` if the client is actively mining new blocks; otherwise `false`.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_mining","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : true
+}
+```
+
+
+________________________________________
+#### eth_gasPrice
+
+Returns the current gas unit price in wei.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` (*QUANTITY*) - Integer value representing the current gas unit price in wei.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_gasPrice","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x3e8"
+}
+```
+
+
+________________________________________
+#### eth_accounts
+
+Returns a list of account addresses that the client owns.
+
+**NOTE:** This method returns an empty object; this is the correct behavior, not a malfunction, and simply reflects the current state of mainnet.
+
+<pre><DEVELOPMENT NOTE: The Bunyip team spreadsheet indicates that this method returns an empty object; this is not a malfunction, but simply reflects the current state of mainnet. Technically this is correct behavior, but it will change when we have the complete implementation after we start doing key management.></pre>
+
+##### Parameters
+
+None
+
+##### Returns
+
+`Array of DATA` : A list of 20-byte account addresses that the client owns.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_accounts","params":[],"id":53}'  <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : [ ]
+}
+```
+
+________________________________________
+#### eth_blockNumber
+
+Returns the index of the current block the client is processing.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *QUANTITY* - Hexadecimal integer representing the 0-based index of the block that the client is currently processing.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":51}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 51,
+  "result" : "0x2377"
+}
+```
+
+
+________________________________________
+#### eth_getBalance
+
+Returns the account balance of the specified address.
+
+##### Parameters
+
+`DATA` - 20-byte account address from which to retrieve the balance.
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *QUANTITY* - Integer value of the current balance in wei.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0xdd37f65db31c107f773e82a4f85c693058fef7a9", "latest"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x0"
+}
+```
+
+
+________________________________________
+#### eth_getStorageAt
+
+Returns the value of a storage position at a specified address.
+
+##### Parameters
+
+`DATA` - A 20-byte storage address.
+
+`QUANTITY` - Integer index of the storage position.
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *DATA* - The value at the specified storage position.
+
+##### Request
+
+Calculating the correct position depends on the storage you want to retrieve.
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method": "eth_getStorageAt","params": ["0x‭3B3F3E‬","0x0","latest"],"id": 53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x0000000000000000000000000000000000000000000000000000000000000000"
+}
+```
+
+
+________________________________________
+#### eth_getTransactionCount
+
+Returns the number of transactions sent from a specified address.
+
+##### Parameters
+
+`DATA` - A 20-byte account address.
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *QUANTITY* - Integer representing the number of transactions sent from the specified address.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionCount","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f","latest"],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x1"
+}
+```
+
+________________________________________
+#### eth_getBlockTransactionCountByHash
+
+Returns the number of transactions in the block matching the given block hash.
+
+##### Parameters
+
+`DATA` - A 32-byte block hash.
+
+##### Returns
+
+`result` : *QUANTITY* - Integer representing the number of transactions in the specified block.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBlockTransactionCountByHash","params":["0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : null
+}
+```
+
+
+________________________________________
+#### eth_getBlockTransactionCountByNumber
+
+Returns the number of transactions in a block matching the specified block number.
+
+##### Parameters
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *QUANTITY* - Integer representing the number of transactions in the specified block.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBlockTransactionCountByNumber","params":["0xe8"],"id":51}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 51,
+  "result" : "0x8"
+}
+```
+
+
+________________________________________
+#### eth_getUncleCountByBlockHash
+
+Returns the number of uncles in a block from a block matching the given block hash.
+
+##### Parameters
+
+`DATA` - A 32-byte block hash.
+
+##### Returns
+
+`result` : *QUANTITY* - Integer representing the number of uncles in the specified block.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getUncleCountByBlockHash","params":["0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : null
+}
+```
+
+
+________________________________________
+#### eth_getUncleCountByBlockNumber
+
+Returns the number of uncles in a block matching the specified block number.
+
+##### Parameters
+
+`QUANTITY|TAG` - Integer representing either the 0-based index of the block within the blockchain, or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *QUANTITY* - Integer representing the number of uncles in the specified block.
+
+##### Request
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getUncleCountByBlockNumber","params":["0xe8"],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : "0x1"
+}
+```
+
+
+________________________________________
+#### eth_getCode
+
+Returns the code of the smart contract at the specified address. Compiled smart contract code is stored as a hexadecimal value. 
+
+##### Parameters
+
+`DATA` - 20-byte contract address.
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` : *DATA* - Code stored at the specified address.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getCode","params":["0xa50a51c09a5c451c52bb714527e1974b686d8e77", "latest"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 53,
+    "result": "0x60806040526004361060485763ffffffff7c01000000000000000000000000000000000000000000000000000000006000350416633fa4f2458114604d57806355241077146071575b600080fd5b348015605857600080fd5b50605f6088565b60408051918252519081900360200190f35b348015607c57600080fd5b506086600435608e565b005b60005481565b60008190556040805182815290517f199cd93e851e4c78c437891155e2112093f8f15394aa89dab09e38d6ca0727879181900360200190a1505600a165627a7a723058209d8929142720a69bde2ab3bfa2da6217674b984899b62753979743c0470a2ea70029"
+}
+```
+
+
+________________________________________
+#### eth_sendRawTransaction
+
+Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract. 
+
+To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/ConsenSys/pantheon/wiki/Using-Pantheon#transactions).  
+
+**Note: Pantheon does not implement `eth_sendTransaction` because sending unsigned transaction data can potentially be insecure.**  
+
+##### Parameters
+
+`DATA` - Signed transaction data; for example:
+
+```json
+params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
+```
+
+
+##### Returns
+
+`result` : `DATA` - 32-byte transaction hash, or zero hash if the transaction is not yet available.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+}
+```
+
+
+________________________________________
+#### eth_call
+
+Executes a new message call immediately without creating a transaction on the block chain.
+
+##### Parameters
+
+*OBJECT* - The transaction call object.
+* `from` : *DATA*, 20 bytes - (optional) The address the transaction is sent from.
+* `to` : *DATA*, 20 bytes - The address the transaction is directed to.
+* `gas` : *QUANTITY* - (optional) Integer representing the gas provided for the transaction execution. eth_call consumes zero gas, but this parameter may be needed by some executions.
+* `gasPrice` : *QUANTITY* - (optional) Integer representing the gasPrice used for each paid gas.
+* `value` : *QUANTITY* - (optional) Integer representing the value sent with this transaction.
+* `data` : *DATA* - (optional) Hash of the method signature and encoded parameters. For details see Ethereum Contract ABI.
+
+*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` (*DATA*) - The return value of the executed contract.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "error" : {
+    "code" : -32602,
+    "message" : "Invalid params"
+  }
+}
+```
+
+
+________________________________________
+#### eth_estimateGas
+
+Generates and returns an estimate of how much gas is necessary to allow the transaction to complete. (Per Etherscan: gas price * gas used.) The transaction is added to the blockchain. The estimate may be significantly more than the amount of gas actually used by the transaction for reasons including EVM mechanics and node performance.
+
+##### Parameters
+
+> **NOTE:** Parameters are the same as the eth_call parameters, except that all properties are optional. If you do not specify a `gas` limit, Pantheon uses the gas limit from the pending block as an upper bound. As a result, the returned estimate might not be enough to execute the call or transaction when the amount of gas is higher than the pending block's gas limit.
+
+*OBJECT* - The transaction call object.
+* `from` : *DATA*, 20 bytes - (optional) The address the transaction is sent from.
+* `to` : *DATA*, 20 bytes - (optional) The address the transaction is directed to.
+* `gas` : *QUANTITY* - (optional) Integer representing the gas provided for the transaction execution. eth_call consumes zero gas, but this parameter may be needed by some executions.
+* `gasPrice` : *QUANTITY* - (optional) Integer representing the gasPrice used for each paid gas.
+* `value` : *QUANTITY* - (optional) Integer representing the value sent with this transaction.
+* `data` : *DATA* - (optional) Hash of the method signature and encoded parameters. For details see Ethereum Contract ABI.
+
+*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+##### Returns
+
+`result` (*QUANTITY*) -  The amount of gas used.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{"from":"0x687422eea2cb73b5d3e242ba5456b782919afc85","to":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","value":"1.0"}],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+The following result yields a gas amount estimate of 21000 wei (0x5208) for the transaction.
+ 
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 54,
+  "result" : "0x5208"
+}
+```
+
+
+________________________________________
+#### eth_getBlockByHash
+
+Returns information about the block by hash.
+
+##### Parameters
+
+`DATA` - 32-byte hash of a block.
+
+`Boolean` - If `true`, returns the full transaction objects; if `false`, returns the transaction hashes.
+
+##### Returns
+
+`result` : *OBJECT* - A block object, or `null` when no block was found. The block object contains the following elements:
+* `number` : *QUANTITY* - Integer representing the block number. `null` when the block is pending.
+* `hash` : *DATA*, 32 bytes - Hash of the block. `null` when the block is pending.
+* `parentHash` : *DATA*, 32 bytes - Hash of the parent block.
+* `nonce` : *DATA*, 8 bytes - Hash of the generated proof of work. `null` when the block is pending.
+* `sha3Uncles` : *DATA*, 32 bytes - SHA3 of the uncle's data in the block.
+* `logsBloom` : *DATA*, 256 bytes - Bloom filter for the block logs. `null` when the block is pending.
+* `transactionsRoot` : *DATA*, 32 bytes - Root of the block's transaction trie.
+* `stateRoot` : *DATA*, 32 bytes - Root of the block's final state trie.
+* `receiptsRoot` : *DATA*, 32 bytes - Root of the block's receipts trie.
+* `miner` : *DATA*, 20 bytes - Address to which mining rewards were paid.
+* `difficulty` : *QUANTITY* - Integer representing the difficulty for this block.
+* `totalDifficulty` : *QUANTITY* - Integer representing the total difficulty of the chain until this block.
+* `extraData` : *DATA* - The "extra data" field of this block.
+* `size` : *QUANTITY* - Integer representing the size of this block in bytes.
+* `gasLimit` : *QUANTITY* - Maximum gas allowed in this block.
+* `gasUsed` : *QUANTITY* - Total gas used by all transactions in this block.
+* `timestamp` : *QUANTITY* - Unix timestamp of when the block was collated.
+* `transactions` : *Array* - Array of transaction objects, or 32 byte transaction hashes depending on the specified boolean parameter.
+* `uncles` : *Array* - Array of uncle hashes.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBlockByHash","params":["0x16b69965a5949262642cfb5e86368ddbbe57ab9f17d999174a65fd0e66580d8f", false],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : {
+    "number" : "0x7",
+    "hash" : "0x16b69965a5949262642cfb5e86368ddbbe57ab9f17d999174a65fd0e66580d8f",
+    "parentHash" : "0xe9bd4b277983580ef0eabad6011891f8b6aff9381a78bd1c4faca374a48b3e09",
+    "nonce" : "0x46acb59e85b5bb6d",
+    "sha3Uncles" : "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "logsBloom" : "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionsRoot" : "0x7aa0913c235f272eb6ed6ab74ba5a057e0a62c1c1d1dbccfd971221e6b6e83a3",
+    "stateRoot" : "0xfaf6520d6e3d24107a4309855593341ab87a1744dbb6eea4e709b92e9c9107ca",
+    "receiptsRoot" : "0x056b23fbba480696b65fe5a59b8f2148a1299103c4f57df839233af2cf4ca2d2",
+    "miner" : "0xfe3b557e8fb62b89f4916b721be55ceb828dbd73",
+    "difficulty" : "0x5",
+    "totalDifficulty" : "0x10023",
+    "extraData" : "0x",
+    "size" : "0x270",
+    "gasLimit" : "0x1000000",
+    "gasUsed" : "0x5208",
+    "timestamp" : "0x5bbbe99f",
+    "uncles" : [ ],
+    "transactions" : [ "0x2cc6c94c21685b7e0f8ddabf277a5ccf98db157c62619cde8baea696a74ed18e" ]
+  }
+}
+```
+
+________________________________________
+#### eth_getBlockByNumber
+
+Returns information about a block by block number.
+
+##### Parameters
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+`Boolean` - If `true`, returns the full transaction object; if `false`, returns only the hashes of the transactions.
+
+##### Returns
+
+Same as [eth_getBlockByHash](#eth_getBlockByHash).
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":["0x64", true],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : {
+    "number" : "0x64",
+    "hash" : "0xdfe2e70d6c116a541101cecbb256d7402d62125f6ddc9b607d49edc989825c64",
+    "parentHash" : "0xdb10afd3efa45327eb284c83cc925bd9bd7966aea53067c1eebe0724d124ec1e",
+    "nonce" : "0x37129c7f29a9364b",
+    "sha3Uncles" : "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "logsBloom" : "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "transactionsRoot" : "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "stateRoot" : "0x90c25f6d7fddeb31a6cc5668a6bba77adbadec705eb7aa5a51265c2d1e3bb7ac",
+    "receiptsRoot" : "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "miner" : "0xbb7b8287f3f0a933474a79eae42cbca977791171",
+    "difficulty" : "0x42be722b6",
+    "totalDifficulty" : "0x19b5afdc486",
+    "extraData" : "0x476574682f4c5649562f76312e302e302f6c696e75782f676f312e342e32",
+    "size" : "0x21e",
+    "gasLimit" : "0x1388",
+    "gasUsed" : "0x0",
+    "timestamp" : "0x55ba43eb",
+    "uncles" : [ ],
+    "transactions" : [ ]
+  }
+}
+```
+
+
+________________________________________
+#### eth_getTransactionByHash
+
+Returns the information about a transaction requested by transaction hash.
+
+##### Parameters
+
+`DATA` - 32-byte transaction hash.
+
+##### Returns
+
+Object - Transaction object, or `null` when no transaction was found:
+* `blockHash` : DATA, 32 bytes - Hash of the block in which this transaction occurred. `null` when the transaction is pending.
+* `blockNumber` : QUANTITY - 0-based index of the block in which this transaction occurred. `null` when the transaction is pending.
+* `from` : DATA, 20 bytes - Address of the sender.
+* `gas` : QUANTITY - Gas provided by the sender.
+* `gasPrice` : QUANTITY - Gas price provided by the sender in Wei.
+* `hash` : DATA, 32 bytes - Hash of the transaction.
+* `input` : DATA - Data sent with the transaction.
+* `nonce` : QUANTITY - Number of transactions made by the sender before this one.
+* `to` : DATA, 20 bytes - Address of the receiver. `null` if a contract creation transaction.
+* `transactionIndex` : QUANTITY - Integer representing the transactions index position in the block. `null` when the transaction is pending.
+* `value` : QUANTITY - Value transferred in Wei.
+* `v` : QUANTITY - ECDSA Recovery ID
+* `r` : DATA, 32 bytes - ECDSA signature r
+* `s` : DATA, 32 bytes - ECDSA signature s
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByHash","params":["0xa52be92809541220ee0aaaede6047d9a6c5d0cd96a517c854d944ee70a0ebb44"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : {
+    "blockHash" : "0x510efccf44a192e6e34bcb439a1947e24b86244280762cbb006858c237093fda",
+    "blockNumber" : "0x422",
+    "from" : "0xfe3b557e8fb62b89f4916b721be55ceb828dbd73",
+    "gas" : "0x5208",
+    "gasPrice" : "0x3b9aca00",
+    "hash" : "0xa52be92809541220ee0aaaede6047d9a6c5d0cd96a517c854d944ee70a0ebb44",
+    "input" : "0x",
+    "nonce" : "0x1",
+    "to" : "0x627306090abab3a6e1400e9345bc60c78a8bef57",
+    "transactionIndex" : "0x0",
+    "value" : "0x4e1003b28d9280000",
+    "v" : "0xfe7",
+    "r" : "0x84caf09aefbd5e539295acc67217563438a4efb224879b6855f56857fa2037d3",
+    "s" : "0x5e863be3829812c81439f0ae9d8ecb832b531d651fb234c848d1bf45e62be8b9"
+  }
+}
+```
+
+
+________________________________________
+#### eth_getTransactionByBlockHashAndIndex
+
+Returns information about a transaction by block hash and transaction index position.
+
+##### Parameters
+
+`DATA` - 32-byte hash of a block.
+
+`QUANTITY` - Integer representing the transaction index position.
+
+##### Returns
+
+See [eth_getTransactionByHash](#eth_getTransactionByHash).
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockHashAndIndex","params":["0xdfe2e70d6c116a541101cecbb256d7402d62125f6ddc9b607d49edc989825c64", "0x0"],"id":1} <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{...}
+```
+
+________________________________________
+#### eth_getTransactionByBlockNumberAndIndex
+
+Returns information about a transaction by block number and transaction index position.
+
+##### Parameters
+
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+
+`QUANTITY` - The transaction index position.
+
+##### Returns
+
+See [eth_getTransactionByHash](#eth_getTransactionByHash).
+
+##### Request
+
+```json
+curl -X POST --data '{...}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{...}
+```
+
+
+________________________________________
+#### eth_getTransactionReceipt
+
+Returns the receipt of a transaction by transaction hash. Receipts for pending transactions are not available.
+
+##### Parameters
+
+`DATA` - 32-byte hash of a transaction.
+
+##### Returns
+
+`Object` - Transaction receipt object, or null when no receipt was found:
+* blockHash : DATA, 32 bytes - Hash of block containing this transaction.
+* blockNumber : QUANTITY - Block number of block containing this transaction. 
+* contractAddress : DATA, 20 bytes - Contract address created, if the transaction created a contract; otherwise, null.
+* cumulativeGasUsed : QUANTITY - Total amount of gas used when this transaction was executed in the block. That is, the gas used by previous transactions in the block and this transaction.
+* from : DATA, 20 bytes - Address of the sender.
+* gasUsed : QUANTITY - Amount of gas used by this specific transaction.
+* logs : Array - Array of log objects, which this transaction generated.
+* logsBloom : DATA, 256 bytes - Bloom filter for light clients to quickly retrieve related logs.
+* status : QUANTITY - Either 1 (success) or 0 (failure)
+* to : DATA, 20 bytes - Address of the receiver, if sending ether; otherwise, null.
+* transactionHash : DATA, 32 bytes - Hash of the transaction.
+* transactionIndex : QUANTITY - Integer representing the index position of the transaction in the block.
+
+**Note:** For pre-Byzantium transactions, the transaction receipt object includes the following instead of `status`:
+
+root : DATA - 32 bytes of post-transaction stateroot
+
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionReceipt","params":["0x504ce587a65bdbdb6414a0c6c16d86a04dd79bfcc4f2950eec9634b30ce5370f"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "blockHash": "0xe7212a92cfb9b06addc80dec2a0dfae9ea94fd344efeb157c41e12994fcad60a",
+        "blockNumber": "0x50",
+        "contractAddress": null,
+        "cumulativeGasUsed": "0x5208",
+        "from": "0x627306090abab3a6e1400e9345bc60c78a8bef57",
+        "gasUsed": "0x5208",
+        "logs": [],
+        "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "status": "0x1",
+        "to": "0xf17f52151ebef6c7334fad080c5704d77216b732",
+        "transactionHash": "0xc00e97af59c6f88de163306935f7682af1a34c67245e414537d02e422815efc3",
+        "transactionIndex": "0x0"
+    }
+}
+```
+
+________________________________________
+#### eth_newFilter
+
+Creates a topic filter with the specified options to notify (log) when the state changes. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+
+##### Parameters
+
+`Object` - An object representing the filter options:
+
+* `fromBlock` : *QUANTITY|TAG* - (optional) One of the following:
+  - Integer block number
+  - `latest` for the last mined block (default)
+  - `pending` for the pending block
+  - `earliest` for transactions that have not yet been mined
+* `toBlock` : *QUANTITY|TAG* - (optional) One of the following:
+  - Integer block number
+  - `latest` for the last mined block (default)
+  - `pending` for the pending block
+  - `earliest` for transactions that have not yet been mined
+* `address` : *DATA|Array*, 20 bytes - (optional) Contract address or list of addresses from which logs originate.
+* `topics` : *Array of DATA*, 32 bytes each - (optional) Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
+
+  To specify topic filters, use the following format: a transaction with a log containing topics `[A, B]` would be matched with the following topic filters:
+  * [] - Match any topic
+  * [A] - Match A in first position (and any topic thereafter)
+  * [null, B] - Match any topic in first position AND B in second position (and any topic thereafter)
+  * [A, B] - Match A in first position AND B in second position (and any topic thereafter)
+  * [[A, B], [A, B]] - Match (A OR B) in first position AND (A OR B) in second position (and any topic thereafter)
+
+For example, params could be specified as follows:
+```json
+params: [{
+  "fromBlock": "earliest",
+  "toBlock": "0x4",
+  "address": "0xc94770007dda54cF92009BFF0dE90c06F603a09f",
+  "topics": ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", null, ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x0000000000000000000000000aff3454fce5edbc8cca8697c15331677e6ebccc"]]
+}]
+```
+
+##### Returns
+
+`result` : *QUANTITY* - The filter ID.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"topics":[]}],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x3"
+}
+```
+
+Invalid params error:
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"fromBlock": "earliest","toBlock": "latest","address": "0xDD37f65dB31c107F773E82a4F85C693058fEf7a9","topics": []}],"id":53}' 127.0.0.1:8545
+
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "error" : {
+    "code" : -32602,
+    "message" : "Invalid params"
+  }
+}
+```
+
+________________________________________
+#### eth_newBlockFilter
+
+Creates a filter in the node that notifies when a new block arrives. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+
+##### Parameters
+
+None
+
+##### Returns
+
+`QUANTITY` - A hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newBlockFilter","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+Assuming you have previously called `eth_newBlockFilter` two times, it will assign a filter ID of 3:
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x3"
+}
+```
+
+
+________________________________________
+#### eth_newPendingTransactionFilter
+
+Creates a filter in the node that notifies when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+
+##### Parameters
+
+None
+
+##### Returns
+
+`QUANTITY` - A hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newPendingTransactionFilter","params":[],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+Assuming you have previously called `eth_newBlockFilter` three times, it will assign a filter ID of 4:
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : "0x4"
+}
+```
+
+
+________________________________________
+#### eth_uninstallFilter
+
+Uninstalls a filter with the specified ID. This method should always be called when notification is no longer needed. Note that filters time out when they are not requested with [eth_getFilterChanges](#eth_getFilterChanges) for a period of time.
+
+This method deletes filters of any type: block filters, pending transaction filters, and state (topic) filters.
+
+
+##### Parameters
+
+`QUANTITY` - A hexadecimal integer filter ID specifying the filter to be deleted.
+
+##### Returns
+
+`Boolean` - `true` if the filter was successfully uninstalled; otherwise `false`.
+
+##### Request
+
+The following request deletes the block filter with an ID of 0x4:
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_uninstallFilter","params":["0x4"],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : true
+}
+```
+
+________________________________________
+#### eth_getFilterChanges
+
+Polls the specified filter and returns an array of logs that have occurred since the last poll.
+
+##### Parameters
+
+`QUANTITY` - A hexadecimal integer filter ID.
+
+##### Returns
+
+`result` : `Array of Object` - List of logs, or an empty array if nothing has changed since the last poll.
+
+* For filters created with `eth_newBlockFilter`, returns 32-byte *DATA* block hashes; for example `["0x3454645634534..."]`.
+
+* For filters created with `eth_newPendingTransactionFilter`, returns transaction hashes (32-byte *DATA*); for example `["0x6345343454645..."]`.
+
+* For filters created with `eth_newFilter`, returns log objects with the following parameters:
+  - `removed` : *TAG* - Boolean value `true` when the log was removed due to chain reorganization. `false` if it is a valid log.
+  - `logIndex` : *QUANTITY* - Integer representing the log index position in the block. This is `null` when the log is pending.
+  - `transactionIndex` : *QUANTITY* - Integer representing the transactions index position log was created from. This is `null` when the log is pending.
+  - `transactionHash` : *DATA* (32 bytes) - hash of the transactions this log was created from. null when its pending log.
+  - `blockHash` : *DATA*, 32 bytes - hash of the block where this log was in. null when its pending. null when its pending log.
+  - `blockNumber` : QUANTITY - 0-based index of the block in which this transaction occurred. null when the transaction is pending.
+  - `address` : *DATA*, 20 bytes - address from which this log originated.
+  - `data` : *DATA* - contains the non-indexed arguments of the log.
+  - `topics` : *Array of DATA* - Array of 0 to 4 32 bytes DATA of indexed log arguments. (In solidity, the first topic is the hash of the signature of the event (for example: Deposit(address,bytes32,uint256)), except that you declare the event with an anonymous specifier.)
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterChanges","params":["0xa"]:"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+The following response indicates that nothing has changed since the last poll:
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : [ ]
+}
+```
+
+
+________________________________________
+#### eth_getFilterLogs
+
+Returns an array of logs matching the filter with the specified ID.
+
+##### Parameters
+
+`QUANTITY` - An integer representing the filter ID.
+
+##### Returns
+
+Same as [eth_getFilterChanges](#eth_getFilterChanges).
+
+##### Request
+
+The following example requests logs for filter ID 0x16 (22 decimal):
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterLogs","params":["0x3"]"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 53,
+  "result" : [ ]
+}
+```
+
+
+________________________________________
+#### eth_getLogs
+
+Returns an array of all logs matching a specified filter object.
+
+##### Parameters
+
+`Object` - Object representing the filter options, as follows:
+* `fromBlock` : `QUANTITY|TAG` - (optional, default: "latest") Integer block number, or "latest" for the last mined block or "pending", "earliest" for not yet mined transactions.
+* `toBlock` : `QUANTITY|TAG` - (optional, default: "latest") Integer block number, or "latest" for the last mined block or "pending", "earliest" for not yet mined transactions.
+* `address` : `DATA|Array`, 20 bytes - (optional) Contract address or a list of addresses from which logs should originate.
+* `topics` : `Array of DATA`, - (optional) Array of 32 bytes DATA topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
+* `blockhash` : `DATA`, 32 bytes - (optional, future) With the addition of EIP-234, blockHash will be a new filter option which restricts the logs returned to the single block with the 32-byte hash blockHash. Using blockHash is equivalent to fromBlock = toBlock = the block number with hash blockHash. If blockHash is present in in the filter criteria, then neither fromBlock nor toBlock are allowed.
+
+##### Returns
+
+Same as [eth_getFilterChanges](#eth_getFilterChanges).
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address":["0xDD37f65dB31c107F773E82a4F85C693058fEf7a9"]}],"id":53}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "error" : {
+    "code" : -32602,
+    "message" : "Invalid params"
+  }
+}
+```
