@@ -86,7 +86,11 @@ Username: <username>
 Password: <personal-access-token>
 ```
 
-The **--recursive** option clones everything including submodules.
+Obtain required submodules:
+
+```bash
+$ git submodule update --init --recursive --progress
+```
 
 
 #### Build Pantheon
