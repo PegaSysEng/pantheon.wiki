@@ -18,7 +18,7 @@ To run this tutorial, you must have the following installed:
 
 
 ## Clone pantheon source code
-As indicated in [the installation section](https://github.com/ConsenSys/pantheon/wiki/Installation#clone-the-pantheon-repository), 
+As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
 clone the repository, then go to the Pantheon folder.
 
 ## Build docker images and run the services and network 
