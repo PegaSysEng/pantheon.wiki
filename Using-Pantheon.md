@@ -1,0 +1,136 @@
+# Using Pantheon
+
+**[*This is preliminary content for the Pantheon Alpha release.*]**
+
+## Contents
+
+* [Transactions](#transactions)
+* [Filters](#filters)
+* [Testing and Developing Nodes](#testing-and-developing-nodes)
+* [Mining](#mining)
+
+
+### Transactions
+
+Signed transactions can be sent using the [`eth_sendRawTransaction`](https://github.com/ConsenSys/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
+
+**To avoid exposing your private keys, create signed transactions offline.**  
+
+The examples all use the following libraries to create signed transactions:
+* https://github.com/ethereum/web3.js/
+* https://github.com/ethereumjs/ethereumjs-tx
+                     
+**Note:** Other libraries (for example, Java library [webj3](https://github.com/web3j/web3j)) and tools (for example, [MyEtherWallet](https://kb.myetherwallet.com/offline/making-offline-transaction-on-myetherwallet.html)) can also be used to create signed transactions. 
+
+Run the `js` script to create and display the transaction string. For example:
+
+`node create_signed_raw_transaction.js`
+
+To send a signed transaction, run:
+```bash
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["raw_transaction_string"],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+Where:
+* `raw_transaction_string` is the signed raw transaction string. 
+* `<JSON-RPC-endpoint:port>` is the JSON-RPC HTTP endpoint.
+
+For example: 
+```bash
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xf86a808203e882520894f17f52151ebef6c7334fad080c5704d77216b732896c6b935b8bbd400000801ca08ce4a6c12f7f273321c5dc03910744f8fb11573fcce8140aa44486d385d22fb3a051f6bcc918bf3f12e06bfccfd1451bea5c517dffee0777ebd50caf177b17f383"],"id":1}' http://localhost:8545
+```
+
+#### Sending Ether
+ 
+The following is an example of `js` script that displays a signed transaction string to send ether.  
+```bash
+const Web3 = require('web3')
+const ethTx = require('ethereumjs-tx')
+
+// Web3 initialization - must point to the HTTP JSON-RPC endpoint
+const web3 = new Web3(new Web3.providers.HttpProvider('http://127.0.0.1:8545'))
+
+// Sender address and private key
+// Ox denoting hexadecimal is not included at the beginning of the private key
+const addressFrom = '0x627306090abaB3A6e1400e9345bC60c78a8BEf57'
+const privKey = Buffer.from('c87509a1c067bbde78beb793e6fa76530b6382a4c0241e5e4a9ec0a0f44dc0d3', 'hex')
+
+// Receiver address and value to transfer
+const addressTo = '0xf17f52151EbEF6C7334FAD080c5704D77216b732'
+const valueInEther = 2000
+
+// Get the address transaction count - required so we use the correct nounce)
+txnCount = web3.eth.getTransactionCount(addressFrom);
+
+// Create the transaction object
+var txObject = {
+    nonce: web3.toHex(txnCount),
+    gasPrice: web3.toHex(1000),
+    gasLimit: web3.toHex(21000),
+    to: addressTo,
+    value: web3.toHex(web3.toWei(valueInEther, 'ether'))
+};
+
+// Sign the transaction with the private key
+const tx = new ethTx(txObject);
+tx.sign(privKey)
+
+//Convert to raw transaction string
+const serializedTx = tx.serialize();
+const rawTxHex = '0x' + serializedTx.toString('hex');
+
+console.log("Raw transaction string=" + rawTxHex)
+```
+
+#### Deploying a Contract
+
+The following is an example of `js` script that displays a signed raw transaction string to deploy a contract.
+
+```bash
+const Web3 = require('web3')
+const ethTx = require('ethereumjs-tx')
+
+// Web3 initialization - must point to the HTTP JSON-RPC endpoint
+const web3 = new Web3(new Web3.providers.HttpProvider('http://127.0.0.1:8545'))
+
+// Deployer address and private key
+const addressFrom = '0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73'
+const privKey = Buffer.from('8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefbd1542c692be63', 'hex')
+
+// Compiled contract hash - can obtain from Remix by clicking the Details button in the Compile tab. 
+// Compiled contract hash is value of data parameter in the WEB3DEPLOY section
+const contractData = '0x608060405234801561001057600080fd5b5060dc8061001f6000396000f3006080604052600436106049576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680633fa4f24514604e57806355241077146076575b600080fd5b348015605957600080fd5b50606060a0565b6040518082815260200191505060405180910390f35b348015608157600080fd5b50609e6004803603810190808035906020019092919050505060a6565b005b60005481565b80600081905550505600a165627a7a723058202bdbba2e694dba8fff33d9d0976df580f57bff0a40e25a46c398f8063b4c00360029'
+
+// Get the address transaction count (so we use the correct nounce)
+txnCount = web3.eth.getTransactionCount(addressFrom);
+
+var txObject = {
+   nonce: web3.toHex(txnCount),
+   gasPrice: web3.toHex(1000),
+   gasLimit: web3.toHex(126165),
+   data: contractData
+};
+
+const tx = new ethTx(txObject);
+tx.sign(privKey)
+
+const serializedTx = tx.serialize();
+const rawTxHex = '0x' + serializedTx.toString('hex');
+
+console.log("Raw transaction string=" + rawTxHex); 
+```
+
+
+### Filters
+
+Explains how to query block status using filters.
+
+
+### Testing and Developing Nodes
+
+Explains how to set networks and configure genesis files for test and development.
+
+
+### Mining
+
+Explains how to mine blocks.
