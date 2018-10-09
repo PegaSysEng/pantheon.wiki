@@ -31,7 +31,7 @@
 
 > Note: We recommend that you create and copy a personal access token (PAT) for your Github account (with all `repo` scopes enabled) in order to clone the Pantheon repo.
 
-Clone the **ConsenSys/pantheon** repo to your home directory (`/home/<user>`). When Git prompts you for your username and password, enter the PAT as the password. For example:
+Clone the **PegaSysEng/pantheon** repo to your home directory (`/home/<user>`). When Git prompts you for your username and password, enter the PAT as the password. For example:
 
 ```
 $ git clone --recursive https://github.com/PegaSysEng/pantheon.git
@@ -70,7 +70,7 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 
 Log in to your [Github](https://github.com) account and open **Settings > Developer Settings > Personal Access Token**. Create and copy a personal access token (PAT) for your Github account in order to clone the Pantheon repo. In **Scopes**, select **repo**, and click **Generate**. When GitHub lists the generated token, click the clipboard icon to copy its value. Save this value, as you can only view it once.
 
-In Git bash, go to your working directory for repositories. Clone the **ConsenSys/pantheon** repo into this directory. This will create a `pantheon` directory under Git revision control, and will contain the cloned ConsenSys/pantheon repo contents.
+In Git bash, go to your working directory for repositories. Clone the **PegaSysEng/pantheon** repo into this directory. This will create a `pantheon` directory under Git revision control, and will contain the cloned PegaSysEng/pantheon repo contents.
 
 When you invoke `git clone`, Git will prompt you for your username and password. Enter the PAT instead of your password. The command and response should look like the following:
 ```
