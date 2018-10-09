@@ -95,7 +95,7 @@ Note the endpoint IP and default port. You should see a result similar to the fo
 }
 ```
 
-You can now call other JSON-RPC commands listed in [Pantheon JSON RPC API](https://github.com/ConsenSys/pantheon/wiki/JSON-RPC-API).
+You can now call other JSON-RPC commands listed in [Pantheon JSON RPC API](../JSON-RPC-API).
 
 ## Close the Terminal Session
 
