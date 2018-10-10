@@ -5,7 +5,7 @@
   - [Endpoint Address and Port](#endpoint-address-and-port)
   - [HTTP and WebSocket Requests](#http-and-websocket-requests)
   - [Default Block Parameter](#default-block-parameter)
-  - [JSON-RPC Objects](#json-rpc-objects)
+  - [Objects](#objects)
   - [JSON-RPC Methods](#json-rpc-methods)
 - [JSON-RPC API Reference](#json-rpc-api-reference)
 
