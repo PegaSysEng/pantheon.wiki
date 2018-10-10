@@ -40,13 +40,6 @@ Username: <username>
 Password: <personal-access-token>
 ```
 
-Obtain required submodules:
-
-```bash
-$ git submodule update --init --recursive --progress
-
-```
-
 #### Build Pantheon
 
 After the cloning process completes, go to the `pantheon` repo directory and run `git branch` to make sure you're in the branch in which you cloned the Pantheon source code (by default this is the `master` branch).
@@ -85,13 +78,6 @@ Cloning into 'pantheon'...
 Username: <username>
 Password: <personal-access-token>
 ```
-
-Obtain required submodules:
-
-```bash
-$ git submodule update --init --recursive --progress
-```
-
 
 #### Build Pantheon
 
