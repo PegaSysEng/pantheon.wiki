@@ -11,3 +11,4 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
 * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
 * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
 * [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon)
+* [Debugging Pantheon](/Debugging)
