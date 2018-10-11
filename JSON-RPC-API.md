@@ -60,13 +60,13 @@ After the connection is established, the terminal will display a '>' prompt. Sen
 
 ### Default Block Parameter
 
-When you make requests that affect the state of the blockchain, the last default block parameter determines the height of the block. Several methods, such as [eth_getStorageAt](#eth_getstorageat), have a default block parameter.
+When you make requests that may have different results depending on the block accessed, the default block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a default block parameter.
 
 The default block parameter can have the following values:
-* `blockNumber` : *QUANTITY* - Hexadecimal integer representing the 0-based index position of the block within the blockchain.
-* `earliest` : *TAG* - The earliest (genesis) block. 0 represents the genesis block.
-* `latest` : *TAG* - The latest mined block.
-* `pending` : *TAG* - The pending block (index of the next block to be mined).
+* `blockNumber` : *QUANTITY* - Hexadecimal integer representing the 0-based index position of the block. 0 represents the genesis block.
+* `earliest` : *TAG* - Earliest (genesis) block. 
+* `latest` : *TAG* - Last block mined.
+* `pending` : *TAG* - Next block to be mined.
 
 ## JSON-RPC Methods
 
@@ -757,7 +757,7 @@ To avoid exposing your private key, create signed transactions offline and send 
 
 ##### Parameters
 
-`DATA` - Signed transaction data; for example:
+`DATA` - Hash of the signed raw transaction in hexadecimal format; for example:
 
 ```json
 params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
@@ -865,7 +865,7 @@ Returns information about the block by hash.
 
 `DATA` - 32-byte hash of a block.
 
-`Boolean` - If `true`, returns the full transaction objects; if `false`, returns the transaction hashes.
+`Boolean` - If `true`, returns the full [transaction objects](#transaction-object); if `false`, returns the transaction hashes.
 
 ##### Returns
 
@@ -916,7 +916,7 @@ Returns information about a block by block number.
 
 `QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
 
-`Boolean` - If `true`, returns the full transaction object; if `false`, returns only the hashes of the transactions.
+`Boolean` - If `true`, returns the full [transaction objects](#transaction-object); if `false`, returns only the hashes of the transactions.
 
 ##### Returns
 
@@ -1397,7 +1397,7 @@ Returned by [eth_getBlockByHash](#eth_getblockbyhash) and [eth_getBlockByNumber]
 | `gasLimit` |  Quantity | Maximum gas allowed in this block. | 
 | `gasUsed` | Quantity | Total gas used by all transactions in this block. |
 | `timestamp` | Quantity | Unix timestamp when block was collated. |
-| `transactions` | Array | Array of transaction objects, or 32 byte transaction hashes depending on the specified boolean parameter.|
+| `transactions` | Array | Array of [transaction objects](#transaction-object), or 32 byte transaction hashes depending on the specified boolean parameter.|
 | `uncles` | Array | Array of uncle hashes.| 
 
 #### Filter Options Object
