@@ -5,10 +5,9 @@
   - [Endpoint Address and Port](#endpoint-address-and-port)
   - [HTTP and WebSocket Requests](#http-and-websocket-requests)
   - [Default Block Parameter](#default-block-parameter)
-  - [Objects](#objects)
   - [JSON-RPC Methods](#json-rpc-methods)
 - [JSON-RPC API Reference](#json-rpc-api-reference)
-
+- [Object Reference](#objects)
 
 ## Pantheon JSON-RPC API
 
@@ -68,137 +67,6 @@ The default block parameter can have the following values:
 * `earliest` : *TAG* - The earliest (genesis) block. 0 represents the genesis block.
 * `latest` : *TAG* - The latest mined block.
 * `pending` : *TAG* - The pending block (index of the next block to be mined).
-
-## Objects
-
-The following objects are parameters for or returned by JSON-RPC Methods:
-* [Block](#block-object)
-* [Filter Options](#filter-options-object)
-* [Log](#log-object)
-* [Transaction](#transaction-object) 
-* [Transaction Call](#transaction-call-object) 
-* [Transaction Receipt](#transaction-receipt-object)
-
-#### Block Object
-
-Returned by [eth_getBlockByHash](#eth_getblockbyhash) and [eth_getBlockByNumber](#eth_getblockbynumber).
-
-| Key   |   Type | Value  |  
-|-------|:-----------------:|------| 
-| `number` |*Quantity*, Integer | Block number. `null` when block is pending. | 
-| `hash` | *Data*, 32 bytes | Hash of the block. `null` when block is pending. |
-| `parentHash` | *Data*, 32 bytes | Hash of the parent block.| 
-| `nonce` | *Data*, 8 bytes | Hash of the generated proof of work. `null` when block is pending. | 
-|  `sha3Uncles` | *Data*, 32 bytes | SHA3 of the uncle's data in the block. | 
-| `logsBloom` | *Data*, 256 bytes | Bloom filter for the block logs. `null` when block is pending.|
-| `transactionsRoot` | *Data*, 32 bytes | Root of the transaction trie for the block. |
-| `stateRoot` | Data, 32 bytes | Root of the final state trie for the block. | 
-| `receiptsRoot` | Data, 32 bytes | Root of the receipts trie for the block. | 
-| `miner` | Data, 20 bytes |  Address to which mining rewards were paid. | 
-| `difficulty` | Quantity, Integer | Difficulty for this block. |
-| `totalDifficulty` | Quantity, Integer | Total difficulty of the chain until this block.|
-| `extraData` | Data | Extra data field of this block. | 
-| `size` | Quantity, Integer | Size of block in bytes. | 
-| `gasLimit` |  Quantity | Maximum gas allowed in this block. | 
-| `gasUsed` | Quantity | Total gas used by all transactions in this block. |
-| `timestamp` | Quantity | Unix timestamp when block was collated. |
-| `transactions` | Array | Array of transaction objects, or 32 byte transaction hashes depending on the specified boolean parameter.|
-| `uncles` | Array | Array of uncle hashes.| 
-
-#### Filter Options Object
-
-Parameter for [eth_newFilter](#eth_newFilter) and [eth_getLogs](#eth_getlogs). 
-
-| Key   |   Type            | Required/Optional | Value  |  
-|-------|:-----------------:|:-----------------:|------|
-| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
-| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
-| `address`| Data &#124; Array | Optional | Contract address or array of addresses from which logs originate.|
-| `topics` | Array of Data, 32 bytes each | Optional| Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options. |
-
-[eth_getLogs](#eth_getlogs) has an additional key. 
-
-| Key   |   Type            | Required/Optional | Value  |  
-|------------|:-----------------:|:-----------------:|------|
-| `blockhash`|Data, 32 bytes | Optional | Hash of block for which to return logs. If `blockhash` is specified, `fromBlock` and `toBlock` cannot be specified. | 
-
-#### Log Object 
-
-Returned by [eth_getFilterChanges](#eth_getFilterChanges) and [transaction receipt objects](#transaction-receipt-object) can contain an array of log objects.  
-
-| Key   |   Type            |  Value  |  
-|------------|:-----------------:|------|
-| `removed` | Tag | `true` when log removed due to chain reorganization. `false` if valid log.|
-| `logIndex`| Quantity, Integer | Log index position in the block. `null` when log is pending. | 
-| `transactionIndex` | Quantity, Integer | Index position of transaction from which log was created. `null` when log is pending.|
-| `transactionHash` | Data, 32 bytes | Hash of transaction from which log was created. `null` when log is pending.|
-| `blockHash` | Data, 32 bytes | Hash of block in which log included. `null` when log is pending.|
-| `blockNumber` | Quantity | Number of block in which log included. `null` when log is pending. | 
-| `address` | Data, 20 bytes | Address from which log originated. | 
-| `data` | Data | Non-indexed arguments of log. | 
-| `topics` |  Array of Data, 32 bytes each | 0 to 4 indexed log arguments. In Solidity, the first topic is the hash of the signature of the event (for example, `Deposit(address, bytes32, unit256)`) except you declare the event with an anonymous specifier.) 
-
-### Transaction Object
-
-Returned by [eth_getTransactionByHash](#eth_gettransactionbyhash), [eth_getTransactionByBlockHashAndIndex](#eth_gettransactionbyblockhashandindex), and [eth_getTransactionsByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex).
-
-| Key   |   Type            |  Value  |  
-|------------|:-----------------:|------|
-| `blockHash` | Data, 32 bytes | Hash of block containing this transaction. `null` when transaction is pending.|
-| `blockNumber` | Quantity | Block number of block containing this transaction. `null` when transaction is pending.|
-| `from` | Data, 20 bytes | Address of the sender.|
-| `gas` | Quantity | Gas provided by the sender.|
-| `gasPrice` | Quantity | Gas price provided by the sender in Wei.|
-| `hash` | Data, 32 bytes | Hash of the transaction.|
-| `input` | Data | Data sent with the transaction.|
-| `nonce` | Quantity | Number of transactions made by the sender before this one.|
-| `to` | Data, 20 bytes | Address of the receiver. `null` if a contract creation transaction.|
-| `transactionIndex` | Quantity, Integer |Index position of transaction in the block. `null` when transaction is pending.|
-| `value` | Quantity | Value transferred in Wei.|
-| `v` | Quantity | ECDSA Recovery ID|
-| `r` | Data, 32 bytes | ECDSA signature r|
-| `s` | Data, 32 bytes | ECDSA signature s|
-
-### Transaction Call Object
-
-Parameter for [eth_call](#eth_call)and [eth_estimateGas](#eth_estimategas).
-
-**Note:** All parameters are optional for [eth_estimateGas](#eth_estimategas)
-
-| Key   | Type | Required/Optional | Value |  
-|-------|:------:|:------:| ------------------|
-| `from` |Data, 20 bytes | Optional | Address from which transaction sent.| 
-| `to` | Data, 20 bytes | Required | Address to which transaction is directed.|
-| `gas` | Quantity, Integer | Optional | Gas provided for the transaction execution. `eth_call` consumes zero gas, but this parameter may be needed by some executions.| 
-| `gasPrice` |  Quantity, Integer | Optional | gasPrice used for each paid gas.| 
-| `value`| Quantity, Integer | Optional |  Value sent with this transaction.| 
-| `data`|Data | Optional |  Hash of the method signature and encoded parameters. For details see Ethereum Contract ABI.|
-
-### Transaction Receipt Object 
-
-Returned by [eth_getTransactionReceipt](#eth_gettransactionreceipt).
-
-| Key   |   Type            |  Value  |  
-|------------|:-----------------:|------|
-| `blockHash` | Data, 32 bytes | Hash of block containing this transaction.
-| `blockNumber` | Quantity | Block number of block containing this transaction. 
-| `contractAddress` |Data, 20 bytes | Contract address created, if contract creation transaction; otherwise, `null`.
-| `cumulativeGasUsed` | Quantity | Total amount of gas used by previous transactions in the block and this transaction.
-| `from`| Data, 20 bytes | Address of the sender.
-| `gasUsed`| Quantity | Amount of gas used by this specific transaction.
-| `logs`| Array | Array of [log objects](#log-object) generated by this transaction.
-| `logsBloom`| Data, 256 bytes | Bloom filter for light clients to quickly retrieve related logs.
-| `status` | Quantity | Either `1` (success) or `0` (failure)
-| `to `| Data, 20 bytes | Address of the receiver, if sending ether; otherwise, null.
-| `transactionHash`| Data, 32 bytes | Hash of the transaction.
-| `transactionIndex`| Quantity, Integer | Index position of transaction in the block.
-
-**Note:** For pre-Byzantium transactions, the transaction receipt object includes the following instead of `status`:
-
-| Key   |   Type            |  Value  |  
-|------------|:-----------------:|------|
-| `root` | Data, 32 bytes| Post-transaction stateroot|
-
 
 ## JSON-RPC Methods
 
@@ -1495,3 +1363,133 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address
   }
 }
 ```
+
+## Objects
+
+The following objects are parameters for or returned by JSON-RPC Methods:
+* [Block](#block-object)
+* [Filter Options](#filter-options-object)
+* [Log](#log-object)
+* [Transaction](#transaction-object) 
+* [Transaction Call](#transaction-call-object) 
+* [Transaction Receipt](#transaction-receipt-object)
+
+#### Block Object
+
+Returned by [eth_getBlockByHash](#eth_getblockbyhash) and [eth_getBlockByNumber](#eth_getblockbynumber).
+
+| Key   |   Type | Value  |  
+|-------|:-----------------:|------| 
+| `number` |*Quantity*, Integer | Block number. `null` when block is pending. | 
+| `hash` | *Data*, 32 bytes | Hash of the block. `null` when block is pending. |
+| `parentHash` | *Data*, 32 bytes | Hash of the parent block.| 
+| `nonce` | *Data*, 8 bytes | Hash of the generated proof of work. `null` when block is pending. | 
+|  `sha3Uncles` | *Data*, 32 bytes | SHA3 of the uncle's data in the block. | 
+| `logsBloom` | *Data*, 256 bytes | Bloom filter for the block logs. `null` when block is pending.|
+| `transactionsRoot` | *Data*, 32 bytes | Root of the transaction trie for the block. |
+| `stateRoot` | Data, 32 bytes | Root of the final state trie for the block. | 
+| `receiptsRoot` | Data, 32 bytes | Root of the receipts trie for the block. | 
+| `miner` | Data, 20 bytes |  Address to which mining rewards were paid. | 
+| `difficulty` | Quantity, Integer | Difficulty for this block. |
+| `totalDifficulty` | Quantity, Integer | Total difficulty of the chain until this block.|
+| `extraData` | Data | Extra data field of this block. | 
+| `size` | Quantity, Integer | Size of block in bytes. | 
+| `gasLimit` |  Quantity | Maximum gas allowed in this block. | 
+| `gasUsed` | Quantity | Total gas used by all transactions in this block. |
+| `timestamp` | Quantity | Unix timestamp when block was collated. |
+| `transactions` | Array | Array of transaction objects, or 32 byte transaction hashes depending on the specified boolean parameter.|
+| `uncles` | Array | Array of uncle hashes.| 
+
+#### Filter Options Object
+
+Parameter for [eth_newFilter](#eth_newFilter) and [eth_getLogs](#eth_getlogs). 
+
+| Key   |   Type            | Required/Optional | Value  |  
+|-------|:-----------------:|:-----------------:|------|
+| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
+| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
+| `address`| Data &#124; Array | Optional | Contract address or array of addresses from which logs originate.|
+| `topics` | Array of Data, 32 bytes each | Optional| Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options. |
+
+[eth_getLogs](#eth_getlogs) has an additional key. 
+
+| Key   |   Type            | Required/Optional | Value  |  
+|------------|:-----------------:|:-----------------:|------|
+| `blockhash`|Data, 32 bytes | Optional | Hash of block for which to return logs. If `blockhash` is specified, `fromBlock` and `toBlock` cannot be specified. | 
+
+#### Log Object 
+
+Returned by [eth_getFilterChanges](#eth_getFilterChanges) and [transaction receipt objects](#transaction-receipt-object) can contain an array of log objects.  
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `removed` | Tag | `true` when log removed due to chain reorganization. `false` if valid log.|
+| `logIndex`| Quantity, Integer | Log index position in the block. `null` when log is pending. | 
+| `transactionIndex` | Quantity, Integer | Index position of transaction from which log was created. `null` when log is pending.|
+| `transactionHash` | Data, 32 bytes | Hash of transaction from which log was created. `null` when log is pending.|
+| `blockHash` | Data, 32 bytes | Hash of block in which log included. `null` when log is pending.|
+| `blockNumber` | Quantity | Number of block in which log included. `null` when log is pending. | 
+| `address` | Data, 20 bytes | Address from which log originated. | 
+| `data` | Data | Non-indexed arguments of log. | 
+| `topics` |  Array of Data, 32 bytes each | 0 to 4 indexed log arguments. In Solidity, the first topic is the hash of the signature of the event (for example, `Deposit(address, bytes32, unit256)`) except you declare the event with an anonymous specifier.) 
+
+### Transaction Object
+
+Returned by [eth_getTransactionByHash](#eth_gettransactionbyhash), [eth_getTransactionByBlockHashAndIndex](#eth_gettransactionbyblockhashandindex), and [eth_getTransactionsByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex).
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `blockHash` | Data, 32 bytes | Hash of block containing this transaction. `null` when transaction is pending.|
+| `blockNumber` | Quantity | Block number of block containing this transaction. `null` when transaction is pending.|
+| `from` | Data, 20 bytes | Address of the sender.|
+| `gas` | Quantity | Gas provided by the sender.|
+| `gasPrice` | Quantity | Gas price provided by the sender in Wei.|
+| `hash` | Data, 32 bytes | Hash of the transaction.|
+| `input` | Data | Data sent with the transaction.|
+| `nonce` | Quantity | Number of transactions made by the sender before this one.|
+| `to` | Data, 20 bytes | Address of the receiver. `null` if a contract creation transaction.|
+| `transactionIndex` | Quantity, Integer |Index position of transaction in the block. `null` when transaction is pending.|
+| `value` | Quantity | Value transferred in Wei.|
+| `v` | Quantity | ECDSA Recovery ID|
+| `r` | Data, 32 bytes | ECDSA signature r|
+| `s` | Data, 32 bytes | ECDSA signature s|
+
+### Transaction Call Object
+
+Parameter for [eth_call](#eth_call)and [eth_estimateGas](#eth_estimategas).
+
+**Note:** All parameters are optional for [eth_estimateGas](#eth_estimategas)
+
+| Key   | Type | Required/Optional | Value |  
+|-------|:------:|:------:| ------------------|
+| `from` |Data, 20 bytes | Optional | Address from which transaction sent.| 
+| `to` | Data, 20 bytes | Required | Address to which transaction is directed.|
+| `gas` | Quantity, Integer | Optional | Gas provided for the transaction execution. `eth_call` consumes zero gas, but this parameter may be needed by some executions.| 
+| `gasPrice` |  Quantity, Integer | Optional | gasPrice used for each paid gas.| 
+| `value`| Quantity, Integer | Optional |  Value sent with this transaction.| 
+| `data`|Data | Optional |  Hash of the method signature and encoded parameters. For details see Ethereum Contract ABI.|
+
+### Transaction Receipt Object 
+
+Returned by [eth_getTransactionReceipt](#eth_gettransactionreceipt).
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `blockHash` | Data, 32 bytes | Hash of block containing this transaction.
+| `blockNumber` | Quantity | Block number of block containing this transaction. 
+| `contractAddress` |Data, 20 bytes | Contract address created, if contract creation transaction; otherwise, `null`.
+| `cumulativeGasUsed` | Quantity | Total amount of gas used by previous transactions in the block and this transaction.
+| `from`| Data, 20 bytes | Address of the sender.
+| `gasUsed`| Quantity | Amount of gas used by this specific transaction.
+| `logs`| Array | Array of [log objects](#log-object) generated by this transaction.
+| `logsBloom`| Data, 256 bytes | Bloom filter for light clients to quickly retrieve related logs.
+| `status` | Quantity | Either `1` (success) or `0` (failure)
+| `to `| Data, 20 bytes | Address of the receiver, if sending ether; otherwise, null.
+| `transactionHash`| Data, 32 bytes | Hash of the transaction.
+| `transactionIndex`| Quantity, Integer | Index position of transaction in the block.
+
+**Note:** For pre-Byzantium transactions, the transaction receipt object includes the following instead of `status`:
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `root` | Data, 32 bytes| Post-transaction stateroot|
