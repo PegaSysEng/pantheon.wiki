@@ -128,7 +128,7 @@ console.log("Raw transaction string=" + rawTxHex);
 
 #### Transaction vs Call
 
-You can interact with contracts using transactions ([eth_sendRawTransaction](JSON-RPC-API#eth_sendRawTransaction)) or calls ([eth_call](JSON-RPC-API#eth_call)). 
+You can interact with contracts using transactions ([eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction)) or calls ([eth_call](JSON-RPC-API#eth_call)). 
 
 |Calls  | Transations |
 |--------|--------|
