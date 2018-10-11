@@ -128,7 +128,7 @@ console.log("Raw transaction string=" + rawTxHex);
 
 #### Transaction vs Call
 
-You can interact with contracts via calls ([eth_call](#eth_call)) or transactions ([eth_sendRawTransaction](#eth_sendRawTransaction)). 
+You can interact with contracts using transactions ([eth_sendRawTransaction](JSON-RPC-API#eth_sendRawTransaction)) or calls ([eth_call](JSON-RPC-API#eth_call)). 
 
 |Calls  | Transations |
 |--------|--------|
@@ -136,8 +136,8 @@ You can interact with contracts via calls ([eth_call](#eth_call)) or transaction
 | Invokes contract function locally | Broadcasts to network
 | Does not change state of blockchain | Updates blockchain (for example, transfers ether between accounts)
 | Does not consume gas | Requires gas
-| Synchronous | Asynchronous.  | 
-| Return value of contract function available immediately| Returns transaction hash only.  Possible transaction may not be included in a block (for example, if the gas price is too low).
+| Synchronous | Asynchronous  | 
+| Return value of contract function available immediately| Returns transaction hash only.  Possible transaction may not be included in a block (for example, if the gas price is too low)
 
 ### Filters
 

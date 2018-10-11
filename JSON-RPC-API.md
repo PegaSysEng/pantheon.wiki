@@ -751,11 +751,11 @@ ________________________________________
 
 Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract.  
 
-Contracts can be interacted with via [transactions or calls.](Using-Pantheon#transaction-vs-call)
+You can interact with contracts using [transactions or calls.](Using-Pantheon#transaction-vs-call)
 
 To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
 
-**Note: Pantheon does not implement eth_sendTransaction because this relies on private key management by the client which could potentially be exposed during the transaction.**  
+**Note: Pantheon does not implement eth_sendTransaction because this relies on private key management by the client that could potentially be exposed during the transaction.**  
 
 ##### Parameters
 
@@ -792,7 +792,7 @@ ________________________________________
 
 Invokes a contract function locally and does not change the state of the blockchain. 
 
-Contracts can be interacted with via [transactions or calls.](Using-Pantheon#transaction-vs-call)
+You can interact with contracts using [transactions or calls.](Using-Pantheon#transaction-vs-call)
 
 ##### Parameters
 
