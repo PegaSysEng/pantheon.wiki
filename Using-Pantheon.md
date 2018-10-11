@@ -130,7 +130,7 @@ console.log("Raw transaction string=" + rawTxHex);
 
 You can interact with contracts using transactions ([eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction)) or calls ([eth_call](JSON-RPC-API#eth_call)). 
 
-|Calls  | Transations |
+|Calls  | Transactions |
 |--------|--------|
 |Read-only | Write
 | Invokes contract function locally | Broadcasts to network
