@@ -12,7 +12,7 @@
 
 ### Transactions
 
-Signed transactions can be sent using the [`eth_sendRawTransaction`](JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
+Signed transactions can be sent using the [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
 
 **To avoid exposing your private keys, create signed transactions offline.**  
 
@@ -20,9 +20,15 @@ The examples all use the following libraries to create signed transactions:
 * https://github.com/ethereum/web3.js/
 * https://github.com/ethereumjs/ethereumjs-tx
                      
-**Note:** Other libraries (for example, Java library [webj3](https://github.com/web3j/web3j)) and tools (for example, [MyEtherWallet](https://kb.myetherwallet.com/offline/making-offline-transaction-on-myetherwallet.html)) can also be used to create signed transactions. 
+**Note:** Other libraries (for example, [webj3](https://github.com/web3j/web3j) or [ethereumj](https://github.com/ethereum/ethereumj)) and tools (for example, [MyEtherWallet](https://kb.myetherwallet.com/offline/making-offline-transaction-on-myetherwallet.html) or [mycrypto.com](https://mycrypto.com/)) can also be used to create signed transactions. 
 
-Run the `js` script to create and display the transaction string. For example:
+Example JS scripts are provided below to create signed raw transactions to: 
+* [Send ether](#sending-ether)
+* [Deploy a contract](#deploying-a-contract)
+
+The example JS scripts can be used to create raw transactions to send in the private network created by the [Docker Quickstart](../#docker-quickstart). The `HTTP JSON-RPC endpoint` in the examples must be updated to the endpoint for private network. 
+
+Run a JS script to create and display the transaction string. For example:
 
 `node create_signed_raw_transaction.js`
 
@@ -42,16 +48,16 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params"
 
 #### Sending Ether
  
-The following is an example of `js` script that displays a signed transaction string to send ether.  
+The following is an example of JS script that displays a signed transaction string to send ether.  
 ```bash
-const Web3 = require('web3')
+const web3 = require('web3')
 const ethTx = require('ethereumjs-tx')
 
-// Web3 initialization - must point to the HTTP JSON-RPC endpoint
+// web3 initialization - must point to the HTTP JSON-RPC endpoint
 const web3 = new Web3(new Web3.providers.HttpProvider('http://127.0.0.1:8545'))
 
 // Sender address and private key
-// Ox denoting hexadecimal is not included at the beginning of the private key
+// Exclude 0x at the beginning of the private key
 const addressFrom = '0x627306090abaB3A6e1400e9345bC60c78a8BEf57'
 const privKey = Buffer.from('c87509a1c067bbde78beb793e6fa76530b6382a4c0241e5e4a9ec0a0f44dc0d3', 'hex')
 
@@ -59,7 +65,7 @@ const privKey = Buffer.from('c87509a1c067bbde78beb793e6fa76530b6382a4c0241e5e4a9
 const addressTo = '0xf17f52151EbEF6C7334FAD080c5704D77216b732'
 const valueInEther = 2000
 
-// Get the address transaction count - required so we use the correct nounce)
+// Get the address transaction count - required so we use the correct nonce)
 txnCount = web3.eth.getTransactionCount(addressFrom);
 
 // Create the transaction object
@@ -87,10 +93,10 @@ console.log("Raw transaction string=" + rawTxHex)
 The following is an example of `js` script that displays a signed raw transaction string to deploy a contract.
 
 ```bash
-const Web3 = require('web3')
+const web3 = require('web3')
 const ethTx = require('ethereumjs-tx')
 
-// Web3 initialization - must point to the HTTP JSON-RPC endpoint
+// web3 initialization - must point to the HTTP JSON-RPC endpoint
 const web3 = new Web3(new Web3.providers.HttpProvider('http://127.0.0.1:8545'))
 
 // Deployer address and private key
@@ -101,7 +107,7 @@ const privKey = Buffer.from('8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefb
 // Compiled contract hash is value of data parameter in the WEB3DEPLOY section
 const contractData = '0x608060405234801561001057600080fd5b5060dc8061001f6000396000f3006080604052600436106049576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680633fa4f24514604e57806355241077146076575b600080fd5b348015605957600080fd5b50606060a0565b6040518082815260200191505060405180910390f35b348015608157600080fd5b50609e6004803603810190808035906020019092919050505060a6565b005b60005481565b80600081905550505600a165627a7a723058202bdbba2e694dba8fff33d9d0976df580f57bff0a40e25a46c398f8063b4c00360029'
 
-// Get the address transaction count (so we use the correct nounce)
+// Get the address transaction count (so we use the correct nonce)
 txnCount = web3.eth.getTransactionCount(addressFrom);
 
 var txObject = {
@@ -120,6 +126,18 @@ const rawTxHex = '0x' + serializedTx.toString('hex');
 console.log("Raw transaction string=" + rawTxHex); 
 ```
 
+#### Transaction vs Call
+
+You can interact with contracts via calls ([eth_call](#eth_call)) or transactions ([eth_sendRawTransaction](#eth_sendRawTransaction)). 
+
+|Calls  | Transations |
+|--------|--------|
+|Read-only | Write
+| Invokes contract function locally | Broadcasts to network
+| Does not change state of blockchain | Updates blockchain (for example, transfers ether between accounts)
+| Does not consume gas | Requires gas
+| Synchronous | Asynchronous.  | 
+| Return value of contract function available immediately| Returns transaction hash only.  Possible transaction may not be included in a block (for example, if the gas price is too low).
 
 ### Filters
 
