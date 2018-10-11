@@ -14,18 +14,19 @@ To run this tutorial, you must have the following installed:
 
 - [Curl command line](https://curl.haxx.se/download.html) 
 
-- A web browser with [Metamask](https://metamask.io/) (here tutorial screenshots are made using Brave)
+- A web browser with [Metamask](https://metamask.io/) (this tutorial uses screenshots from Brave)
 
 
 ## Clone pantheon source code
-As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
-clone the repository, then go to the Pantheon folder.
 
-## Build docker images and run the services and network 
+As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
+clone the repository.
+
+
+## Build docker images and run the services and network
  
-We use [Docker Compose](https://docs.docker.com/compose/) here to simplify assembling images and 
-running in a private network.
-To run the containers, run the following shell command:
+The tutorial uses [Docker Compose](https://docs.docker.com/compose/) to simplify assembling images and 
+running in a private network. To run the containers, go to the `pantheon` directory and run the following shell command:
 
 ```bash
 ./runPantheonPrivateNetwork.sh
@@ -59,15 +60,11 @@ Web block explorer address          : http://localhost:32770   *
 ****************************************************************
 ```
 
-- **JSON-RPC HTTP service endpoint** 
-is the endpoint to use if you want to access the RPC node service from your dApp or from wallets like Metamask.
-- **JSON-RPC WebSocket service endpoint**
-is the endpoint to use if you want to access the web socket node service from your dApp.
-- **Web block explorer address**
-is the address that you can use (click on it or copy to your web browser) to display the block 
-explorer web application.
+- Use the **JSON-RPC HTTP service endpoint** to access the RPC node service from your Dapp or from cryptocurrency wallets such as Metamask.
+- Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp.
+- Use the **Web block explorer address** to display the block explorer web application. You can invoke it by clicking on the endpoint link or by copying to your web browser.
 
-If you want to display this list manually again, run:
+To display this list at any time, run:
 
 ```bash
 ./listQuickstartServices.sh
