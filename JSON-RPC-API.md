@@ -1368,6 +1368,44 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address
 }
 ```
 
+
+________________________________________
+#### eth_getWork
+
+Returns the hash of the current block, the seed hash, and the target boundary condition to be met.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : `Array of DATA` with the following fields:
+* DATA, 32 Bytes - Hash of the current block header (pow-hash).
+* DATA, 32 Bytes - The seed hash used for the DAG.
+* DATA, 32 Bytes - The target boundary condition to be met; 2^256 / difficulty.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getWork","params":[],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": [
+      "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "0x5EED00000000000000000000000000005EED0000000000000000000000000000",
+      "0xd1ff1c01710000000000000000000000d1ff1c01710000000000000000000000"
+    ]
+}
+```
+
+
 ## Objects
 
 The following objects are parameters for or returned by JSON-RPC Methods:
