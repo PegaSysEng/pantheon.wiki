@@ -54,6 +54,9 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
   <dd>Specifies the maximium P2P peer connections that can be established. The default is 25.</dd>
 <br>
+  <dt><code>--max-trailing-peers=&lt;INTEGER></code></dt>
+  <dd>Specifies the maximium P2P peer connections for peers that are trailing behind our chain head. The default is unlimited.</dd>
+<br>
   <dt><code>--miner-coinbase=&lt;Ethereum account address&gt;</code></dt>
   <dd>The account to which mining rewards are to be paid. You must specify a coinbase if you enable mining.</dd>
 <br>
@@ -93,9 +96,11 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>
 Specifies domain URLs for CORS validation. Domain URLs must be enclosed in double quotes and comma-separated.
 
-Listed domains will be allowed access to node data (whitelisted). If your client interacts with Pantheon using a browser app (such as Remix, Metamask, or a block explorer), you must whitelist the client domains. For example, the following allows Remix to interact with your Pantheon node:
+Listed domains will be allowed access to node data (whitelisted). If your client interacts with Pantheon using a browser app (such as Remix using a direct connection or a block explorer), you must whitelist the client domains. For example, the following allows Remix to interact with your Pantheon node without using MetaMask:
 
 `--rpc-cors-origins "http://remix.ethereum.org"`
+
+**Note:** MetaMask runs as native code so does not require CORS validation. If Remix is connecting to the node through MetaMask, it also does not require CORS validation. 
 
 The default value is `"none"`. If you don't whitelist any domains, you won't be able to use webapps to interact with your Pantheon node.
 

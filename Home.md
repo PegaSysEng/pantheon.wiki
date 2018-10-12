@@ -10,5 +10,6 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
 * [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Docker-Quickstart)
 * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
 * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
+* [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
 * [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon)
 * [Debugging Pantheon](/PegaSysEng/pantheon/wiki/Debugging)
