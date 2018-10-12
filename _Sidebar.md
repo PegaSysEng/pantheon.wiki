@@ -4,4 +4,5 @@
 - [Docker Quickstart](Docker-Quickstart)
 - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
 - [JSON-RPC API Reference](JSON-RPC-API)
+- [Starting Pantheon](Starting-Pantheon)
 - [Using Pantheon](Using-Pantheon)
