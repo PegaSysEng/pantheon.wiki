@@ -175,6 +175,7 @@ The result of this call should be:
 
 Here the hexadecimal value `0x8b8` translates to `2232` in decimal; that many blocks have already been mined.
 
+### Checking the balance of the miner account (coinbase)
 Then call `eth_getBalance` to retrieve the balance of the mining address defined in the miner node:
 
 ```bash
