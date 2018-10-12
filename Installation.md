@@ -29,7 +29,7 @@
 
 #### Clone the Pantheon Repository
 
-> Note: We recommend that you create and copy a personal access token (PAT) for your Github account (with all `repo` scopes enabled) in order to clone the Pantheon repo.
+> Note: We recommend that you create and copy a personal access token (PAT) for your GitHub account (with all `repo` scopes enabled) in order to clone the Pantheon repo.
 
 Clone the **PegaSysEng/pantheon** repo to your home directory (`/home/<user>`). When Git prompts you for your username and password, enter the PAT as the password. For example:
 
@@ -67,7 +67,7 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 
 #### Install Pantheon
 
-Log in to your [Github](https://github.com) account and open **Settings > Developer Settings > Personal Access Token**. Create and copy a personal access token (PAT) for your Github account in order to clone the Pantheon repo. In **Scopes**, select **repo**, and click **Generate**. When GitHub lists the generated token, click the clipboard icon to copy its value. Save this value, as you can only view it once.
+Log in to your [GitHub](https://github.com) account and open **Settings > Developer Settings > Personal Access Token**. Create and copy a personal access token (PAT) for your GitHub account in order to clone the Pantheon repo. In **Scopes**, select **repo**, and click **Generate**. When GitHub lists the generated token, click the clipboard icon to copy its value. Save this value, as you can only view it once.
 
 In Git bash, go to your working directory for repositories. Clone the **PegaSysEng/pantheon** repo into this directory. This will create a `pantheon` directory under Git revision control, and will contain the cloned PegaSysEng/pantheon repo contents.
 
