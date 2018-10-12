@@ -126,11 +126,11 @@ const rawTxHex = '0x' + serializedTx.toString('hex');
 console.log("Raw transaction string=" + rawTxHex); 
 ```
 
-#### Transaction vs Call
+#### eth_call or eth_sendRawTransaction
 
-You can interact with contracts using transactions ([eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction)) or calls ([eth_call](JSON-RPC-API#eth_call)). 
+You can interact with contracts using [eth_call](JSON-RPC-API#eth_call) or [eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction). 
 
-|Calls  | Transactions |
+|eth_call  | eth_sendRawTransaction |
 |--------|--------|
 |Read-only | Write
 | Invokes contract function locally | Broadcasts to network
