@@ -55,7 +55,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>Specifies the maximium P2P peer connections that can be established. The default is 25.</dd>
 <br>
   <dt><code>--max-trailing-peers=&lt;INTEGER></code></dt>
-  <dd>Specifies the maximium P2P peer connections for peers that are trailing behind our chain head. The default is unlimited.</dd>
+  <dd>Specifies the maximium P2P peer connections for peers that are trailing behind the chain head. The default is unlimited.</dd>
 <br>
   <dt><code>--miner-coinbase=&lt;Ethereum account address&gt;</code></dt>
   <dd>The account to which mining rewards are to be paid. You must specify a coinbase if you enable mining.</dd>

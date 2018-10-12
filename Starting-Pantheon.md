@@ -1,12 +1,12 @@
 # Starting Pantheon
 
-Pantheon nodes can be used for varying purposes as described in the [Overview](Overview.md). Nodes can be connected to public networks such as the Ethereum mainnet, public testnets usch as Ropsten, or private networks.
+Pantheon nodes can be used for varying purposes as described in the [Overview](Overview.md). Nodes can be connected to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
 
 ## Local Block Data
 
-When connecting to a network other than the network previously connected to, you must either delete the local block data from your previous connection or use the `--datadir` option to specify a different data directory. 
+When connecting to a network other than the network previously connected to, you must either delete the local block data or use the `--datadir` option to specify a different data directory. 
 
-To delete the local block data, delete the `database` directory in `pantheon\build\distribution\pantheon-0.8.0-SNAPSHOT` directory.
+To delete the local block data, delete the `database` directory in the `pantheon\build\distribution\pantheon-0.8.0-SNAPSHOT` directory.
 
 ## Genesis Files Provided 
 
@@ -26,7 +26,7 @@ To run a node on mainnet with the JSON-RPC service enabled:
 
 `$ pantheon --rpc-enabled`
 
-## Run a Node on the Ropsten Testnet 
+## Run a Node on Ropsten Testnet 
 
 To run a node on Ropsten: 
 
@@ -36,7 +36,7 @@ To run a node on Ropsten with the JSON-RPC service enabled and allow Remix to ac
 
 `$bin/pantheon --dev-mode --network-id=3 --rpc-enabled --genesis=/Users/madelinemurray/pantheon/ethereum/core/src/main/resources/ropsten.json --rpc-cors-origins ttp://remix.ethereum.org"`
 
-## Run a Node on the Rinkeby Testnet
+## Run a Node on Rinkeby Testnet
 
 To run a node on Rinkeby: 
 
@@ -44,6 +44,6 @@ To run a node on Rinkeby:
 
 ## Run a Node for Testing 
 
-To run a node that mines blocks at a reasonable rate for testing purposes: 
+To run a node that mines blocks at a rate suitable for testing purposes: 
 
-`$bin/pantheon' --dev-mode --bootnodes= --miner-enabled --miner-coinbase fe3b557e8fb62b89f4916b721be55ceb828dbd73 --rpc-cors-origins "all" --ws-enabled --rpc-enabled`
+`$bin/pantheon --dev-mode --bootnodes= --miner-enabled --miner-coinbase fe3b557e8fb62b89f4916b721be55ceb828dbd73 --rpc-cors-origins "all" --ws-enabled --rpc-enabled`
