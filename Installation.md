@@ -53,9 +53,6 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 
 ## Installation on Windows
 
-> **IMPORTANT:** Building Pantheon on Windows is not currently supported.
-
-
 #### Prerequisites
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
