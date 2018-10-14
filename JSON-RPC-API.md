@@ -1406,6 +1406,86 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getWork","params":[],"id":1}
 ```
 
 
+________________________________________
+#### debug_traceTransaction
+
+Traces a map of the specified transaction.
+
+##### Parameters
+
+`transactionHash` : `DATA` - The transaction hash.
+
+`hashMap` : `array of data` - A map of the transaction hashes.
+
+##### Returns
+
+None
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","params”:[“0xaaaaaaaaaaaaaaaaaaa”,{“disableStorage":true}],"id”:1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{...}
+```
+
+
+________________________________________
+#### miner_start
+
+##### Parameters
+
+None
+
+##### Returns
+
+None
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{...}
+```
+
+
+________________________________________
+#### miner_stop
+
+Stops mining on the client.
+
+##### Parameters
+
+None
+
+##### Returns
+
+None
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{...}
+```
+
+
+
+________________________________________
 ## Objects
 
 The following objects are parameters for or returned by JSON-RPC Methods:
