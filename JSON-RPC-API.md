@@ -807,7 +807,7 @@ You can interact with contracts using [eth_sendRawTransaction or eth_call](Using
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_c****all","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -1026,13 +1026,36 @@ Object - [Transaction object](#transaction-object), or `null` when no transactio
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockHashAndIndex","params":["0xdfe2e70d6c116a541101cecbb256d7402d62125f6ddc9b607d49edc989825c64", "0x0"],"id":1} <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockHashAndIndex","params":["0xbf137c3a7a1ebdfac21252765e5d7f40d115c2757e4a4abee929be88c624fdb7", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
+The request above returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+
+**Note:** You must be synchronised to at least the block containing the transaction for the request to return it.  
+
 ```json
-{...}
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : {
+    "blockHash" : "0xbf137c3a7a1ebdfac21252765e5d7f40d115c2757e4a4abee929be88c624fdb7",
+    "blockNumber" : "0x1442e",
+    "from" : "0x70c9217d814985faef62b124420f8dfbddd96433",
+    "gas" : "0x3d090",
+    "gasPrice" : "0x57148a6be",
+    "hash" : "0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6",
+    "input" : "0x51a34eb8000000000000000000000000000000000000000000000029b9e659e41b780000",
+    "nonce" : "0x2cb2",
+    "to" : "0xcfdc98ec7f01dab1b67b36373524ce0208dc3953",
+    "transactionIndex" : "0x2",
+    "value" : "0x0",
+    "v" : "0x2a",
+    "r" : "0xa2d2b1021e1428740a7c67af3c05fe3160481889b25b921108ac0ac2c3d5d40a",
+    "s" : "0x63186d2aaefe188748bfb4b46fb9493cbc2b53cf36169e8501a5bc0ed941b484"
+  }
+ }
 ```
 
 ________________________________________
@@ -1053,14 +1076,38 @@ Object - [Transaction object](#transaction-object), or `null` when no transactio
 ##### Request
 
 ```json
-curl -X POST --data '{...}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockNumberAndIndex","params":["82990", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
+The request above returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+
+**Note:** You must be synchronised to at least the block containing the transaction for the request to return it.
+
 ```json
-{...}
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : {
+    "blockHash" : "0xbf137c3a7a1ebdfac21252765e5d7f40d115c2757e4a4abee929be88c624fdb7",
+    "blockNumber" : "0x1442e",
+    "from" : "0x70c9217d814985faef62b124420f8dfbddd96433",
+    "gas" : "0x3d090",
+    "gasPrice" : "0x57148a6be",
+    "hash" : "0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6",
+    "input" : "0x51a34eb8000000000000000000000000000000000000000000000029b9e659e41b780000",
+    "nonce" : "0x2cb2",
+    "to" : "0xcfdc98ec7f01dab1b67b36373524ce0208dc3953",
+    "transactionIndex" : "0x2",
+    "value" : "0x0",
+    "v" : "0x2a",
+    "r" : "0xa2d2b1021e1428740a7c67af3c05fe3160481889b25b921108ac0ac2c3d5d40a",
+    "s" : "0x63186d2aaefe188748bfb4b46fb9493cbc2b53cf36169e8501a5bc0ed941b484"
+  }
+}
 ```
+
 
 
 ________________________________________
@@ -1114,7 +1161,7 @@ Creates a topic filter with the specified options to notify (log) when the state
 
 ##### Parameters
 
-`Object` - [Filter options object](#filter-options). 
+`Object` - [Filter options object](#filter-options-object). 
 
 **Note:** Topics are order-dependent. A transaction with a log containing topics `[A, B]` would be matched with the following topic filters:
 * [] - Match any topic
@@ -1330,8 +1377,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterLogs","params":["0x
 ```json
 {
   "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : [ ]
+  "id" : 1,
+  "result" : [ {
+    "logIndex" : "0x0",
+    "removed" : false,
+    "blockNumber" : "0x14427",
+    "blockHash" : "0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a",
+    "transactionHash" : "0x7bf9876a9de3c0add38495e21a17b96c81b3f18e0990a4a3aecdf9f47fea0eed",
+    "transactionIndex" : "0x0",
+    "address" : "0xe8fe77d1576d0972d453b49bfaa84d716173d133",
+    "data" : "0x0000000000000000000000001046c9bdec0e634fbd7cf91afebd93cc854432b10000000000000000000000002101416eeaf73acb66d124f79efde9631662a83a0000000000000000000000006f72045702a34c473da863945221965c61528bd3",
+    "topics" : [ "0xc36800ebd6079fdafc3a7100d0d1172815751804a6d1b7eb365b85f6c9c80e61", "0x000000000000000000000000b344324aa2a82a6fda8459e40923e1fd65bfac36" ]
+  } ]
 }
 ```
 
@@ -1343,7 +1400,7 @@ Returns an array of all logs matching a specified filter object.
 
 ##### Parameters
 
-`Object` - [Filter options object](#filter-options)
+`Object` - [Filter options object](#filter-options-object)
 
 ##### Returns
 
@@ -1351,8 +1408,12 @@ Same as [eth_getFilterChanges](#eth_getFilterChanges).
 
 ##### Request
 
+The request above returns the logs for the 82893 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/block/82983) on Etherscan. 
+
+**Note:** You must be synchronised to at least the requested block for the request to return the logs.
+
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address":["0xDD37f65dB31c107F773E82a4F85C693058fEf7a9"]}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"blockhash":"0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a"}], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -1361,10 +1422,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"address
 {
   "jsonrpc" : "2.0",
   "id" : 1,
-  "error" : {
-    "code" : -32602,
-    "message" : "Invalid params"
-  }
+  "result" : [ {
+    "logIndex" : "0x0",
+    "removed" : false,
+    "blockNumber" : "0x14427",
+    "blockHash" : "0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a",
+    "transactionHash" : "0x7bf9876a9de3c0add38495e21a17b96c81b3f18e0990a4a3aecdf9f47fea0eed",
+    "transactionIndex" : "0x0",
+    "address" : "0xe8fe77d1576d0972d453b49bfaa84d716173d133",
+    "data" : "0x0000000000000000000000001046c9bdec0e634fbd7cf91afebd93cc854432b10000000000000000000000002101416eeaf73acb66d124f79efde9631662a83a0000000000000000000000006f72045702a34c473da863945221965c61528bd3",
+    "topics" : [ "0xc36800ebd6079fdafc3a7100d0d1172815751804a6d1b7eb365b85f6c9c80e61", "0x000000000000000000000000b344324aa2a82a6fda8459e40923e1fd65bfac36" ]
+  } ]
 }
 ```
 
@@ -1578,7 +1646,7 @@ Returned by [eth_getTransactionByHash](#eth_gettransactionbyhash), [eth_getTrans
 
 ### Transaction Call Object
 
-Parameter for [eth_call](#eth_call)and [eth_estimateGas](#eth_estimategas).
+Parameter for [eth_call](#eth_call) and [eth_estimateGas](#eth_estimategas).
 
 **Note:** All parameters are optional for [eth_estimateGas](#eth_estimategas)
 
