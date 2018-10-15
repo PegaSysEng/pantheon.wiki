@@ -93,7 +93,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>Specifies the host and port on which JSON-RPC listens. The default is 127.0.0.1:8545.</dd>
 <br>
   <dt><code>--rpc-api=&lt;api name>[,<api name>...]...</code></dt>
-  <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must also be specified with this option. The default is: <code>DB, ETH, NET, WEB3</code>.</dd>
+  <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must be specified with this option. The default is: <code>DB, ETH, NET, WEB3</code>.</dd>
 <br>
   <dt><code>--rpc-cors-origins=&lt;rpcCorsAllowedOrigins></code></dt>
   <dd>
@@ -123,7 +123,7 @@ For development purposes, you can use `"all"` to accept requests from any domain
 <br>
   <dt><code>--ws-api=&lt;api name>[,<api name>...]...
 </code></dt>
-  <dd>Comma-separated APIs to enable on Websockets channel. The <code>--ws-enabled</code> option must also be specified with this option. The default is: <code>DB, ETH, NET, WEB3</code>.</dd>
+  <dd>Comma-separated APIs to enable on Websockets channel. The <code>--ws-enabled</code> option must be specified with this option. The default is: <code>DB, ETH, NET, WEB3</code>.</dd>
 
 <br>
   <dt><code> --ws-listen=&lt;HOST:PORT></code></dt>
