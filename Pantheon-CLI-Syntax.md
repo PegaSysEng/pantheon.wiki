@@ -83,6 +83,9 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--p2p-listen=&lt;HOST:PORT></code></dt>
   <dd>Specifies the host and port on which P2P peer discovery listens. The default is 127.0.0.1:30303.</dd>
 <br>
+  <dt><code>--rinkeby</code></dt>
+  <dd>Uses the Rinkeby test network.</dd>
+<br>
   <dt><code>--rpc-enabled</code></dt>
   <dd>Set to <code>true</code> to enable the JSON-RPC service (RPC over HTTP). The default is <code>false</code>.</dd>
 <br>
