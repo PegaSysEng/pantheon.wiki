@@ -13,8 +13,8 @@ To delete the local block data, delete the `database` directory in the `pantheon
 The following genesis files are provided in the `/pantheon/ethereum/core/src/main/resources` directory:
 * `dev.json` - Default genesis file when `--dev-mode` specified. 
 * `mainnet.json` - Default genesis file when `--dev-mode` not specified.  
-* `rinkeby.json` - Use to connect to Rinkeby testnet. 
-* `ropsten.json` - Use to connect to Ropsten testnet. 
+* `rinkeby.json` - Used to connect to Rinkeby testnet when `--rinkeby` specified. 
+* `ropsten.json` - Specify using `--genesis` option when connecting to Ropsten testnet. 
 
 ## Run a Node on Ethereum  Mainnet 
 
@@ -22,7 +22,7 @@ To run a node on the Ethereum mainnet:
 
 `$ pantheon`
 
-To run a node on mainnet with the JSON-RPC service enabled: 
+To run a node on mainnet with the HTTP JSON-RPC service enabled: 
 
 `$ pantheon --rpc-enabled`
 
@@ -34,7 +34,7 @@ To run a node on Ropsten:
 
 `$ bin/pantheon --network-id=3 --genesis=<path>/pantheon/ethereum/core/src/main/resources/ropsten.json --bootnodes enode://6332792c4a00e3e4ee0926ed89e0d27ef985424d97b6a45bf0f23e51f0dcb5e66b875777506458aea7af6f9e4ffb69f43f3778ee73c81ed9d34c51c4b16b0b0f@52.232.243.152:30303,enode://94c15d1b9e2fe7ce56e458b9a3b672ef11894ddedd0c6f247e0f1d3487f52b66208fb4aeb8179fce6e3a749ea93ed147c37976d67af557508d199d9594c35f09@192.81.208.223:3030`
 
-To run a node on Ropsten with the JSON-RPC service enabled and allow Remix to access the node: 
+To run a node on Ropsten with the HTTP JSON-RPC service enabled and allow Remix to access the node: 
 
 `$ bin/pantheon --rpc-enabled --rpc-cors-origins "http://remix.ethereum.org" --network-id=3 --genesis=<path>/pantheon/ethereum/core/src/main/resources/ropsten.json --bootnodes enode://6332792c4a00e3e4ee0926ed89e0d27ef985424d97b6a45bf0f23e51f0dcb5e66b875777506458aea7af6f9e4ffb69f43f3778ee73c81ed9d34c51c4b16b0b0f@52.232.243.152:30303,enode://94c15d1b9e2fe7ce56e458b9a3b672ef11894ddedd0c6f247e0f1d3487f52b66208fb4aeb8179fce6e3a749ea93ed147c37976d67af557508d199d9594c35f09@192.81.208.223:3030`
 
