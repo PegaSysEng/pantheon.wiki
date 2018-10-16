@@ -6,3 +6,4 @@
 - [JSON-RPC API Reference](JSON-RPC-API)
 - [Starting Pantheon](Starting-Pantheon)
 - [Using Pantheon](Using-Pantheon)
+- [Debugging Pantheon](Debugging)
