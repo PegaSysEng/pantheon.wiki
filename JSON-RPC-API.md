@@ -60,10 +60,10 @@ After the connection is established, the terminal will display a '>' prompt. Sen
 
 ### Default Block Parameter
 
-When you make requests that may have different results depending on the block accessed, the default block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a default block parameter.
+When you make requests that might have different results depending on the block accessed, the default block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a default block parameter.
 
 The default block parameter can have the following values:
-* `blockNumber` : *QUANTITY* - Hexadecimal integer representing the 0-based index position of the block. 0 represents the genesis block.
+* `blockNumber` : *QUANTITY* - Block number. Can be specified in hexadecimal or decimal. 0 represents the genesis block.
 * `earliest` : *TAG* - Earliest (genesis) block. 
 * `latest` : *TAG* - Last block mined.
 * `pending` : *TAG* - Next block to be mined.
@@ -966,7 +966,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":[
 ________________________________________
 #### eth_getTransactionByHash
 
-Returns the information about a transaction requested by transaction hash.
+Returns transaction information for the specified transaction hash.
 
 ##### Parameters
 
@@ -1011,7 +1011,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByHash","param
 ________________________________________
 #### eth_getTransactionByBlockHashAndIndex
 
-Returns information about a transaction by block hash and transaction index position.
+Returns transaction information for the specified block hash and transaction index position.
 
 ##### Parameters
 
@@ -1025,15 +1025,15 @@ Object - [Transaction object](#transaction-object), or `null` when no transactio
 
 ##### Request
 
+This request returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+
+**Note:** You must be synchronized to at least the block containing the transaction for the request to return it.  
+
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockHashAndIndex","params":["0xbf137c3a7a1ebdfac21252765e5d7f40d115c2757e4a4abee929be88c624fdb7", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
-
-The request above returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
-
-**Note:** You must be synchronised to at least the block containing the transaction for the request to return it.  
 
 ```json
 {
@@ -1061,7 +1061,7 @@ The request above returns the 3rd transaction in the 82990 block on the Ropsten 
 ________________________________________
 #### eth_getTransactionByBlockNumberAndIndex
 
-Returns information about a transaction by block number and transaction index position.
+Returns transaction information for the specified block number and transaction index position.
 
 ##### Parameters
 
@@ -1075,15 +1075,15 @@ Object - [Transaction object](#transaction-object), or `null` when no transactio
 
 ##### Request
 
+This request returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+
+**Note:** You must be synchronized to at least the block containing the transaction for the request to return it.
+
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockNumberAndIndex","params":["82990", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
-
-The request above returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
-
-**Note:** You must be synchronised to at least the block containing the transaction for the request to return it.
 
 ```json
 {
@@ -1550,10 +1550,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":1}'
 ```json
 {...}
 ```
-
-
-
-________________________________________
+_______________________________________
 ## Objects
 
 The following objects are parameters for or returned by JSON-RPC Methods:
