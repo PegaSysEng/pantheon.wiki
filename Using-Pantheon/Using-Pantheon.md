@@ -4,8 +4,8 @@
 
 ## Contents
 
-* [Transactions](Transactions.md)
-* [Filters](Filters.md)
-* [Testing and Developing Nodes](Testing-Developing-Nodes.md)
-* [Proof of Authority (Clique)](Proof-of-Authority.md)
-* [Mining](Mining.md)
+* [Transactions](Transactions)
+* [Filters](Filters)
+* [Testing and Developing Nodes](Testing-Developing-Nodes)
+* [Proof of Authority (Clique)](Proof-of-Authority)
+* [Mining](Mining)

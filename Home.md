@@ -11,11 +11,10 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Docker-Quickstart)
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Starting-Pantheon)
 * [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon)
-    * Creating and Sending Transactions
-    * Filters
-    * Testing and Developing Nodes
-    * RPC Pub/Sub
-    * Mining 
+    * [Creating and Sending Transactions](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon)
+    * [Filters](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon/Filters)
+    * [Testing and Developing Nodes](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon/Testing-Developing-Nodes)
+    * [Mining](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon/Mining)
     * [Debugging Pantheon](/PegaSysEng/pantheon/wiki/Using-Pantheon/Debugging)
 * [Reference](/PegaSysEng/pantheon/wiki/Reference/Reference)    
     * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Reference/Pantheon-CLI-Syntax)
