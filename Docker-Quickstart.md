@@ -14,27 +14,27 @@ To run this tutorial, you must have the following installed:
 
 - [Curl command line](https://curl.haxx.se/download.html) 
 
-- A web browser with [Metamask](https://metamask.io/) (this tutorial uses screenshots from Brave)
+- A web browser that supports [Metamask](https://metamask.io/) (currently Chrome, Firefox, Opera, and Brave), and has the MetaMask plug-in installed. This tutorial uses screenshots from Brave.
 
 
-## Clone pantheon source code
+## Clone Pantheon Source Code
 
 As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
 clone the repository.
 
 
-## Build docker images and run the services and network
+## Build Docker Images and Start Services and Network
  
-The tutorial uses [Docker Compose](https://docs.docker.com/compose/) to simplify assembling images and 
+This tutorial uses [Docker Compose](https://docs.docker.com/compose/) to simplify assembling images and 
 running in a private network. To run the containers, go to the `pantheon` directory and run the following shell command:
 
 ```bash
 ./runPantheonPrivateNetwork.sh
 ```
 
-This script builds pantheon, builds the images and runs the containers. It will also scale the regular node container to 4 containers to simulate a network with enough peers to synchronise.
+This script builds Pantheon, builds the images and runs the containers. It will also scale the regular node container to four containers to simulate a network with enough peers to synchronize.
 
-As the `./runPantheonPrivateNetwork.sh` script ends, it lists the running services:
+When the `./runPantheonPrivateNetwork.sh` script ends, it lists the running services:
 
 ```text
          Name                       Command               State                           Ports
@@ -48,7 +48,7 @@ quickstart_node_3        /opt/pantheon/node_start.s ...   Up      30303/tcp, 303
 quickstart_node_4        /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
 quickstart_rpcnode_1     /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp,
                                                                   0.0.0.0:32769->8545/tcp, 0.0.0.0:32768->8546/tcp
-``` 
+```
 
 And a friendly recap of the entrypoints :
 
@@ -62,7 +62,7 @@ Web block explorer address          : http://localhost:32770   *
 
 - Use the **JSON-RPC HTTP service endpoint** to access the RPC node service from your Dapp or from cryptocurrency wallets such as Metamask.
 - Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp.
-- Use the **Web block explorer address** to display the block explorer web application. You can invoke it by clicking on the endpoint link or by copying to your web browser.
+- Use the **Web block explorer address** to display the block explorer web application. You can invoke the block explorer by clicking on the endpoint link or by entering the URL in your web browser.
 
 To display this list at any time, run:
 
@@ -70,16 +70,15 @@ To display this list at any time, run:
 ./listQuickstartServices.sh
 ```
 
-## Block explorer
+## Block Explorer
 
-We provide a block explorer based on [the MIX project explorer](https://github.com/mix-blockchain/block-explorer.git).
+This tutorial uses a block explorer based on [the MIX project explorer](https://github.com/mix-blockchain/block-explorer.git).
 
-_As this is an Apache 2.0 licensed tool, we patched it very slightly (patches are visible in the quickstart/explorer folder) 
-to fit our quickstart needs._
+> **Note:** As Yarn is an Apache 2.0 licensed tool, it has been patched to fit this tutorial's needs. (You can view the patches in the quickstart/explorer folder.)
 
-### Using block explorer with MetaMask
+### Using the Block Explorer with MetaMask
 
-If you have MetaMask running, the explorer displays the network to which MetaMask is connected. If you see a *Peer Count* of 100 in the block explorer, it's likely MetaMask is connected to mainnet or one of the testnets such as Ropsten. 
+Log in to MetaMask if you don't already have it running. The block explorer displays the network to which MetaMask is connected. If you see a **Peer Count** of 100 in the block explorer, it's likely MetaMask is connected to mainnet or one of the testnets such as Ropsten.
 
 To display the private network in the block explorer, you have to configure a custom RPC network.
 
@@ -89,10 +88,12 @@ After you sign in to MetaMask, connect to the private network RPC endpoint by:
 
 Save the configuration and return to the MetaMask main screen. Your current network is now set to the private network RPC node.
 
-### Using block explorer without MetaMask
+### Using the Block Explorer without MetaMask
+
 If you don't have Metamask running, the block explorer works directly without configuration. The block explorer integrates its own web3 version and knows the RPC node endpoint.
 
-### Run the explorer
+### Run the Block Explorer
+
 Access the explorer using the `Web block explorer address` displayed when starting the private network.
 
 ![Explorer screenshot](explorer_screenshot.png)
@@ -103,16 +104,16 @@ Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and 
 
 Now lets play with some requests.
 
-## Run CURL JSON-RPC requests 
+## Run cURL JSON-RPC requests 
 
-You can run RPC requests on `rpcnode`, which is the only node exposed to the host.
+You can run RPC requests on `rpcnode`, the node that is exposed to the host in order to listen for requests.
 
-We will use the `http://localhost:http-rpc-port` placeholder, which is `http://localhost: 32769` here.
+In this tutorial, note that the `http://localhost:http-rpc-port` placeholder is `http://localhost: 32769`.
 
-**But don't forget to replace the `port` by the the one provided in the `./listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`!
-The dynamic docker port mapping changes each time you run the network.**
+> **Note:** Make sure to replace `port` with the one provided in the `./listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`.
+The dynamic docker port mapping changes each time you run the network.
 
-### The first request, get the node version
+### Requesting the Node Version
 
 Run the following command from the host shell :
 
@@ -133,7 +134,7 @@ Here we simply query the version of the Pantheon node, which confirms the node i
 
 Now if this works, let's see some more interesting requests.
 
-### Counting peers
+### Counting Peers
 
 Peers are the number of other nodes connected to the RPC node.
 
@@ -153,9 +154,9 @@ The result should be the following response, indicating that there are 6 peers:
 }
 ```
 
-### Requesting the most recent mined block number  
+### Requesting the Most Recent Mined Block Number  
 
-This then gives us the count of blocks already mined.
+This provides the count of blocks already mined.
 
 To do so, call `eth_blockNumber` to retrieve the number of the most recent block:
 
@@ -175,7 +176,8 @@ The result of this call should be:
 
 Here the hexadecimal value `0x8b8` translates to `2232` in decimal; that many blocks have already been mined.
 
-### Checking the balance of the miner account (coinbase)
+### Checking the Miner Account Balance (Coinbase)
+
 Then call `eth_getBalance` to retrieve the balance of the mining address defined in the miner node:
 
 ```bash
@@ -200,28 +202,32 @@ meaning that the miner address successfully received the mining reward.
 _Also you can see this information in the block explorer. It does exactly the same thing as we 
 did manually, connecting to the rpc node using http JSON-RPC, but displays information on a web page._
 
-### More requests
+### Additional Requests
 
 Now that you are familiar with basic RPC requests you can run JSON-RPC commands to send transactions. 
 In order to send transactions, you will first need to create an account or use one of the 3 accounts 
 created during the genesis of this test network.
 
-#### Account 1 (mining node codebase account)
+#### Account 1
+
+This is the mining node codebase account:
   * Address: 0xfe3b557e8fb62b89f4916b721be55ceb828dbd73
   * Private key : 0x8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefbd1542c692be63
   * Initial balance : 0xad78ebc5ac6200000 (200000000000000000000 in decimal)  
 #### Account 2
+
   * Address: 0x627306090abaB3A6e1400e9345bC60c78a8BEf57
   * Private key : 0xc87509a1c067bbde78beb793e6fa76530b6382a4c0241e5e4a9ec0a0f44dc0d3
   * Initial balance : 0x90000000000000000000000 (2785365088392105618523029504 in decimal)
 #### Account 3
+
   * Address: 0xf17f52151EbEF6C7334FAD080c5704D77216b732
   * Private key : 0xae6ae8e5ccbfb04590405997ee2d52d2b330726137b875053c36d94e974d162f
   * Initial balance : 0x90000000000000000000000 (2785365088392105618523029504 in decimal)
 
-**Pantheon does not provide an accounts management system, so if you want to create your own account, you will have to use a third party tool like Metamask.**
+> **Note:** Pantheon does not provide an accounts management system, so if you want to create your own account, you will have to use a third party tool like Metamask.
 
-### Creating a transaction using Metamask
+### Creating a Transaction Using MetaMask
 
 Once you have [Configured a custom RPC network](#configure-a-custom-rpc-network-in-metamask), [import one of the existing accounts above into 
 metamask](https://consensys.zendesk.com/hc/en-us/articles/360004176551-Importing-an-Account-New-UI-)
@@ -246,13 +252,14 @@ and of the transactions.
 
 ![Explorer block detail screenshot](explorer_confirmed_tx_screenshot.png)
 
-### Playing with the Truffle Pet Shop tutorial
+### Playing with the Truffle Pet Shop Tutorial
 
 This step is inspired by [the PetShop tutorial on Truffle website](https://truffleframework.com/tutorials/pet-shop).
 
 Use the following instructions to run it with the quick-start Pantheon Docker network and a wallet to manage keys.
 
-#### Pre-requisites
+#### Prerequisites
+
 * Install Truffle :
 
 ```bash
@@ -271,7 +278,9 @@ truffle unbox pet-shop
 ```bash
 npm install truffle-privatekey-provider
 ```
-#### Modify the pet shop example:
+
+#### Modify the Pet Shop Example
+
 We are going to modify the `truffle.js` file to add our wallet provider.
 So modify the file to look like the following :
 
@@ -301,7 +310,7 @@ Then replace the `[YOUR HTTP RPC NODE ENDPOINT]` placeholder with your HTTP RPC 
 
 The private address indicated in the file is the miner address so we know we will have funds in it. You don't need to change it.
 
-**Once this is done, you can go through the regular tutorial steps.**
+Once this is done, you can go through the regular tutorial steps.
 
 When you have to run a truffle command, you only have to indicate the right network to use, as in the following command using the `--network quickstartWallet` option :
 
@@ -311,6 +320,6 @@ truffle migrate --network quickstartWallet
 
 Your are then able to see the transactions and contracts deployed on your local docker network if you have a look in the block explorer.
 
-## Shut down the network and remove the nodes
+## Shut Down the Network and Remove the Nodes
  
 To shut down the network, you can use the script `./removePantheonPrivateNetwork.sh`; this will stop and destroy all containers.
