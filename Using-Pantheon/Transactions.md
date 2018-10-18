@@ -1,16 +1,4 @@
-# Using Pantheon
-
-**[*This is preliminary content for the Pantheon Alpha release.*]**
-
-## Contents
-
-* [Transactions](#transactions)
-* [Filters](#filters)
-* [Testing and Developing Nodes](#testing-and-developing-nodes)
-* [Mining](#mining)
-
-
-### Transactions
+# Transactions
 
 Signed transactions can be sent using the [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method. 
 
@@ -46,7 +34,7 @@ For example:
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xf86a808203e882520894f17f52151ebef6c7334fad080c5704d77216b732896c6b935b8bbd400000801ca08ce4a6c12f7f273321c5dc03910744f8fb11573fcce8140aa44486d385d22fb3a051f6bcc918bf3f12e06bfccfd1451bea5c517dffee0777ebd50caf177b17f383"],"id":1}' http://localhost:8545
 ```
 
-#### Sending Ether
+## Sending Ether
  
 The following is an example of JS script that displays a signed transaction string to send ether.  
 ```bash
@@ -88,7 +76,7 @@ const rawTxHex = '0x' + serializedTx.toString('hex');
 console.log("Raw transaction string=" + rawTxHex)
 ```
 
-#### Deploying a Contract
+## Deploying a Contract
 
 The following is an example of `js` script that displays a signed raw transaction string to deploy a contract.
 
@@ -126,7 +114,7 @@ const rawTxHex = '0x' + serializedTx.toString('hex');
 console.log("Raw transaction string=" + rawTxHex); 
 ```
 
-#### eth_call or eth_sendRawTransaction
+## eth_call or eth_sendRawTransaction
 
 You can interact with contracts using [eth_call](JSON-RPC-API#eth_call) or [eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction). 
 
@@ -138,17 +126,3 @@ You can interact with contracts using [eth_call](JSON-RPC-API#eth_call) or [eth_
 | Does not consume gas | Requires gas
 | Synchronous | Asynchronous  | 
 | Return value of contract function available immediately| Returns transaction hash only.  Possible transaction may not be included in a block (for example, if the gas price is too low)
-
-### Filters
-
-Explains how to query block status using filters.
-
-
-### Testing and Developing Nodes
-
-Explains how to set networks and configure genesis files for test and development.
-
-
-### Mining
-
-Explains how to mine blocks.

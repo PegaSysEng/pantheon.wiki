@@ -5,11 +5,20 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
 **[*This is preliminary content for the Pantheon Alpha release.*]**
 
 * [Overview](https://github.com/PegaSysEng/pantheon/wiki/Overview)
-* [Installation](https://github.com/PegaSysEng/pantheon/wiki/Installation)
-* [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Quickstart)
-* [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Docker-Quickstart)
-* [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
-* [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
-* [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
+* [Getting Started](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Getting-Started.md)
+    * [Installation](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Installation)
+    * [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Quickstart)
+    * [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Docker-Quickstart)
+    * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Getting-Started/Starting-Pantheon)
 * [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon)
-* [Debugging Pantheon](/PegaSysEng/pantheon/wiki/Debugging)
+    * Creating and Sending Transactions
+    * Filters
+    * Testing and Developing Nodes
+    * RPC Pub/Sub
+    * Mining 
+    * [Debugging Pantheon](/PegaSysEng/pantheon/wiki/Using-Pantheon/Debugging)
+* [Reference](/PegaSysEng/pantheon/wiki/Reference/Reference)    
+    * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Reference/Pantheon-CLI-Syntax)
+    * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/Reference/JSON-RPC-API)
+
+

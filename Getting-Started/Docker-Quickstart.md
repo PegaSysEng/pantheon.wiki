@@ -95,7 +95,7 @@ If you don't have Metamask running, the block explorer works directly without co
 ### Run the explorer
 Access the explorer using the `Web block explorer address` displayed when starting the private network.
 
-![Explorer screenshot](explorer_screenshot.png)
+![Explorer screenshot](../explorer_screenshot.png)
 
 You will see the already mined blocks on the right, and some stats about the RPC node we are connected to on the left.
 
@@ -244,7 +244,7 @@ and go to the explorer to check that your transaction is validated.
 You should see a block in the list with one transaction, and you can look at the detail of the block
 and of the transactions.
 
-![Explorer block detail screenshot](explorer_confirmed_tx_screenshot.png)
+![Explorer block detail screenshot](../explorer_confirmed_tx_screenshot.png)
 
 ### Playing with the Truffle Pet Shop tutorial
 

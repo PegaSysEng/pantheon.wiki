@@ -4,7 +4,7 @@
 - [Using the Pantheon JSON-RPC API](#using-the-pantheon-json-rpc-api)
   - [Endpoint Address and Port](#endpoint-address-and-port)
   - [HTTP and WebSocket Requests](#http-and-websocket-requests)
-  - [Default Block Parameter](#default-block-parameter)
+  - [Block Parameter](#block-parameter)
   - [JSON-RPC Methods](#json-rpc-methods)
 - [JSON-RPC API Reference](#json-rpc-api-reference)
 - [Object Reference](#objects)
@@ -58,15 +58,15 @@ After the connection is established, the terminal will display a '>' prompt. Sen
 {"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}
 ```
 
-### Default Block Parameter
+### Block Parameter
 
-When you make requests that might have different results depending on the block accessed, the default block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a default block parameter.
+When you make requests that might have different results depending on the block accessed, the block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a block parameter.
 
-The default block parameter can have the following values:
-* `blockNumber` : *QUANTITY* - Block number. Can be specified in hexadecimal or decimal. 0 represents the genesis block.
-* `earliest` : *TAG* - Earliest (genesis) block. 
-* `latest` : *TAG* - Last block mined.
-* `pending` : *TAG* - Next block to be mined.
+The block parameter can have the following values:
+* `blockNumber` : `quantity` - Block number. Can be specified in hexadecimal or decimal. 0 represents the genesis block.
+* `earliest` : `tag` - Earliest (genesis) block. 
+* `latest` : `tag` - Last block mined.
+* `pending` : `tag` - Last block mined plus pending transactions.
 
 ## JSON-RPC Methods
 
@@ -505,7 +505,7 @@ Returns the account balance of the specified address.
 
 `DATA` - 20-byte account address from which to retrieve the balance.
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -539,7 +539,7 @@ Returns the value of a storage position at a specified address.
 
 `QUANTITY` - Integer index of the storage position.
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -573,7 +573,7 @@ Returns the number of transactions sent from a specified address.
 
 `DATA` - A 20-byte account address.
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -632,7 +632,7 @@ Returns the number of transactions in a block matching the specified block numbe
 
 ##### Parameters
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -692,7 +692,7 @@ Returns the number of uncles in a block matching the specified block number.
 
 ##### Parameters
 
-`QUANTITY|TAG` - Integer representing either the 0-based index of the block within the blockchain, or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing either the 0-based index of the block within the blockchain, or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -723,7 +723,7 @@ Returns the code of the smart contract at the specified address. Compiled smart 
 
 `DATA` - 20-byte contract address.
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -751,7 +751,7 @@ ________________________________________
 
 Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract.  
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](Using-Pantheon#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon#eth_call-or-eth_sendrawtransaction).
 
 To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
 
@@ -792,13 +792,13 @@ ________________________________________
 
 Invokes a contract function locally and does not change the state of the blockchain. 
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](Using-Pantheon#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon#eth_call-or-eth_sendrawtransaction).
 
 ##### Parameters
 
 *OBJECT* - [Transaction call object](#transaction-call-object).
 
-*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -807,7 +807,7 @@ You can interact with contracts using [eth_sendRawTransaction or eth_call](Using
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_c****all","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -835,7 +835,7 @@ Generates and returns an estimate of how much gas is necessary to allow the tran
 
 *OBJECT* - [Transaction call object](#transaction-call-object).
 
-*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+*QUANTITY|TAG* - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 ##### Returns
 
@@ -844,7 +844,7 @@ Generates and returns an estimate of how much gas is necessary to allow the tran
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{"from":"0x687422eea2cb73b5d3e242ba5456b782919afc85","to":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","value":"1.0"}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_estimateGas","params":[{"from":"0x687422eea2cb73b5d3e242ba5456b782919afc85","to":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","value":"0x1"}],"id":53}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -918,7 +918,7 @@ Returns information about a block by block number.
 
 ##### Parameters
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 `Boolean` - If `true`, returns the full [transaction objects](#transaction-object); if `false`, returns only the hashes of the transactions.
 
@@ -1065,7 +1065,7 @@ Returns transaction information for the specified block number and transaction i
 
 ##### Parameters
 
-`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter).
+`QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
 `QUANTITY` - The transaction index position.
 
@@ -1615,8 +1615,8 @@ Parameter for [eth_newFilter](#eth_newFilter) and [eth_getLogs](#eth_getlogs).
 
 | Key   |   Type            | Required/Optional | Value  |  
 |-------|:-----------------:|:-----------------:|------|
-| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
-| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Default Block Parameter](#the-default-block-paramter). Default is `latest`.|
+| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-paramter). Default is `latest`.|
+| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-paramter). Default is `latest`.|
 | `address`| Data &#124; Array | Optional | Contract address or array of addresses from which logs originate.|
 | `topics` | Array of Data, 32 bytes each | Optional| Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options. |
 

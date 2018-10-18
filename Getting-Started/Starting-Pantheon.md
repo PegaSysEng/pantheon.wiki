@@ -1,6 +1,6 @@
 # Starting Pantheon
 
-Pantheon nodes can be used for varying purposes as described in the [Overview](Overview.md). Nodes can connect to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
+Pantheon nodes can be used for varying purposes as described in the [Overview](../Overview.md). Nodes can connect to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
 
 ## Local Block Data
 
@@ -28,7 +28,7 @@ To run a node on mainnet with the HTTP JSON-RPC service enabled:
 
 ## Run a Node on Ropsten Testnet 
 
-Replace `<path>` with the path to the `/patheon` directory. 
+Replace `<path>` with the path to the `/pantheon` directory. 
 
 To run a node on Ropsten: 
 
