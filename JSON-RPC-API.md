@@ -1477,17 +1477,35 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getWork","params":[],"id":1}
 ________________________________________
 #### debug_traceTransaction
 
-Traces a map of the specified transaction.
+Attempts to run the transaction as it was executed on the network. It will replay transactions that might already have been executed before it attempts to execute the transaction that corresponds to the specified hash.
+
+You can use this method with tools such as Remix when you want to execute a transaction step-by-step.
 
 ##### Parameters
 
-`transactionHash` : `DATA` - The transaction hash.
+`transactionHash` : `data` - The transaction hash.
 
-`hashMap` : `array of data` - A map of the transaction hashes.
+`options` : `string` - (Optional) Specifies request options as follows:
+* `disableStorage` : `BOOL` - `true` disables storage capture. The default is `false`.
+* `disableMemory` : `BOOL` - `true` disables memory capture. The default is `false`.
+* `disableStack` : `BOOL` - `true` disables stack capture. The default is `false`.
+* `tracer` : `STRING` - A tracer object that enables JavaScript-based transaction tracing. If you specify a tracer object, the previous four arguments are ignored. A tracer object has two methods, `step` and `result`:
+  * `step` is a function that takes two arguments, `log` and `db`. This function is called for each step of the EVM, or when an error occurs, as the specified transaction is traced.
+  * `log` has the following fields:
+    * `pc` : `number` - The current program counter.
+    * `op` : `object` - An `OpCode` object representing the current opcode.
+    * `gas` : `number` - The amount of gas remaining.
+    * `gasPrice` : `number` - The cost in wei of each unit of gas.
+    * `memory` : `object` - A structure representing the contract's memory space.
+    * `stack` : `array[big.Int]` - The EVM execution stack.
+    * `depth` : `number` - The execution depth.
+    * `account` : `data` - The address of the account executing the current operation.
+    * `err` : If an error occured, this field contains information about the error. If `err` is non-null, you can ignore all other fields.
+* `timeout` : `STRING` - A duration string that overrides the default timeout of 5 seconds for JavaScript-based tracing calls. A duration string is a signed sequence of decimal numbers, each with an optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "Âµs"), "ms", "s", "m", "h".
 
 ##### Returns
 
-None
+A `tracer` object, as described above.
 
 ##### Request
 
@@ -1505,13 +1523,15 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","paramsâ
 ________________________________________
 #### miner_start
 
+Starts the CPU mining process on the client.
+
 ##### Parameters
 
 None
 
 ##### Returns
 
-None
+`result` :  `boolean | integer` - `true` if the mining start request was received successfully; otherwise returns an error. An example of an error condition would be when a coinbase has not been specified.
 
 ##### Request
 
@@ -1529,7 +1549,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}
 ________________________________________
 #### miner_stop
 
-Stops mining on the client.
+Stops the CPU mining process on the client.
 
 ##### Parameters
 
@@ -1537,7 +1557,7 @@ None
 
 ##### Returns
 
-None
+`result` :  `boolean | integer` - `true` if the mining stop request was received successfully; otherwise returns an error. An example of an error condition would be when a coinbase has not been specified.
 
 ##### Request
 
@@ -1550,6 +1570,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":1}'
 ```json
 {...}
 ```
+
+
 _______________________________________
 ## Objects
 
