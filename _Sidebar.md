@@ -1,9 +1,14 @@
 - [Overview](Overview)
-- [Installation](Installation)
-- [Basic Quickstart](Quickstart)
-- [Docker Quickstart](Docker-Quickstart)
-- [Pantheon CLI Reference](Pantheon-CLI-Syntax)
-- [JSON-RPC API Reference](JSON-RPC-API)
-- [Starting Pantheon](Starting-Pantheon)
+- [Getting Started](Getting-Started)
+    - [Installation](Installation)
+    - [Basic Quickstart](Quickstart)
+    - [Docker Quickstart](Docker-Quickstart)
+    - [Starting Pantheon](Starting-Pantheon)
 - [Using Pantheon](Using-Pantheon)
-- [Debugging Pantheon](Debugging)
+    - [Debugging Pantheon](Debugging)
+- [Reference]
+    - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
+    - [JSON-RPC API Reference](JSON-RPC-API)
+
+
+
