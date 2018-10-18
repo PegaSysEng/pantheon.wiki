@@ -5,6 +5,10 @@
     - [Docker Quickstart](Docker-Quickstart)
     - [Starting Pantheon](Starting-Pantheon)
 - [Using Pantheon](Using-Pantheon)
+    - [Creating and Sending Transactions](Transactions)
+    - [Filters](Filters)
+    - [Testing and Developing Nodes](Testing-Developing-Nodes)
+    - [Mining](Mining)
     - [Debugging Pantheon](Debugging)
 - Reference
     - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
