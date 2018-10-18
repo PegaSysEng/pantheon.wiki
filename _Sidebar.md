@@ -6,7 +6,7 @@
     - [Starting Pantheon](Starting-Pantheon)
 - [Using Pantheon](Using-Pantheon)
     - [Debugging Pantheon](Debugging)
-- [Reference]
+- Reference
     - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
     - [JSON-RPC API Reference](JSON-RPC-API)
 
