@@ -96,7 +96,7 @@ If you don't have Metamask running, the block explorer works directly without co
 
 Access the explorer using the `Web block explorer address` displayed when starting the private network.
 
-![Explorer screenshot](../explorer_screenshot.png)
+![Block Explorer](https://raw.githubusercontent.com/wiki/PegaSysEng/pantheon/explorer_screenshot.png?token=ApWTImDXVwGvabPJmntnI3F_deENUeguks5b0l1_wA%3D%3D)
 
 You will see the already mined blocks on the right, and some stats about the RPC node we are connected to on the left.
 
@@ -250,7 +250,7 @@ and go to the explorer to check that your transaction is validated.
 You should see a block in the list with one transaction, and you can look at the detail of the block
 and of the transactions.
 
-![Explorer block detail screenshot](../explorer_confirmed_tx_screenshot.png)
+![Explorer block detail screenshot](https://raw.githubusercontent.com/wiki/PegaSysEng/pantheon/explorer_confirmed_tx_screenshot.png?token=ApWTIom75kWS_llh5vhaAErX6k5Xm0NPks5b0l23wA%3D%3D)
 
 ### Playing with the Truffle Pet Shop Tutorial
 

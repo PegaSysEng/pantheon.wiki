@@ -68,9 +68,6 @@ The `--rpc-enabled` option starts the JSON-RPC service.
 
 The terminal output will indicate that the node is synchronizing.
 
-[*Verify: Note the block and genesis files present in `~/pantheon/ethereum/jsonrpc/src/test/resources/net/consensys/pantheon/ethereum/jsonrpc/` are not working.*]
-
-
 ## Test the Pantheon Node
 
 #### Make JSON-RPC Requests using curl
