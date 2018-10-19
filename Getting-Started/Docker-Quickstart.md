@@ -29,12 +29,12 @@ This tutorial uses [Docker Compose](https://docs.docker.com/compose/) to simplif
 running in a private network. To run the containers, go to the `pantheon` directory and run the following shell command:
 
 ```bash
-./runPantheonPrivateNetwork.sh
+quickstart/runPantheonPrivateNetwork.sh
 ```
 
 This script builds Pantheon, builds the images and runs the containers. It will also scale the regular node container to four containers to simulate a network with enough peers to synchronize.
 
-When the `./runPantheonPrivateNetwork.sh` script ends, it lists the running services:
+When the `quickstart/runPantheonPrivateNetwork.sh` script ends, it lists the running services:
 
 ```
          Name                       Command               State                           Ports
@@ -67,7 +67,7 @@ Web block explorer address          : http://localhost:32770   *
 To display this list at any time, run:
 
 ```bash
-./listQuickstartServices.sh
+quickstart/listQuickstartServices.sh
 ```
 
 ## Block Explorer
@@ -110,7 +110,7 @@ You can run RPC requests on `rpcnode`, the node that is exposed to the host in o
 
 In this tutorial, note that the `http://localhost:http-rpc-port` placeholder is `http://localhost: 32769`.
 
-> **Note:** Make sure to replace `port` with the one provided in the `./listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`.
+> **Note:** Make sure to replace `port` with the one provided in the `quickstart/listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`.
 The dynamic docker port mapping changes each time you run the network.
 
 ### Requesting the Node Version
@@ -322,4 +322,4 @@ Your are then able to see the transactions and contracts deployed on your local 
 
 ## Shut Down the Network and Remove the Nodes
  
-To shut down the network, you can use the script `./removePantheonPrivateNetwork.sh`; this will stop and destroy all containers.
+To shut down the network, you can use the script `quickstart/removePantheonPrivateNetwork.sh`; this will stop and destroy all containers.
