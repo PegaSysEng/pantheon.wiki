@@ -36,7 +36,7 @@ This script builds Pantheon, builds the images and runs the containers. It will 
 
 When the `./runPantheonPrivateNetwork.sh` script ends, it lists the running services:
 
-```text
+```
          Name                       Command               State                           Ports
 -----------------------------------------------------------------------------------------------------------------------
 quickstart_bootnode_1    /opt/pantheon/bootnode_sta ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
@@ -52,7 +52,7 @@ quickstart_rpcnode_1     /opt/pantheon/node_start.s ...   Up      30303/tcp, 303
 
 And a friendly recap of the entrypoints :
 
-```text
+```
 ****************************************************************
 JSON-RPC HTTP service endpoint      : http://localhost:32769   *
 JSON-RPC WebSocket service endpoint : http://localhost:32768   *
