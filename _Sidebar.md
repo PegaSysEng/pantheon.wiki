@@ -1,10 +1,10 @@
 - [Overview](Overview)
-- [Getting Started](Getting-Started)
+- Getting Started
     - [Installation](Installation)
     - [Basic Quickstart](Quickstart)
     - [Docker Quickstart](Docker-Quickstart)
     - [Starting Pantheon](Starting-Pantheon)
-- [Using Pantheon](Using-Pantheon)
+- Using Pantheon
     - [Creating and Sending Transactions](Transactions)
     - [Filters](Filters)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
