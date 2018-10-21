@@ -114,9 +114,7 @@ You can whitelist one or more domains with a comma-separated list. For example:
 For development purposes, you can use `"all"` to accept requests from any domain, but we don't recommend this for production code.
 </dd>
 
-<br>
-  <dt><code>--sync-mode=&lt;MODE></code></dt>
-  <dd>Synchronization mode. Value can be <code>FULL</code> or <code>FAST</code>. The default is <code>FULL</code>.</dd>
+
 <br>
   <dt><code>--ws-enabled</code></dt>
   <dd>Set to <code>true</code> to enable the WS-RPC (WebSockets) service. The default is <code>false</code>.</dd>
