@@ -6,6 +6,7 @@
     - [Starting Pantheon](Starting-Pantheon)
 - Using Pantheon
     - [Creating and Sending Transactions](Transactions)
+    - [Using Wallets for Account Management](Account-Management)
     - [Filters](Filters)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
     - [Mining](Mining)
