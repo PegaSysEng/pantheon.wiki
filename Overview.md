@@ -6,6 +6,7 @@
 
 * [What is Pantheon?](#what-is-pantheon)
 * [What can you do with Pantheon?](#what-can-you-do-with-pantheon)
+* [What doesn't Pantheon support?](#what-doesnt-pantheon-support)
 * Architecture
 
 
@@ -26,6 +27,13 @@ Pantheon includes a [command line interface](Pantheon-CLI-Syntax) and [JSON-RPC 
 * Smart contract development
 * Decentralized application (Dapp) development
 
-The Pantheon client supports common smart contract and Dapp development, deployment, and operational use cases, using tools such as [Truffle](http://truffleframework.com/), [Remix](https://github.com/ethereum/remix), and [web3j](https://web3j.io/). The client supports common JSON-RPC API methods such as eth, net, web3, debug, and miner (note that it doesn't support Whisper or Swarm).
+The Pantheon client supports common smart contract and Dapp development, deployment, and operational use cases, using tools such as [Truffle](http://truffleframework.com/), [Remix](https://github.com/ethereum/remix), and [web3j](https://web3j.io/). The client supports common JSON-RPC API methods such as eth, net, web3, debug, and miner.
+
+### What doesn't Pantheon support? 
+
+Pantheon doesn't support:
+* [Account management](Account-Management)
+* Whisper
+* Swarm. 
 
 ### Architecture

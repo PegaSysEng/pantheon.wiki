@@ -68,6 +68,14 @@ The block parameter can have the following values:
 * `latest` : `tag` - Last block mined.
 * `pending` : `tag` - Last block mined plus pending transactions.
 
+## Account Management Not Supported by Pantheon
+
+Account management relies on private key management in the client which is not implemented by Pantheon. 
+
+Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transaction; `eth_sendTransaction` is not implemented. 
+
+Use wallets for [account management](Account-Management). 
+
 ## JSON-RPC Methods
 
 **[*Note for Alpha release: The following lists only the Pantheon JSON-RPC API commands that are currently fully or partially implemented.*]**
@@ -438,9 +446,7 @@ ________________________________________
 
 Returns a list of account addresses that the client owns.
 
-**NOTE:** This method returns an empty object; this is the correct behavior, not a malfunction, and simply reflects the current state of mainnet.
-
-<pre><DEVELOPMENT NOTE: The Bunyip team spreadsheet indicates that this method returns an empty object; this is not a malfunction, but simply reflects the current state of mainnet. Technically this is correct behavior, but it will change when we have the complete implementation after we start doing key management.></pre>
+**NOTE:** This method returns an empty object because Pantheon [does not support account management](#account-management-not-supported-by-pantheon).
 
 ##### Parameters
 
@@ -448,7 +454,7 @@ None
 
 ##### Returns
 
-`Array of DATA` : A list of 20-byte account addresses that the client owns.
+`Array of data` : List of 20-byte account addresses owned by the client.
 
 ##### Request
 
@@ -755,7 +761,7 @@ You can interact with contracts using [eth_sendRawTransaction or eth_call](../Us
 
 To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
 
-**Note: Pantheon does not implement eth_sendTransaction because this relies on private key management by the client that could potentially be exposed during the transaction.**  
+**Note: Pantheon does not implement [eth_sendTransaction](#account-management-not-supported-by-pantheon).**  
 
 ##### Parameters
 
