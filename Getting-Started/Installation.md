@@ -50,7 +50,7 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 ./gradlew build -x test
 ```
 
-Continue with [Basic Quickstart](Quickstart.md), [Docker Quickstart](Docker-Quickstart.md), or [Starting Pantheon](Starting-Pantheon.md).
+Continue with [Basic Quickstart](Quickstart), [Docker Quickstart](Docker-Quickstart), or [Starting Pantheon](Starting-Pantheon).
 
 ## Installation on Windows
 
