@@ -12,6 +12,7 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
 * Using Pantheon
     * [Creating and Sending Transactions](https://github.com/PegaSysEng/pantheon/wiki/Transactions)
+    * [Using Wallets for Account Management](https://github.com/PegaSysEng/pantheon/wiki/Account-Management)
     * [Filters](https://github.com/PegaSysEng/pantheon/wiki/Filters)
     * [Testing and Developing Nodes](https://github.com/PegaSysEng/pantheon/wiki/Testing-Developing-Nodes)
     * [Mining](https://github.com/PegaSysEng/pantheon/wiki/Mining)
