@@ -1,6 +1,6 @@
 # Starting Pantheon
 
-Pantheon nodes can be used for varying purposes as described in the [Overview](../Overview.md). Nodes can connect to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
+Pantheon nodes can be used for varying purposes as described in the [Overview](../Overview). Nodes can connect to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
 
 ## Local Block Data
 
