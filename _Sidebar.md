@@ -10,6 +10,7 @@
     - [Filters](Filters)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
     - [Mining](Mining)
+    - [RPC Pub/Sub](RPC-PubSub)
     - [Debugging Pantheon](Debugging)
 - Reference
     - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
