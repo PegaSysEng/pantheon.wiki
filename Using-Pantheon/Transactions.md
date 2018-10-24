@@ -2,7 +2,7 @@
 
 You can send signed transactions using the [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method.
 
-These examples describe how to create a signed raw transaction that can be passed to `eth_sendRawTransaction`.
+These examples describe how to create a signed raw transaction that can be passed to [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction).
 
 **To avoid exposing your private keys, create signed transactions offline.**  
 
@@ -38,7 +38,7 @@ For example:
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_sendRawTransaction","params":["0xf86a808203e882520894f17f52151ebef6c7334fad080c5704d77216b732896c6b935b8bbd400000801ca08ce4a6c12f7f273321c5dc03910744f8fb11573fcce8140aa44486d385d22fb3a051f6bcc918bf3f12e06bfccfd1451bea5c517dffee0777ebd50caf177b17f383"],"id":1}' http://localhost:8545
 ```
 
-All accounts and private keys are from the `dev.json` genesis file in the `/pantheon/ethereum/core/src/main/resources` directory.
+All accounts and private keys in the examples are from the `dev.json` genesis file in the `/pantheon/ethereum/core/src/main/resources` directory.
 
 ## Sending Ether
  
