@@ -16,9 +16,8 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Filters](https://github.com/PegaSysEng/pantheon/wiki/Filters)
     * [Testing and Developing Nodes](https://github.com/PegaSysEng/pantheon/wiki/Testing-Developing-Nodes)
     * [Mining](https://github.com/PegaSysEng/pantheon/wiki/Mining)
+    * [RPC Pub/Sub](https://github.com/PegaSysEng/pantheon/wiki/RPC-PubSub)
     * [Debugging Pantheon](/PegaSysEng/pantheon/wiki/Debugging)
 * Reference    
     * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
     * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
-
-
