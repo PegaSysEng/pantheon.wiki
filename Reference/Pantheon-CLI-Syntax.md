@@ -46,7 +46,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-configuration-file). 
   <dt><code>--datadir=&lt;PATH></code></dt>
-  <dd>The path to the Pantheon data directory. The default location is the <code>/build/distributions/pantheon-1.0.0-SNAPSHOT</code> directory in the Pantheon installation directory.</dd>
+  <dd>The path to the Pantheon data directory. The default location is the <code>/build/distributions/pantheon-<version></code> directory in the Pantheon installation directory.</dd>
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#persisting-data). 
 <br>

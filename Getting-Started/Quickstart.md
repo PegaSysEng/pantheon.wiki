@@ -36,12 +36,12 @@ cd build/distributions/
 
 Expand the distribution archive:
 ```bash
-tar -xzf pantheon-0.8.0-SNAPSHOT.tar.gz
+tar -xzf pantheon-<version>.tar.gz
 ```
 
 Move to the expanded folder and run `pantheon` using the script to display command help:
 ```bash
-cd pantheon-0.8.0-SNAPSHOT/
+cd pantheon-<version>/
 bin/pantheon --help
 ```
 
@@ -54,7 +54,7 @@ When the import completes successfully, you should see messages containing the f
 ```bash
 ImportSubCommand | Runs import sub command with blocksImportPath
 
-KeyPairUtil | Generated new key <key> and stored it to ~/pantheon/build/distributions/pantheon-0.8.0-SNAPSHOT/key
+KeyPairUtil | Generated new key <key> and stored it to ~/pantheon/build/distributions/pantheon-<version>/key
 ```
 For more information on using the `pantheon import` subcommand, see [Pantheon CLI Syntax](Pantheon-CLI-Syntax).
 

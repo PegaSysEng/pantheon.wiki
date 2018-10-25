@@ -42,7 +42,7 @@ All accounts and private keys in the examples are from the `dev.json` genesis fi
 
 ## Sending Ether
  
-The following is an example of JS script that displays a signed transaction string to send ether.  
+The following is an example of JavaScript that displays a signed transaction string to send ether.  
 ```bash
 const web3 = require('web3')
 const ethTx = require('ethereumjs-tx')
@@ -86,7 +86,7 @@ console.log("Raw transaction string=" + rawTxHex)
 
 ## Deploying a Contract
 
-The following is an example of `js` script that displays a signed raw transaction string to deploy a contract.
+The following is an example of JavaScript that displays a signed raw transaction string to deploy a contract.
 
 ```bash
 const web3 = require('web3')

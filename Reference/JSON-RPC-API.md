@@ -157,7 +157,7 @@ For an explanation of how to make an HTTP or WebSockets request using this data,
 {
   "jsonrpc" : "2.0",
   "id" : 53,
-  "result" : "pantheon/1.0.0-SNAPSHOT"
+  "result" : "pantheon/1.0.0"
 }
 ```
 

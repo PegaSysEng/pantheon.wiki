@@ -151,7 +151,7 @@ The result should be as follows:
 {
    "jsonrpc" : "2.0",
    "id" : 1,
-   "result" : "pantheon/0.8.0-SNAPSHOT"
+   "result" : "pantheon/0.8.0"
 }
 ```
 Here we simply query the version of the Pantheon node, which confirms the node is running.

@@ -6,7 +6,7 @@ Pantheon nodes can be used for varying purposes as described in the [Overview](O
 
 When connecting to a network other than the network previously connected to, you must either delete the local block data or use the `--datadir` option to specify a different data directory. 
 
-To delete the local block data, delete the `database` directory in the `pantheon/build/distribution/pantheon-0.8.0-SNAPSHOT` directory.
+To delete the local block data, delete the `database` directory in the `pantheon/build/distribution/pantheon-0.8.0-<version>` directory.
 
 ## Genesis Files Provided 
 
