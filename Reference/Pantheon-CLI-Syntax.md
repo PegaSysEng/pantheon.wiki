@@ -44,11 +44,11 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 </dd>
 <br>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-configuration-file). 
   <dt><code>--datadir=&lt;PATH></code></dt>
   <dd>The path to the Pantheon data directory. The default location is the <code>/build/distributions/pantheon-1.0.0-SNAPSHOT</code> directory in the Pantheon installation directory.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#persisting-data). 
 <br>
   <dt><code>--dev-mode</code></dt>
   <dd>
@@ -58,7 +58,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--genesis=&lt;PATH></code></dt>
   <dd>The path to the genesis file. The default is the embedded genesis file in the Pantheon mainnet.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
 <br>
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
   <dd>Specifies the maximium P2P peer connections that can be established. The default is 25.</dd>
@@ -92,7 +92,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--p2p-listen=&lt;HOST:PORT></code></dt>
   <dd>Specifies the host and port on which P2P peer discovery listens. The default is 127.0.0.1:30303.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>--rinkeby</code></dt>
   <dd>Uses the Rinkeby test network.</dd>
@@ -103,7 +103,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--rpc-listen=&lt;HOST:PORT></code></dt>
   <dd>Specifies the host and port on which JSON-RPC listens. The default is 127.0.0.1:8545.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>--rpc-api=&lt;api name>[,<api name>...]...</code></dt>
   <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
@@ -140,7 +140,7 @@ For development purposes, you can use `"all"` to accept requests from any domain
   <dt><code> --ws-listen=&lt;HOST:PORT></code></dt>
   <dd>Host and port for WS-RPC (Websocket) to listen on. The default is 127.0.0.1:8546.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image). 
+> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>-h, --help</code></dt>
   <dd>Show the help message and exit.</dd>
