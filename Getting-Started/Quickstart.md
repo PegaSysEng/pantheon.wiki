@@ -56,7 +56,7 @@ ImportSubCommand | Runs import sub command with blocksImportPath
 
 KeyPairUtil | Generated new key <key> and stored it to ~/pantheon/build/distributions/pantheon-0.8.0-SNAPSHOT/key
 ```
-For more information on using the `pantheon import` subcommand, see [Pantheon CLI Syntax](https://github.com/PegaSysEng/pantheon/Reference/Pantheon-CLI-Syntax).
+For more information on using the `pantheon import` subcommand, see [Pantheon CLI Syntax](Pantheon-CLI-Syntax).
 
 After the import successfully completes, run Pantheon with only the `--rpc-enabled` option:
 ```
