@@ -6,7 +6,7 @@ Bootnodes are used to initially discover peers.
 
 ### Mainnet and Public Testnets
 
-For mainnet and Rinkeby, Pantheon predefines a list of enonde URLs. For Ropsten, bootnodes are specified using the [`--bootnodes` option](../Getting-Started/Starting-Pantheon.md#run-a-node-on-ropsten-testnet). 
+For mainnet and Rinkeby, Pantheon predefines a list of enonde URLs. For Ropsten, bootnodes are specified using the [`--bootnodes` option](Starting-Pantheon#run-a-node-on-ropsten-testnet). 
 
 ### Private Networks
 

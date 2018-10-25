@@ -32,9 +32,9 @@ To propose adding or removing signers using the HTTP JSON-RPC methods, specify t
 ### Adding and Removing Signers
 
 The HTTP JSON-RPC methods used when adding or removing signers are:
-* [clique_propose](../Reference/JSON-RPC-API.md#clique_propose)
-* [clique_getSigners](#clique_getsigners)
-* [clique_discard](../Reference/JSON-RPC-API.md#clique_discard)
+* [clique_propose](JSON-RPC-API#clique_propose)
+* [clique_getSigners](JSON-RPC-API#clique_getsigners)
+* [clique_discard](JSON-RPC-API#clique_discard)
 
 To propose adding a signer, call `clique_propose` specifying the address of the proposed signer and `true`. For example, 
 ```json
