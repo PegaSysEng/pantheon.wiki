@@ -4,6 +4,7 @@
     - [Basic Quickstart](Quickstart)
     - [Docker Quickstart](Docker-Quickstart)
     - [Starting Pantheon](Starting-Pantheon)
+    - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Using Pantheon
     - [Creating and Sending Transactions](Transactions)
     - [Using Wallets for Account Management](Account-Management)
