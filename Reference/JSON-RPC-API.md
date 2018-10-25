@@ -759,7 +759,7 @@ Sends a signed transaction. A transaction can send ether, deploy a contract, or 
 
 You can interact with contracts using [eth_sendRawTransaction or eth_call](Transactions#eth_call-or-eth_sendrawtransaction).
 
-To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
+To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](Transactions).  
 
 **Note: Pantheon does not implement [eth_sendTransaction](#account-management-not-supported-by-pantheon).**  
 
