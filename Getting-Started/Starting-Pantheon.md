@@ -20,11 +20,11 @@ The following genesis files are provided in the `/pantheon/ethereum/core/src/mai
 
 To run a node on the Ethereum mainnet: 
 
-`$ pantheon`
+`$ bin/pantheon`
 
 To run a node on mainnet with the HTTP JSON-RPC service enabled: 
 
-`$ pantheon --rpc-enabled`
+`$ bin/pantheon --rpc-enabled`
 
 ## Run a Node on Ropsten Testnet 
 

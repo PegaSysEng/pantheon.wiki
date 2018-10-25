@@ -10,6 +10,7 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Quickstart)
     * [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Docker-Quickstart)
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
+    * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
 * Using Pantheon
     * [Creating and Sending Transactions](https://github.com/PegaSysEng/pantheon/wiki/Transactions)
     * [Using Wallets for Account Management](https://github.com/PegaSysEng/pantheon/wiki/Account-Management)

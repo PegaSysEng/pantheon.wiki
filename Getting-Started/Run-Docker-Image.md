@@ -1,0 +1,125 @@
+# Run Pantheon from Docker Image
+
+A Docker image is provided to run a Pantheon node in a Docker container. 
+
+Use this Docker image to run a single Pantheon node without installing Pantheon. 
+
+## Prerequisites
+
+To run Pantheon from the Docker image, you must have the following installed:
+
+- Linux or Mac OS
+
+- [Docker and Docker-compose](https://docs.docker.com/compose/install/) 
+
+## Quickstart
+
+To run a Pantheon node in a container connected to the Ethereum mainnet: 
+
+```json
+docker run pegasyseng/pantheon:latest
+```
+
+## Command Line Options 
+ 
+The following Pantheon command line options cannot be used when running Pantheon from the Docker image: 
+* `--datadir`, see [Persisting Data](#persisting-data)
+* `--config`, see [Custom Configuration File](#custom-configuration-file)
+* `--genesis`, see [Custom Genesis File](#custom-genesis-file).
+* `--rpc-listen`, `--p2plisten`, `--ws-listen`, see [Specifying Ports](#specifying-ports)
+
+All other [Pantheon command line options](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax) work in the same way as when Pantheon is installed locally.
+
+### Persisting Data 
+
+Specify a Docker volume to persist data between stopping and restarting the container. This is the equivalent of specifying the `-datadir` option. 
+
+If a Docker volume is not specified, all data saved to the data directory is removed each time the container is stopped. 
+
+To run Pantheon specifying a volume for the data directory: 
+
+```json
+docker run -v /<myvolume/pantheon>:/var/lib/pantheon pegasyseng/pantheon:latest
+``` 
+
+Where `<myvolume/pantheon>` is the directory to which the data is saved.  
+
+### Custom Configuration File 
+
+Specify a custom configuration file to provide a file containing key/value pairs for command line options. This is the equivalent of specifying the `--config` option. 
+
+To run Pantheon specifying a custom configuration file: 
+```json
+docker run -v </path/myconf.toml>:/etc/pantheon/pantheon.conf pegasyseng/pantheon:latest
+```
+
+Where `myconf.toml` is your custom configuration file and `path` is the absolute path to the file. For example:
+```json
+docker run -v /Users/madelinemurray/pegasys-jenkins/docker/pantheon/myconf.toml:/etc/pantheon/pantheon.conf pegasyseng/pantheon:latest
+```
+
+### Custom Genesis File 
+
+Specify a custom genesis file to configure the blockchain. This is equivalent to specifying the `--genesis` option.
+
+To run Pantheon specifying a custom genesis file: 
+```json
+docker run -v </path/mygenesis.json>:/etc/pantheon/genesis.json pegasyseng/pantheon:latest
+```
+
+Where `mygenesis.json` is your custom configuration file and `path` is the absolute path to the file. For example:
+```json
+docker run -v /Users/madelinemurray/pegasys-jenkins/docker/pantheon/mygenesis.json:/etc/pantheon/genesis.json pegasyseng/pantheon:latest
+```
+
+### Exposing Ports
+
+Expose ports for P2P peer discovery, JSON-RPC service, and WebSockets. This is required to use the defaults ports or specify different ports (the equivalent of specifying the `--rpc-listen`, `--p2plisten`, `--ws-listen` options).
+
+To run Pantheon exposing local ports for access: 
+```json
+docker run -p <localportJSON-RPC>:8545 -p <localportWS>:8546 -p <localportP2P>:30303 pegasyseng/pantheon:latest --rpc-enabled --ws-enabled
+```
+
+For example, to enable RPC calls to http://127.0.0.1:8545 and P2P discovery on http://127.0.0.1:13001:
+```json
+docker run -p 8545:8545 -p 13001:30303 pegasyseng/pantheon:latest --rpc-enabled
+```
+ 
+## Starting Pantheon 
+
+### Run a Node on Ethereum Mainnet 
+
+To run a node on the Ethereum mainnet: 
+
+```json
+docker run -v /<myvolume/pantheon>:/var/lib/pantheon pegasyseng/pantheon:latest
+```
+
+To run a node on mainnet with the HTTP JSON-RPC service enabled: 
+```json
+docker run -p 8545:8545 -v /<myvolume/pantheon>:/var/lib/pantheon pegasyseng/pantheon:latest --rpc-enabled
+```
+
+## Run a Node on Ropsten Testnet 
+
+Save a local copy of the [Ropsten genesis file](https://github.com/PegaSysEng/pantheon/blob/master/ethereum/core/src/main/resources/ropsten.json). 
+
+To run a node on Ropsten: 
+```json
+docker run -v /<myvolume/pantheon/ropsten>:/var/lib/pantheon -v ropsten.json:/etc/pantheon/genesis.json pegasyseng/pantheon:latest --network-id=3 --bootnodes=enode://6332792c4a00e3e4ee0926ed89e0d27ef985424d97b6a45bf0f23e51f0dcb5e66b875777506458aea7af6f9e4ffb69f43f3778ee73c81ed9d34c51c4b16b0b0f@52.232.243.152:30303,enode://94c15d1b9e2fe7ce56e458b9a3b672ef11894ddedd0c6f247e0f1d3487f52b66208fb4aeb8179fce6e3a749ea93ed147c37976d67af557508d199d9594c35f09@192.81.208.223:30303
+```
+
+## Run a Node on Rinkeby Testnet 
+
+To run a node on Rinkeby: 
+```json
+docker run -v /<myvolume/pantheon/rinkeby>:/var/lib/pantheon pegasyseng/pantheon:latest --rinkeby
+```
+
+## Run a Node for Testing 
+
+To run a node that mines blocks at a rate suitable for testing purposes with WebSockets enabled: 
+```json
+docker run -p 8546:8546 -v /<myvolume/pantheon/testnode>:/var/lib/pantheon pegasyseng/pantheon:latest --dev-mode --bootnodes= --miner-enabled --miner-coinbase fe3b557e8fb62b89f4916b721be55ceb828dbd73 --rpc-cors-origins "all" --ws-enabled
+```
