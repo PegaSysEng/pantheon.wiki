@@ -74,7 +74,7 @@ Account management relies on private key management in the client which is not i
 
 Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transaction; `eth_sendTransaction` is not implemented. 
 
-Use wallets for [account management](../Using-Pantheon/Account-Management.md). 
+Use wallets for [account management](Account-Management). 
 
 ## JSON-RPC Methods
 
@@ -757,9 +757,9 @@ ________________________________________
 
 Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract.  
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon/Transactions.md#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](Transactions#eth_call-or-eth_sendrawtransaction).
 
-To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
+To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](Transactions).  
 
 **Note: Pantheon does not implement [eth_sendTransaction](#account-management-not-supported-by-pantheon).**  
 
@@ -798,7 +798,7 @@ ________________________________________
 
 Invokes a contract function locally and does not change the state of the blockchain. 
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon/Transactions.md#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](Transactions#eth_call-or-eth_sendrawtransaction).
 
 ##### Parameters
 

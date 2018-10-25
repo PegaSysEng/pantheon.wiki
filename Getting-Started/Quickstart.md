@@ -15,7 +15,7 @@ During the tutorial, you'll import a test block file to provide the initial bloc
 
 ## Installation
 
-Install Java, Git, and Pantheon for your platform as described in [Installation](Installation.md), then proceed through the following steps.
+Install Java, Git, and Pantheon for your platform as described in [Installation](Installation), then proceed through the following steps.
 
 
 ## Run Pantheon
@@ -27,7 +27,7 @@ In the first terminal, go to the `~/pantheon` folder:
 cd pantheon
 ```
 
-Build Pantheon as described in [Installation](Installation.md).
+Build Pantheon as described in [Installation](Installation).
 
 To run `pantheon`, go to the distribution folder:
 ```bash
@@ -56,7 +56,7 @@ ImportSubCommand | Runs import sub command with blocksImportPath
 
 KeyPairUtil | Generated new key <key> and stored it to ~/pantheon/build/distributions/pantheon-0.8.0-SNAPSHOT/key
 ```
-For more information on using the `pantheon import` subcommand, see [Pantheon CLI Syntax](../Reference/Pantheon-CLI-Syntax.md).
+For more information on using the `pantheon import` subcommand, see [Pantheon CLI Syntax](Pantheon-CLI-Syntax).
 
 After the import successfully completes, run Pantheon with only the `--rpc-enabled` option:
 ```
