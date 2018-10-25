@@ -31,15 +31,27 @@ clone the repository.
 ## Build Docker Images and Start Services and Network
  
 This tutorial uses [Docker Compose](https://docs.docker.com/compose/) to simplify assembling images and 
-running in a private network. To run the containers, go to the `pantheon` directory and run the following shell command:
+running in a private network. To run the containers, go to the `pantheon` directory and run the following commands:
+
+> On Linux/Mac, run the following shell command provided with the code:
 
 ```bash
 quickstart/runPantheonPrivateNetwork.sh
 ```
 
+> On Windows, run the following docker-compose commands:
+
+```bash
+// Run the Docker containers
+quickstart\docker-compose -f docker-compose.yml up -d --scale node=4
+
+// List the endpoints
+quickstart\docker-compose -f docker-compose.yml port explorer 80
+```
+
 This script builds Pantheon, builds the images and runs the containers. It will also scale the regular node container to four containers to simulate a network with enough peers to synchronize.
 
-When the `quickstart/runPantheonPrivateNetwork.sh` script ends, it lists the running services:
+When the process ends, it lists the running services:
 
 ```
          Name                       Command               State                           Ports
@@ -55,7 +67,7 @@ quickstart_rpcnode_1     /opt/pantheon/node_start.s ...   Up      30303/tcp, 303
                                                                   0.0.0.0:32769->8545/tcp, 0.0.0.0:32768->8546/tcp
 ```
 
-And a friendly recap of the entrypoints :
+This is followed by a helpful list of the endpoints:
 
 ```
 ****************************************************************
@@ -69,11 +81,18 @@ Web block explorer address          : http://localhost:32770   *
 - Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp.
 - Use the **Web block explorer address** to display the block explorer web application. You can invoke the block explorer by clicking on the endpoint link or by entering the URL in your web browser.
 
-To display this list at any time, run:
+> On Linux/Mac, to display the list of endpoints again, run the following shell command:
 
 ```bash
 quickstart/listQuickstartServices.sh
 ```
+
+> On Windows, to display the list of endpoints again run the following docker-compose command:
+
+```bash
+quickstart\docker-compose -f docker-compose.yml port explorer 80
+```
+
 
 ## Block Explorer
 
@@ -323,8 +342,22 @@ When you have to run a truffle command, you only have to indicate the right netw
 truffle migrate --network quickstartWallet
 ```
 
-Your are then able to see the transactions and contracts deployed on your local docker network if you have a look in the block explorer.
+You're now able to see the transactions and contracts deployed on your local docker network on the block explorer.
 
 ## Shut Down the Network and Remove the Nodes
  
-To shut down the network, you can use the script `quickstart/removePantheonPrivateNetwork.sh`; this will stop and destroy all containers.
+To shut down the network and delete all containers:
+
+> On Linux/Mac, run the following shell command:
+
+```bash
+quickstart/removePantheonPrivateNetwork.sh
+```
+
+> On Windows, run the following docker-compose commands:
+
+```bash
+quickstart\docker-compose -f docker-compose.yml down
+
+quickstart\docker-compose -f docker-compose.yml rm -sfv
+```
