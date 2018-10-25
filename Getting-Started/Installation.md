@@ -4,7 +4,7 @@
 
 >**Note** If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), this section is not relevant. 
 >
-> Continue with [Basic Quickstart](Quickstart.md) or [Starting Pantheon](Starting-Pantheon.md).
+> Continue with [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 ## Contents
 
@@ -54,7 +54,7 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 ./gradlew build -x test
 ```
 
-Continue with [Basic Quickstart](Quickstart.md), [Docker Quickstart](Docker-Quickstart.md), or [Starting Pantheon](Starting-Pantheon.md).
+Continue with [Basic Quickstart](Quickstart), [Docker Quickstart](Docker-Quickstart), or [Starting Pantheon](Starting-Pantheon).
 
 ## Installation on Windows
 
