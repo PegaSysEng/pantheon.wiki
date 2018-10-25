@@ -18,7 +18,7 @@ Example JS scripts are provided to create signed raw transaction strings to:
 
 > **Note:** [Node.js](https://nodejs.org/en/download/) must be installed to run JS scripts. 
 
-The example JS scripts can be used to create raw transactions to send in the private network created by the [Docker Quickstart](../#docker-quickstart). The `JSON-RPC endpoint` in the examples must be updated to the endpoint for the private network displayed after running the `quickstart/runPantheonPrivateNetwork.sh` script. 
+The example JS scripts can be used to create raw transactions to send in the private network created by the [Docker Quickstart](../Getting-Started/Docker-Quickstart.md#docker-quickstart-tutorial). The `JSON-RPC endpoint` in the examples must be updated to the endpoint for the private network displayed after running the `quickstart/runPantheonPrivateNetwork.sh` script. 
 
 To create and display the transaction string, run the JS script. For example:
 
@@ -125,7 +125,7 @@ console.log("Raw transaction string=" + rawTxHex);
 
 ## eth_call or eth_sendRawTransaction
 
-You can interact with contracts using [eth_call](JSON-RPC-API#eth_call) or [eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction). 
+You can interact with contracts using [eth_call](../Reference/JSON-RPC-API.md#eth_call) or [eth_sendRawTransaction](../Reference/JSON-RPC-API.md#eth_sendrawtransaction). 
 
 |eth_call  | eth_sendRawTransaction |
 |--------|--------|

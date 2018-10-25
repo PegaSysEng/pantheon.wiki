@@ -1,6 +1,6 @@
 ## Contents
 
-- [Pantheon JSON-RPC API](#json-rpc-api)
+- [Pantheon JSON-RPC API](#pantheon-json-rpc-api)
 - [Using the Pantheon JSON-RPC API](#using-the-pantheon-json-rpc-api)
   - [Endpoint Address and Port](#endpoint-address-and-port)
   - [HTTP and WebSocket Requests](#http-and-websocket-requests)
@@ -74,7 +74,7 @@ Account management relies on private key management in the client which is not i
 
 Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transaction; `eth_sendTransaction` is not implemented. 
 
-Use wallets for [account management](Account-Management). 
+Use wallets for [account management](../Using-Pantheon/Account-Management.md). 
 
 ## JSON-RPC Methods
 
@@ -106,12 +106,12 @@ The following lists the Pantheon JSON-RPC API commands:
 * [eth_getTransactionCount](#eth_gettransactioncount)
 * [eth_getBlockTransactionCountByHash](#eth_getblocktransactioncountbyhash)
 * [eth_getBlockTransactionCountByNumber](#eth_getblocktransactioncountbynumber)
-* [eth_getUncleCountByBlockHash](#eth_getUncleCountbyblockhash)
+* [eth_getUncleCountByBlockHash](#eth_getunclecountbyblockhash)
 * [eth_getUncleCountByBlockNumber](#eth_getunclecountbyblocknumber)
 * [eth_getCode](#eth_getcode)
 * [eth_sendRawTransaction](#eth_sendrawtransaction)
 * [eth_call](#eth_call)
-* [eth_estimateGas](#eth_estimateGas)
+* [eth_estimateGas](#eth_estimategas)
 * [eth_getBlockByHash](#eth_getblockbyhash)
 * [eth_getBlockByNumber](#eth_getblockbynumber)
 * [eth_getTransactionByHash](#eth_gettransactionbyhash)
@@ -308,7 +308,7 @@ None
 
 `result` : *Object|Boolean* - An object with sync status data or FALSE, when not syncing:
 * `startingBlock` : *QUANTITY* - The block at which the import started (will only be reset, after the sync reached his head).
-* `currentBlock` : *QUANTITY* - The current block, same as [eth_blockNumber](#eth_blockNumber).
+* `currentBlock` : *QUANTITY* - The current block, same as [eth_blockNumber](#eth_blocknumber).
 * `highestBlock`: *QUANTITY* - The estimated highest block.
 
 ##### Request
@@ -757,7 +757,7 @@ ________________________________________
 
 Sends a signed transaction. A transaction can send ether, deploy a contract, or interact with a contract.  
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon/Transactions.md#eth_call-or-eth_sendrawtransaction).
 
 To avoid exposing your private key, create signed transactions offline and send the signed transaction data using this method. For information on creating signed transactions and using `eth_sendRawTransaction`, refer to [Using Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Using-Pantheon#transactions).  
 
@@ -798,7 +798,7 @@ ________________________________________
 
 Invokes a contract function locally and does not change the state of the blockchain. 
 
-You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon#eth_call-or-eth_sendrawtransaction).
+You can interact with contracts using [eth_sendRawTransaction or eth_call](../Using-Pantheon/Transactions.md#eth_call-or-eth_sendrawtransaction).
 
 ##### Parameters
 
@@ -879,7 +879,7 @@ Returns information about the block by hash.
 
 ##### Returns
 
-`result` : *OBJECT* - [Block object](#block) , or `null` when no block is found. 
+`result` : *OBJECT* - [Block object](#block-object) , or `null` when no block is found. 
 
 ##### Request
 
@@ -930,7 +930,7 @@ Returns information about a block by block number.
 
 ##### Returns
 
-`result` : *OBJECT* - [Block object](#block) , or `null` when no block is found. 
+`result` : *OBJECT* - [Block object](#block-object) , or `null` when no block is found. 
 
 ##### Request
 
@@ -1163,7 +1163,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionReceipt","para
 ________________________________________
 #### eth_newFilter
 
-Creates a topic filter with the specified options to notify (log) when the state changes. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+Creates a topic filter with the specified options to notify (log) when the state changes. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1224,7 +1224,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"fromB
 ________________________________________
 #### eth_newBlockFilter
 
-Creates a filter in the node that notifies when a new block arrives. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+Creates a filter in the node that notifies when a new block arrives. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1256,7 +1256,7 @@ Assuming you have previously called `eth_newBlockFilter` two times, it will assi
 ________________________________________
 #### eth_newPendingTransactionFilter
 
-Creates a filter in the node that notifies when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getFilterChanges).
+Creates a filter in the node that notifies when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1288,7 +1288,7 @@ Assuming you have previously called `eth_newBlockFilter` three times, it will as
 ________________________________________
 #### eth_uninstallFilter
 
-Uninstalls a filter with the specified ID. This method should always be called when notification is no longer needed. Note that filters time out when they are not requested with [eth_getFilterChanges](#eth_getFilterChanges) for a period of time.
+Uninstalls a filter with the specified ID. This method should always be called when notification is no longer needed. Note that filters time out when they are not requested with [eth_getFilterChanges](#eth_getfilterchanges) for a period of time.
 
 This method deletes filters of any type: block filters, pending transaction filters, and state (topic) filters.
 
@@ -1368,7 +1368,7 @@ Returns an array of logs matching the filter with the specified ID.
 
 ##### Returns
 
-Same as [eth_getFilterChanges](#eth_getFilterChanges).
+Same as [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Request
 
@@ -1410,7 +1410,7 @@ Returns an array of all logs matching a specified filter object.
 
 ##### Returns
 
-Same as [eth_getFilterChanges](#eth_getFilterChanges).
+Same as [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Request
 
@@ -1617,12 +1617,12 @@ Returned by [eth_getBlockByHash](#eth_getblockbyhash) and [eth_getBlockByNumber]
 
 #### Filter Options Object
 
-Parameter for [eth_newFilter](#eth_newFilter) and [eth_getLogs](#eth_getlogs). 
+Parameter for [eth_newFilter](#eth_newfilter) and [eth_getLogs](#eth_getlogs). 
 
 | Key   |   Type            | Required/Optional | Value  |  
 |-------|:-----------------:|:-----------------:|------|
-| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-paramter). Default is `latest`.|
-| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-paramter). Default is `latest`.|
+| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-parameter). Default is `latest`.|
+| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-parameter). Default is `latest`.|
 | `address`| Data &#124; Array | Optional | Contract address or array of addresses from which logs originate.|
 | `topics` | Array of Data, 32 bytes each | Optional| Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options. |
 
@@ -1634,7 +1634,7 @@ Parameter for [eth_newFilter](#eth_newFilter) and [eth_getLogs](#eth_getlogs).
 
 #### Log Object 
 
-Returned by [eth_getFilterChanges](#eth_getFilterChanges) and [transaction receipt objects](#transaction-receipt-object) can contain an array of log objects.  
+Returned by [eth_getFilterChanges](#eth_getfilterchanges) and [transaction receipt objects](#transaction-receipt-object) can contain an array of log objects.  
 
 | Key   |   Type            |  Value  |  
 |------------|:-----------------:|------|

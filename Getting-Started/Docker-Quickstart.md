@@ -4,7 +4,7 @@ This tutorial describes how to use Pantheon to run a private network of Pantheon
 
 >**Note** To run the Docker Quickstart, you must install Pantheon by [cloning and building](https://github.com/PegaSysEng/pantheon/wiki/Installation). 
 >
-> If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), continue with [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), continue with [Basic Quickstart](Quickstart.md) or [Starting Pantheon](Starting-Pantheon.md).
 
 
 ## Prerequisites
@@ -24,7 +24,7 @@ To run this tutorial, you must have the following installed:
 
 ## Clone Pantheon Source Code
 
-As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
+As indicated in [the installation section](Installation.md#clone-the-pantheon-repository), 
 clone the repository.
 
 
@@ -234,7 +234,7 @@ This is the mining node codebase account:
 
 ### Creating a Transaction Using MetaMask
 
-Once you have [Configured a custom RPC network](#configure-a-custom-rpc-network-in-metamask), [import one of the existing accounts above into 
+Once you have [configured a custom RPC network](#using-the-block-explorer-with-metamask), [import one of the existing accounts above into 
 metamask](https://consensys.zendesk.com/hc/en-us/articles/360004176551-Importing-an-Account-New-UI-)
 using the corresponding private key. 
 

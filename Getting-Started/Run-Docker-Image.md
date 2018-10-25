@@ -26,7 +26,7 @@ The following Pantheon command line options cannot be used when running Pantheon
 * `--datadir`, see [Persisting Data](#persisting-data)
 * `--config`, see [Custom Configuration File](#custom-configuration-file)
 * `--genesis`, see [Custom Genesis File](#custom-genesis-file).
-* `--rpc-listen`, `--p2plisten`, `--ws-listen`, see [Specifying Ports](#specifying-ports)
+* `--rpc-listen`, `--p2plisten`, `--ws-listen`, see [Exposing Ports](#exposing-ports)
 
 All other [Pantheon command line options](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax) work in the same way as when Pantheon is installed locally.
 
