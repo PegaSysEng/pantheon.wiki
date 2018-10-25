@@ -1,4 +1,4 @@
-- [Overview](Overview.md)
+- [Overview](Overview)
 - Getting Started
     - [Installation](Installation)
     - [Basic Quickstart](Quickstart)
