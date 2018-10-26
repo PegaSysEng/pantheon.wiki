@@ -11,7 +11,7 @@
 
 ## Pantheon JSON-RPC API
 
-**[*This content is preliminary and will be published pending tech review for the Pantheon Alpha release.*]**
+**[*This content is preliminary for the Pantheon Alpha release.*]**
 
 The Pantheon JSON-RPC API uses the [JSON](http://json.org/) (RFC 4627) data format, which can represent objects and data fields as collections of name/value pairs, in a relatively readable, hierarchical form. Values have specific data types such as QUANTITIES (decimal integers, hexadecimal numbers, strings) and UNFORMATTED DATA (byte arrays, account addresses, hashes, and bytecode arrays).
 
@@ -126,7 +126,9 @@ The following lists the Pantheon JSON-RPC API commands:
 * [eth_getFilterLogs](#eth_getfilterlogs)
 * [eth_getLogs](#eth_getlogs)
 
+#### ibft Methods
 
+IBFT is not currently supported. Support for IBFT is in active development. 
 ________________________________________
 ## JSON-RPC API Reference
 

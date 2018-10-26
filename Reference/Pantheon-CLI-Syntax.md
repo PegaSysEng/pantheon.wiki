@@ -87,7 +87,9 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>Disables P2P peer discovery. The default is <code>false</code>.</dd>
 <br>
   <dt><code>--ottoman</code></dt>
-  <dd>Synchronize against the Ottoman test network. This is only useful if you are using an IBFT genesis file. For more information, see <a href="https://github.com/ethereum/EIPs/issues/650">IBFT consensus protocol PR #650</a>. The default is <code>false</code>.</dd>
+  <dd>Synchronize against the Ottoman test network. This is only useful if you are using an IBFT genesis file.  The default is <code>false</code>.</dd>
+
+ > **Note:** IBFT is not currently supported. Support for IBFT is in active development. 
 <br>
   <dt><code>--p2p-listen=&lt;HOST:PORT></code></dt>
   <dd>Specifies the host and port on which P2P peer discovery listens. The default is 127.0.0.1:30303.</dd>
@@ -106,7 +108,9 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>--rpc-api=&lt;api name>[,<api name>...]...</code></dt>
-  <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
+  <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3, CLIQUE, IBFT</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
+
+> **Note:** IBFT is not currently supported. Support for IBFT is in active development. 
 <br>
   <dt><code>--rpc-cors-origins=&lt;rpcCorsAllowedOrigins></code></dt>
   <dd>
@@ -134,8 +138,9 @@ For development purposes, you can use `"all"` to accept requests from any domain
 <br>
   <dt><code>--ws-api=&lt;api name>[,<api name>...]...
 </code></dt>
-  <dd>Comma-separated APIs to enable on Websockets channel. The <code>--ws-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
+  <dd>Comma-separated APIs to enable on Websockets channel. The <code>--ws-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3, CLIQUE, IBFT</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
 
+> **Note:** IBFT is not currently supported. Support for IBFT is in active development. 
 <br>
   <dt><code> --ws-listen=&lt;HOST:PORT></code></dt>
   <dd>Host and port for WS-RPC (Websocket) to listen on. The default is 127.0.0.1:8546.</dd>
