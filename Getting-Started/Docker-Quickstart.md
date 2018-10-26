@@ -104,13 +104,13 @@ Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and 
 
 Clicking on the block number to the right of **Best Block** to display the block details. 
 
-![Block Details](ExplorerBlockDetials.png)
+![Block Details](images/ExplorerBlockDetials.png)
 
 You can explore blocks by clicking on the blocks under **Bk** down the left-hand side. 
 
 You can search for a specific block, transaction hash, or address by clicking the magnifying glass in the top left-hand corner. 
 
-![Explorer Search](ExplorerSearch.png)
+![Explorer Search](images/ExplorerSearch.png)
 
 Now lets play with some requests.
 
@@ -355,10 +355,13 @@ quickstart\docker-compose -f docker-compose.yml rm -sfv
 
 ## Stop and Start the Private Network without Removing the Containers 
 
-TODO 
-
 To stop the private network without removing the containers: 
 
 ```bash
-quickstart/removePantheonPrivateNetwork.sh
+quickstart/stopPantheonPrivateNetwork.sh
+```
+
+To restart the private network:
+```bash
+quickstart/resumePantheonPrivateNetwork.sh
 ```
