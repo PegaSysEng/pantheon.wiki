@@ -35,5 +35,3 @@ Pantheon doesn't support:
 * [Account management](./Using-Pantheon/Account-Management.md)
 * Whisper
 * Swarm. 
-
-### Architecture
