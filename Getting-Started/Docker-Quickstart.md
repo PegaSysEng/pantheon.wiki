@@ -11,8 +11,6 @@ This tutorial describes how to use Pantheon to run a private network of Pantheon
 
 To run this tutorial, you must have the following installed:
 
-- Linux or Mac OS
-
 - [Docker and Docker-compose](https://docs.docker.com/compose/install/) 
 
 - [Git command line](https://git-scm.com/)
@@ -24,9 +22,7 @@ To run this tutorial, you must have the following installed:
 
 ## Clone Pantheon Source Code
 
-As indicated in [the installation section](Installation#clone-the-pantheon-repository), 
-clone the repository.
-
+As indicated in [the installation section](Installation#clone-the-pantheon-repository), clone the repository.
 
 ## Build Docker Images and Start Services and Network
  
@@ -54,32 +50,31 @@ This script builds Pantheon, builds the images and runs the containers. It will 
 When the process ends, it lists the running services:
 
 ```
-         Name                       Command               State                           Ports
------------------------------------------------------------------------------------------------------------------------
-quickstart_bootnode_1    /opt/pantheon/bootnode_sta ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_explorer_1    /bin/sh -c npm start             Up      0.0.0.0:32770->3000/tcp
-quickstart_minernode_1   /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_node_1        /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_node_2        /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_node_3        /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_node_4        /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp, 8545/tcp
-quickstart_rpcnode_1     /opt/pantheon/node_start.s ...   Up      30303/tcp, 30303/udp, 8084/tcp,
-                                                                  0.0.0.0:32769->8545/tcp, 0.0.0.0:32768->8546/tcp
+        Name                       Command               State                              Ports                           
+-----------------------------------------------------------------------------------------------------------------------------
+quickstart_bootnode_1    /opt/pantheon/bootnode_sta ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_explorer_1    nginx -g daemon off;             Up      0.0.0.0:32770->80/tcp                                      
+quickstart_minernode_1   /opt/pantheon/node_start.s ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_node_1        /opt/pantheon/node_start.s ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_node_2        /opt/pantheon/node_start.s ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_node_3        /opt/pantheon/node_start.s ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_node_4        /opt/pantheon/node_start.s ...   Up      30303/tcp, 8545/tcp, 8546/tcp                              
+quickstart_rpcnode_1     /opt/pantheon/node_start.s ...   Up      30303/tcp, 0.0.0.0:32769->8545/tcp, 0.0.0.0:32768->8546/tcp
 ```
 
-This is followed by a helpful list of the endpoints:
+This is followed by a list of the endpoints:
 
 ```
 ****************************************************************
-JSON-RPC HTTP service endpoint      : http://localhost:32769   *
-JSON-RPC WebSocket service endpoint : http://localhost:32768   *
-Web block explorer address          : http://localhost:32770   *
+JSON-RPC HTTP service endpoint      : http://localhost:32770/jsonrpc   *
+JSON-RPC WebSocket service endpoint : http://localhost:32770/jsonws   *
+Web block explorer address          : http://localhost:32770   *                                                                             
 ****************************************************************
 ```
 
 - Use the **JSON-RPC HTTP service endpoint** to access the RPC node service from your Dapp or from cryptocurrency wallets such as Metamask.
 - Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp.
-- Use the **Web block explorer address** to display the block explorer web application. You can invoke the block explorer by clicking on the endpoint link or by entering the URL in your web browser.
+- Use the **Web block explorer address** to display the block explorer web application. View the block explorer by entering the URL in your web browser.
 
 > On Linux/Mac, to display the list of endpoints again, run the following shell command:
 
@@ -93,38 +88,29 @@ quickstart/listQuickstartServices.sh
 quickstart\docker-compose -f docker-compose.yml port explorer 80
 ```
 
-
 ## Block Explorer
 
-This tutorial uses a block explorer based on [the MIX project explorer](https://github.com/mix-blockchain/block-explorer.git).
-
-> **Note:** As Yarn is an Apache 2.0 licensed tool, it has been patched to fit this tutorial's needs. (You can view the patches in the quickstart/explorer folder.)
-
-### Using the Block Explorer with MetaMask
-
-Log in to MetaMask if you don't already have it running. The block explorer displays the network to which MetaMask is connected. If you see a **Peer Count** of 100 in the block explorer, it's likely MetaMask is connected to mainnet or one of the testnets such as Ropsten.
-
-To display the private network in the block explorer, you have to configure a custom RPC network.
-
-After you sign in to MetaMask, connect to the private network RPC endpoint by:
-1. In the MetaMask network list, select **Custom RPC**.
-2. In the **New RPC URL** field, enter the `JSON-RPC HTTP service endpoint` displayed when you started the private network.
-
-Save the configuration and return to the MetaMask main screen. Your current network is now set to the private network RPC node.
-
-### Using the Block Explorer without MetaMask
-
-If you don't have Metamask running, the block explorer works directly without configuration. The block explorer integrates its own web3 version and knows the RPC node endpoint.
+This tutorial uses the [Alethio block explorer](https://aleth.io/).
 
 ### Run the Block Explorer
 
 Access the explorer using the `Web block explorer address` displayed when starting the private network.
 
-![Block Explorer](https://raw.githubusercontent.com/wiki/PegaSysEng/pantheon/explorer_screenshot.png?token=ApWTImDXVwGvabPJmntnI3F_deENUeguks5b0l1_wA%3D%3D)
+You will see a summary of the private network displayed.
 
-You will see the already mined blocks on the right, and some stats about the RPC node we are connected to on the left.
+![Block Explorer](ExplorerSummary.png)
 
 Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and the bootnode.
+
+Clicking on the block number to the right of **Best Block** to display the block details. 
+
+![Block Details](ExplorerBlockDetials.png)
+
+You can explore blocks by clicking on the blocks under **Bk** down the left-hand side. 
+
+You can search for a specific block, transaction hash, or address by clicking the magnifying glass in the top left-hand corner. 
+
+![Explorer Search](ExplorerSearch.png)
 
 Now lets play with some requests.
 
@@ -132,7 +118,7 @@ Now lets play with some requests.
 
 You can run RPC requests on `rpcnode`, the node that is exposed to the host in order to listen for requests.
 
-In this tutorial, note that the `http://localhost:http-rpc-port` placeholder is `http://localhost: 32769`.
+In this tutorial, the `http://localhost:http-rpc-port` placeholder is `http://localhost:32770/jsonrpc`.
 
 > **Note:** Make sure to replace `port` with the one provided in the `quickstart/listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`.
 The dynamic docker port mapping changes each time you run the network.
@@ -253,8 +239,13 @@ This is the mining node codebase account:
 
 ### Creating a Transaction Using MetaMask
 
-Once you have [configured a custom RPC network](#using-the-block-explorer-with-metamask), [import one of the existing accounts above into 
-metamask](https://consensys.zendesk.com/hc/en-us/articles/360004176551-Importing-an-Account-New-UI-)
+After you sign in to MetaMask, connect to the private network RPC endpoint by:
+1. In the MetaMask network list, select **Custom RPC**.
+2. In the **New RPC URL** field, enter the `JSON-RPC HTTP service endpoint` displayed when you started the private network.
+
+Save the configuration and return to the MetaMask main screen. Your current network is now set to the private network RPC node.
+
+[Import one of the existing accounts above into metamask](https://consensys.zendesk.com/hc/en-us/articles/360004176551-Importing-an-Account-New-UI-)
 using the corresponding private key. 
 
 **NOTE that here we don't really care about securing the keys as it's just a tutorial, but be sure
@@ -330,7 +321,7 @@ module.exports = {
 };
 ```
 
-Then replace the `[YOUR HTTP RPC NODE ENDPOINT]` placeholder with your HTTP RPC node endpoint. `http://localhost:32769` in this case.
+Then replace the `[YOUR HTTP RPC NODE ENDPOINT]` placeholder with your HTTP RPC node endpoint. `http://localhost:32770/jsonrpc` in this case.
 
 The private address indicated in the file is the miner address so we know we will have funds in it. You don't need to change it.
 
@@ -360,4 +351,14 @@ quickstart/removePantheonPrivateNetwork.sh
 quickstart\docker-compose -f docker-compose.yml down
 
 quickstart\docker-compose -f docker-compose.yml rm -sfv
+```
+
+## Stop and Start the Private Network without Removing the Containers 
+
+TODO 
+
+To stop the private network without removing the containers: 
+
+```bash
+quickstart/removePantheonPrivateNetwork.sh
 ```
