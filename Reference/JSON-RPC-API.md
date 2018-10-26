@@ -125,6 +125,23 @@ The following lists the Pantheon JSON-RPC API commands:
 * [eth_getFilterChanges](#eth_getfilterchanges)
 * [eth_getFilterLogs](#eth_getfilterlogs)
 * [eth_getLogs](#eth_getlogs)
+* [eth_getWork](#eth_getwork)
+
+### debug Methods
+
+* [debug_TraceTransaction](#debug_tracetransaction)
+
+### miner Methods
+
+* [miner_start](#miner_start)
+* [miner_stop](#miner_stop)
+
+### clique Methods
+
+* [clique_getSigners](#clique_getsigners)
+* [clique_getSignersAtHash](#clique_getsignersathash)
+* [clique_propose](#clique_propose)
+* [clique_discard](#clique_discard)
 
 #### ibft Methods
 
@@ -197,7 +214,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"web3_sha3","params":["0x68656c6c
 ________________________________________
 #### net_version
 
-Returns the current network ID.
+Returns the current chain ID.
 
 ##### Parameters
 
@@ -205,7 +222,7 @@ None
 
 ##### Returns
 
-`result` : *string* - The current network ID.
+`result` : *string* - Current chain ID.
 - `1` - Ethereum Mainnet
 - `2` - Morden Testnet  (deprecated)
 - `3` - Ropsten Testnet
@@ -1481,7 +1498,117 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getWork","params":[],"id":1}
 }
 ```
 
+#### clique_discard
 
+Discards a proposal to add or remove a signer with the specified address. 
+
+##### Parameters 
+
+`data` - 20-byte address of proposed signer. 
+
+##### Returns 
+
+`result: boolean` - `true`  
+
+##### Request 
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"clique_discard","params":["0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73"], "id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : true
+}
+
+#### clique_getSigners
+
+Lists signers for the specified block. 
+
+##### Parameters 
+
+`quantity|tag` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Default Block Parameter](#default-block-parameter). 
+
+##### Returns
+
+`result: array of data` - List of 20-byte addresses of signers. 
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"clique_getSigners","params":["latest"], "id":1}' <JSON-RPC-endpoint:port>
+``` 
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : [ "0x42eb768f2244c8811c63729a21a3569731535f06", "0x7ffc57839b00206d1ad20c69a1981b489f772031", "0xb279182d99e65703f0076e4812653aab85fca0f0" ]
+}
+```
+
+#### clique_getSignersAtHash
+
+Lists signers for the specified block.
+
+##### Parameters
+
+`data` - 32-byte block hash. 
+
+##### Returns 
+
+`result: array of data` - List of 20-byte addresses of signers.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"clique_getSignersAtHash","params":["0x98b2ddb5106b03649d2d337d42154702796438b3c74fd25a5782940e84237a48"], "id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result 
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : [ "0x42eb768f2244c8811c63729a21a3569731535f06", "0x7ffc57839b00206d1ad20c69a1981b489f772031", "0xb279182d99e65703f0076e4812653aab85fca0f0" ]
+}
+```
+
+#### clique_propose
+
+Proposes adding or removing a signer with the specified address. 
+
+##### Parameters
+
+`data` - 20-byte address.
+ 
+`boolean` -  `true` to propose adding signer or `false` to propose removing signer. 
+
+##### Returns 
+
+`result: boolean` - `true`  
+
+###### Request 
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"clique_propose","params":["0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73", true], "id":1}' <JSON-RPC-endpoint:port>
+``` 
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : true
+}
+```
 ________________________________________
 #### debug_traceTransaction
 
