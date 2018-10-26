@@ -13,9 +13,9 @@
 
 Ensure quotes have not been automatically converted to smart quotes or hyphens combined if copying and pasting. 
 
-### How do I see Java stack traces when an error is reported?
+### How do I customize my logging?
 
-To reduce logging noise the stack trace of Java errors is suppressed by default.  To enable these you will need to change the Log4J2 configuration options.  The following Log4J2 configuration is just the same as the [default configuration](https://github.com/PegaSysEng/pantheon/blob/master/pantheon/src/main/resources/log4j2.xml) except that the logging of exceptions is not suppressed.
+Pantheon uses Log4J for logging.  You can provide your own logging configuration via standard Log4J configuration mechanisms.  The following Log4J2 configuration is just the same as the [default configuration](https://github.com/PegaSysEng/pantheon/blob/master/pantheon/src/main/resources/log4j2.xml) except that the logging of stack traces for exceptions is elided.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -26,7 +26,7 @@ To reduce logging noise the stack trace of Java errors is suppressed by default.
 
   <Appenders>
     <Console name="Console" target="SYSTEM_OUT">
-      <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSSZZZ} | %t | %-5level | %c{1} | %msg%n" />    </Console>
+      <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSSZZZ} | %t | %-5level | %c{1} | %msg %throwable{short.message}%n" />    </Console>
   </Appenders>
   <Loggers>
     <Root level="${sys:root.log.level}">
@@ -42,4 +42,12 @@ To reduce logging noise the stack trace of Java errors is suppressed by default.
 
 ```bash
 LOG4J_CONFIGURATION_FILE=./debug.xml bin/pantheon --rinkeby`
+```
+
+### How do I pass JVM options to the executable?  For example, to attach a debugger or configure the garbage collector?
+
+The standard scripts pass the contents of the environmental variable `PANTHEON_OPTS` to the JVM.  You can set standard JVM options in that variable.  If you are running in a bash-like environment you can add it to the execution of your program by setting it prior to the executable, like this:
+
+```bash
+PANTHEON_OPTS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005 bin/pantheon --rinkeby
 ```
