@@ -104,7 +104,7 @@ Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and 
 
 Clicking on the block number to the right of **Best Block** to display the block details. 
 
-![Block Details](images/ExplorerBlockDetials.png)
+![Block Details](images/ExplorerBlockDetails.png)
 
 You can explore blocks by clicking on the blocks under **Bk** down the left-hand side. 
 
