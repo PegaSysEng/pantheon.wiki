@@ -98,7 +98,7 @@ Access the explorer using the `Web block explorer address` displayed when starti
 
 You will see a summary of the private network displayed.
 
-![Block Explorer](https://github.com/PegaSysEng/pantheon/wiki/ExplorerSummary.png)
+![Block Explorer](images/ExplorerSummary.png)
 
 Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and the bootnode.
 
