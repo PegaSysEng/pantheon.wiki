@@ -8,9 +8,8 @@
 - Using Pantheon
     - [Creating and Sending Transactions](Transactions)
     - [Using Wallets for Account Management](Account-Management)
-    - [Filters](Filters)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
-    - [Proof-of-Authority](Proof-of-Authority)
+    - [Proof of Authority](Proof-of-Authority)
     - [Mining](Mining)
     - [RPC Pub/Sub](RPC-PubSub)
     - [Debugging Pantheon](Debugging)
