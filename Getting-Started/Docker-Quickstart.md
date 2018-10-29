@@ -4,7 +4,7 @@ This tutorial describes how to use Pantheon to run a private network of Pantheon
 
 >**Note** To run the Docker Quickstart, you must install Pantheon by [cloning and building](https://github.com/PegaSysEng/pantheon/wiki/Installation). 
 >
-> If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), continue with [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), you can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 
 ## Prerequisites
@@ -258,14 +258,14 @@ to send some ether to.
 _Of course remember that here we are dealing with valueless ether as we are not
 on the main network but on a local private network._
 
+In MetaMask, select the new account and copy the account address by clicking the **...** button and selecting **Copy Address to clipboard**.
+
+In the block explorer, search for the new account by clicking on the magnifying glass and pasting the account address into the search box. The account is displayed with a zero balance. 
+
 [Send some ether](https://consensys.zendesk.com/hc/en-us/articles/360005055472-Sending-Ether-New-UI-) 
-from the first account (containing some ether) to the new one (that have a zero balance) 
-and go to the explorer to check that your transaction is validated.
+from the first account (containing some ether) to the new one (that have a zero balance).
 
-You should see a block in the list with one transaction, and you can look at the detail of the block
-and of the transactions.
-
-![Explorer block detail screenshot](https://raw.githubusercontent.com/wiki/PegaSysEng/pantheon/explorer_confirmed_tx_screenshot.png?token=ApWTIom75kWS_llh5vhaAErX6k5Xm0NPks5b0l23wA%3D%3D)
+Click refresh on the browser page displaying the new account. The updated balance is displayed and reflects the transaction completed using MetaMask. 
 
 ### Playing with the Truffle Pet Shop Tutorial
 
