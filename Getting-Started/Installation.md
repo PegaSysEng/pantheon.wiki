@@ -1,10 +1,8 @@
 # Pantheon Installation
 
-**[*This is preliminary content for the Pantheon Alpha release.*]**
-
->**Note** If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), this section is not relevant. 
+>**Note**  If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), the procedures in this section are not required. 
 >
-> Continue with [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 ## Contents
 
