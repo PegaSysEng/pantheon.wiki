@@ -11,8 +11,6 @@
 
 ## Pantheon JSON-RPC API
 
-**[*This content is preliminary for the Pantheon Alpha release.*]**
-
 The Pantheon JSON-RPC API uses the [JSON](http://json.org/) (RFC 4627) data format, which can represent objects and data fields as collections of name/value pairs, in a relatively readable, hierarchical form. Values have specific data types such as QUANTITIES (decimal integers, hexadecimal numbers, strings) and UNFORMATTED DATA (byte arrays, account addresses, hashes, and bytecode arrays).
 
 RPC is the remote procedure call protocol (RFC 1831), which is stateless and transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments.
@@ -138,10 +136,11 @@ The following lists the Pantheon JSON-RPC API commands:
 
 ### clique Methods
 
+* [clique_discard](#clique_discard)
 * [clique_getSigners](#clique_getsigners)
 * [clique_getSignersAtHash](#clique_getsignersathash)
 * [clique_propose](#clique_propose)
-* [clique_discard](#clique_discard)
+* [clique_proposals](#clique_proposals)
 
 #### ibft Methods
 
@@ -160,7 +159,7 @@ None
 
 ##### Returns
 
-`result` : *string* - The current client version.
+`result` : *string* - Current client version.
 
 ##### Request Data
 
@@ -188,11 +187,11 @@ Returns a [SHA3](https://en.wikipedia.org/wiki/SHA-3) hash of the specified data
 
 ##### Parameters
 
-`DATA` - The data to convert to a SHA3 hash.
+`DATA` - Data to convert to a SHA3 hash.
 
 ##### Returns
 
-`result` (*DATA*) - The SHA3 result of the input data.
+`result` (*DATA*) - SHA3 result of the input data.
 
 ##### Request
 
@@ -297,7 +296,7 @@ None
 
 ##### Returns
 
-`result` : *integer* - The number of connected peers in hexadecimal.
+`result` : *integer* - Number of connected peers in hexadecimal.
 
 ##### Request
 
@@ -367,7 +366,7 @@ None
 
 ##### Returns
 
-`result` (*DATA, 20 bytes*) - The current coinbase address.
+`result` (*DATA, 20 bytes*) - Current coinbase address.
 
 ##### Request
 
@@ -596,7 +595,7 @@ Returns the number of transactions sent from a specified address.
 
 ##### Parameters
 
-`DATA` - A 20-byte account address.
+`DATA` - 20-byte account address.
 
 `QUANTITY|TAG` - Integer representing a block number or one of the string tags `latest`, `earliest`, or `pending`, as described in [Block Parameter](#block-parameter).
 
@@ -627,7 +626,7 @@ Returns the number of transactions in the block matching the given block hash.
 
 ##### Parameters
 
-`DATA` - A 32-byte block hash.
+`DATA` - 32-byte block hash.
 
 ##### Returns
 
@@ -687,7 +686,7 @@ Returns the number of uncles in a block from a block matching the given block ha
 
 ##### Parameters
 
-`DATA` - A 32-byte block hash.
+`DATA` - 32-byte block hash.
 
 ##### Returns
 
@@ -864,7 +863,7 @@ Generates and returns an estimate of how much gas is necessary to allow the tran
 
 ##### Returns
 
-`result` (*QUANTITY*) -  The amount of gas used.
+`result` (*QUANTITY*) -  Amount of gas used.
 
 ##### Request
 
@@ -1251,7 +1250,7 @@ None
 
 ##### Returns
 
-`QUANTITY` - A hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+`QUANTITY` - Hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
 
 ##### Request
 
@@ -1283,7 +1282,7 @@ None
 
 ##### Returns
 
-`QUANTITY` - A hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+`QUANTITY` - Hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
 
 ##### Request
 
@@ -1314,7 +1313,7 @@ This method deletes filters of any type: block filters, pending transaction filt
 
 ##### Parameters
 
-`QUANTITY` - A hexadecimal integer filter ID specifying the filter to be deleted.
+`QUANTITY` - Hexadecimal integer filter ID specifying the filter to be deleted.
 
 ##### Returns
 
@@ -1345,7 +1344,7 @@ Polls the specified filter and returns an array of logs that have occurred since
 
 ##### Parameters
 
-`QUANTITY` - A hexadecimal integer filter ID.
+`QUANTITY` - Hexadecimal integer filter ID.
 
 ##### Returns
 
@@ -1383,7 +1382,7 @@ Returns an array of logs matching the filter with the specified ID.
 
 ##### Parameters
 
-`QUANTITY` - An integer representing the filter ID.
+`QUANTITY` - Integer representing the filter ID.
 
 ##### Returns
 
@@ -1607,6 +1606,39 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_propose","params":["0xFE3
   "jsonrpc" : "2.0",
   "id" : 1,
   "result" : true
+}
+```
+
+#### clique_proposals
+
+Returns current proposals. 
+
+##### Parameters
+
+None
+
+##### Returns 
+
+`result`:_object_ - Map of account addresses and boolean values. 
+
+If the boolean value is `true`, the proposal is to add a signer. If `false`, the proposal is to remove a signer. 
+
+###### Request 
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "id":1}' <JSON-RPC-endpoint:port>
+``` 
+
+##### Result
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "0x42eb768f2244c8811c63729a21a3569731535f07": false,
+        "0x12eb759f2222d7711c63729a45c3585731521d01": true
+    }
 }
 ```
 ________________________________________
