@@ -33,7 +33,7 @@ To connect to the Rinkeby testnet, start Pantheon with the `--rinkeby` option. T
 
 ### Adding and Removing Signers
 
-To propose adding or removing signers using the JSON-RPC methods, specify the `--rpc-enabled` option. If using the `--rpc-api` option, specify the API `CLIQUE`.
+To propose adding or removing signers using the JSON-RPC methods, specify the `--rpc-enabled` option. If using the `--rpc-api` option, specify `CLIQUE`.
 
 The JSON-RPC methods to add or remove signers are:
 * [clique_propose](JSON-RPC-API#clique_propose)
