@@ -258,9 +258,9 @@ to send some ether to.
 _Of course remember that here we are dealing with valueless ether as we are not
 on the main network but on a local private network._
 
-In MetaMask, select the new account and copy the account address by clicking on the **...** and selecting **Copy Address to clipboard**.
+In MetaMask, select the new account and copy the account address by clicking the **...** button and selecting **Copy Address to clipboard**.
 
-In the block explorer, search for new account by clicking on the magnifying glass and pasting the account address into the search box. The account is displayed with a zero balance. 
+In the block explorer, search for the new account by clicking on the magnifying glass and pasting the account address into the search box. The account is displayed with a zero balance. 
 
 [Send some ether](https://consensys.zendesk.com/hc/en-us/articles/360005055472-Sending-Ether-New-UI-) 
 from the first account (containing some ether) to the new one (that have a zero balance).
