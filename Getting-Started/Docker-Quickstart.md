@@ -94,15 +94,15 @@ This tutorial uses the [Alethio block explorer](https://aleth.io/).
 
 ### Run the Block Explorer
 
-Access the explorer using the `Web block explorer address` displayed when starting the private network.
+Access the explorer by copying and pasting the `Web block explorer address` displayed when starting the private network to your browser.
 
-You will see a summary of the private network displayed.
+The block explorer displays a summary of the private network.
 
 ![Block Explorer](images/ExplorerSummary.png)
 
 Notice the explorer indicates 6 peers: the 4 regular nodes, the mining node and the bootnode.
 
-Clicking on the block number to the right of **Best Block** to display the block details. 
+Click on the block number to the right of **Best Block** to display the block details. 
 
 ![Block Details](images/ExplorerBlockDetails.png)
 
