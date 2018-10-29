@@ -2,7 +2,11 @@
 
 Pantheon implements the Clique Proof-of-Authority (PoA) consensus protocol. Clique is used by the Rinkeby testnet and can be used for private networks. 
 
-To use Clique in a private network, a PoA genesis file is required. When connecting to Rinkeby, Pantheon uses the [`rinkeby.json`](https://github.com/PegaSysEng/pantheon/blob/master/ethereum/core/src/main/resources/rinkeby.json) genesis file in the `/pantheon/ethereum/core/src/main/resources` directory.
+In PoA networks, transactions and blocks are validated by approved accounts, known as signers. Signers take turns to create the next block. Existing signers propose and vote to add or remove signers. 
+
+## Genesis File
+
+To use Clique in a private network, Pantheon requires a PoA genesis file. When connecting to Rinkeby, Pantheon uses the [`rinkeby.json`](https://github.com/PegaSysEng/pantheon/blob/master/ethereum/core/src/main/resources/rinkeby.json) genesis file in the `/pantheon/ethereum/core/src/main/resources` directory.
 
 A PoA genesis file defines properties specific to Clique:
 
@@ -27,11 +31,11 @@ The properties specific to Clique are:
 
 To connect to the Rinkeby testnet, start Pantheon with the `--rinkeby` option. To start a node on a PoA private network, use the `--network-id` and `--genesis` options. 
 
-To propose adding or removing signers using the HTTP JSON-RPC methods, specify the `--rpc-enabled` option. 
-
 ### Adding and Removing Signers
 
-The HTTP JSON-RPC methods used when adding or removing signers are:
+To propose adding or removing signers using the JSON-RPC methods, specify the `--rpc-enabled` option. 
+
+The JSON-RPC methods to add or remove signers are:
 * [clique_propose](JSON-RPC-API#clique_propose)
 * [clique_getSigners](JSON-RPC-API#clique_getsigners)
 * [clique_discard](JSON-RPC-API#clique_discard)
@@ -43,9 +47,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_propose","params":["0xFE3
 
 When the next block is created by the signer, a vote is added to the block for the proposed signer.  
 
-When more than half of the existing signers propose adding the signer and their votes are included, the signer is added and can begin signing blocks. 
+When more than half of the existing signers propose adding the signer and their votes have been distributed in blocks, the signer is added and can begin signing blocks. 
 
-Use `clique_getSigners` to return a list of the signers and confirm your proposed signer has been added.  
+Use `clique_getSigners` to return a list of the signers and to confirm that your proposed signer has been added.  
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"clique_getSigners","params":["latest"], "id":1}' <JSON-RPC-endpoint:port>
 ```  
@@ -59,6 +63,6 @@ The process for removing a signer is the same as adding a signer except you spec
 
 #### Epoch Transition
 
-At each epoch transition, all pending votes included in the block are discarded. Existing proposals remain in effect and signers re-add their vote the next time they create a block. 
+At each epoch transition, all pending votes collected from received blocks are discarded. Existing proposals remain in effect and signers re-add their vote the next time they create a block. 
 
 Define the number of blocks between epoch transitions in the genesis file. 
