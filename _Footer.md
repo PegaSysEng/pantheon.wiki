@@ -1,1 +1,1 @@
-Questions or feedback? Head over to our [Gitter](https://gitter.im/PegaSysEng/pantheon).  
+Questions or feedback? You can discuss issues and obtain free support on [Gitter](https://gitter.im/PegaSysEng/pantheon). For paid professional support, contact us at support@pegasys.tech.
