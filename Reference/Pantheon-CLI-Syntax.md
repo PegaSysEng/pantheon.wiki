@@ -94,10 +94,14 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dt><code>--p2p-listen=&lt;HOST:PORT></code></dt>
   <dd>Specifies the host and port on which P2P peer discovery listens. The default is 127.0.0.1:30303.</dd>
 
-> **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
+> **Note** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>--rinkeby</code></dt>
-  <dd>Uses the Rinkeby test network.</dd>
+  <dd>Uses the Rinkeby test network. Default is <code>false</code>.</dd>
+  <dt><code>--ropsten</code></dt>
+  <dd>Uses the Ropsten test network. Default is <code>false</code>.</dd>
+
+> **Note** This option is only available when [building from source](Installation). For v0.8.1, refer [here](Starting-Pantheon#run-a-node-on-ropsten-testnet). 
 <br>
   <dt><code>--rpc-enabled</code></dt>
   <dd>Set to <code>true</code> to enable the JSON-RPC service (RPC over HTTP). The default is <code>false</code>.</dd>
@@ -149,6 +153,9 @@ For development purposes, you can use `"all"` to accept requests from any domain
 <br>
   <dt><code>-h, --help</code></dt>
   <dd>Show the help message and exit.</dd>
+<br>
+<dt><code>-l, --logging=&lt;LEVEL></code></dt>
+  <dd>Sets the logging verbosity. Log levels are <code>OFF</code>, <code>FATAL</code>, <code>WARN</code>, <code>INFO</code>, <code>DEBUG</code>, <code>TRACE</code>, <code>ALL</code>. Default is <code>INFO</code>.</dd>
 <br>
   <dt><code>-V, --version</code></dt>
   <dd>Print version information and exit.</dd>
