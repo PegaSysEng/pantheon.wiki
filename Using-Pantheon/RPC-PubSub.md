@@ -1,7 +1,5 @@
 # RPC Pub/Sub
 
-**[*This is preliminary content for the Pantheon Alpha release.*]**
-
 ## Contents
 
 * Event Publication and Subscription

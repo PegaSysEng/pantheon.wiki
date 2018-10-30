@@ -20,7 +20,7 @@
 
 #### Prerequisites
 
-* Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes and the sync mode you use. A small test network might require 200 MB while a mainnet node might require 1.5TB. If you use fast sync mode, allow 500 GB for the fast blockchain import snapshot. If you use full sync mode, allow 1.5 TB to 2 TB for the full blockchain archive.
+* Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes. A small test network might require 200 MB while a mainnet node might require 1.5TB. If syncing a node on mainnet, allow 1.5 TB to 2 TB for the full blockchain archive.
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
@@ -57,6 +57,8 @@ Continue with [Basic Quickstart](Quickstart), [Docker Quickstart](Docker-Quickst
 ## Installation on Windows
 
 #### Prerequisites
+
+* Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes. A small test network might require 200 MB while a mainnet node might require 1.5TB. If syncing a node on mainnet, allow 1.5 TB to 2 TB for the full blockchain archive.
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 

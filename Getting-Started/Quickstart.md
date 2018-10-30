@@ -1,7 +1,5 @@
 # Pantheon Quickstart
 
-**[*This is preliminary content for the Pantheon Alpha release.*]**
-
 This tutorial shows you how to install Pantheon and invoke the Pantheon CLI to run a single node in default mode:
 
 * The node runs on the Ethereum mainnet and uses the default embedded mainnet genesis file.
