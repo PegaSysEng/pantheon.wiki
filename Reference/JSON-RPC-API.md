@@ -402,7 +402,7 @@ If you have not specified a coinbase, you will receive this message:
 ________________________________________
 #### eth_mining
 
-Indicates whether the client is actively mining new blocks.
+Indicates whether the client is actively mining new blocks. Mining is disabled while synchronizing with the network. 
 
 ##### Parameters
 
@@ -427,8 +427,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_mining","params":[],"id":53}
   "result" : true
 }
 ```
-
-
 ________________________________________
 #### eth_gasPrice
 

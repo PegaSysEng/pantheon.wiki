@@ -8,5 +8,6 @@ bin/pantheon --miner-enabled --miner-coinbase <account>
 Where `<account>` is the account to which mining rewards are to be paid. For example, `fe3b557e8fb62b89f4916b721be55ceb828dbd73`.
 
 JSON-RPC API methods for mining are: 
-* [`miner_start`](JSON-RPC-API#miner_start)
-* [`miner_stop`](JSON-RPC-API#miner_stop)
+* [`miner_start`](JSON-RPC-API#miner_start) to start mining. 
+* [`miner_stop`](JSON-RPC-API#miner_stop) to stop mining. 
+* [`eth_mining`](JSON-RPC-API#eth_mining) to determine if client is actively mining new blocks.   
