@@ -61,10 +61,10 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
 <br>
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
-  <dd>Specifies the maximium P2P peer connections that can be established. The default is 25.</dd>
+  <dd>Specifies the maximum P2P peer connections that can be established. The default is 25.</dd>
 <br>
   <dt><code>--max-trailing-peers=&lt;INTEGER></code></dt>
-  <dd>Specifies the maximium P2P peer connections for peers that are trailing behind the chain head. The default is unlimited.</dd>
+  <dd>Specifies the maximum P2P peer connections for peers that are trailing behind the chain head. The default is unlimited but does not override the value specified for <code>--max-peers</code>.</dd>
 <br>
   <dt><code>--miner-coinbase=&lt;Ethereum account address&gt;</code></dt>
   <dd>The account to which mining rewards are to be paid. You must specify a coinbase if you enable mining.</dd>
