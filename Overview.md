@@ -5,8 +5,6 @@
 * [What is Pantheon?](#what-is-pantheon)
 * [What can you do with Pantheon?](#what-can-you-do-with-pantheon)
 * [What doesn't Pantheon support?](#what-doesnt-pantheon-support)
-* Architecture
-
 
 ### What is Pantheon?
 
