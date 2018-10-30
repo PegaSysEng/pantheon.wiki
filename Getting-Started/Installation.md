@@ -6,6 +6,8 @@
 
 ## Contents
 
+* [Prerequisites](#prerequisites)
+
 ### Running Locally
 
 * [Installation on Linux / Unix / Mac OS X](#installation-on-linux--unix--mac-os-x)
@@ -16,9 +18,7 @@
 * [Installation on VM](#installation-on-vm)
 
 
-## Installation on Linux / Unix / Mac OS X
-
-#### Prerequisites
+## Prerequisites
 
 * Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes. A small test network might require 200 MB while a mainnet node might require 1.5TB. If syncing a node on mainnet, allow 1.5 TB to 2 TB for the full blockchain archive.
 
@@ -29,17 +29,14 @@
 * [Git](https://git-scm.com/downloads) or [GitHub Desktop](https://desktop.github.com/)
 
 
+## Installation on Linux / Unix / Mac OS X
+
 #### Clone the Pantheon Repository
 
-> Note: We recommend that you create and copy a personal access token (PAT) for your GitHub account (with all `repo` scopes enabled) in order to clone the Pantheon repo.
-
-Clone the **PegaSysEng/pantheon** repo to your home directory (`/home/<user>`). When Git prompts you for your username and password, enter the PAT as the password. For example:
+Clone the **PegaSysEng/pantheon** repo to your home directory (`/home/<user>`):
 
 ```
 $ git clone --recursive https://github.com/PegaSysEng/pantheon.git
-Cloning into 'pantheon'...
-Username: <username>
-Password: <personal-access-token>
 ```
 
 #### Build Pantheon
@@ -54,31 +51,15 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 
 Continue with [Basic Quickstart](Quickstart), [Docker Quickstart](Docker-Quickstart), or [Starting Pantheon](Starting-Pantheon).
 
+
 ## Installation on Windows
-
-#### Prerequisites
-
-* Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes. A small test network might require 200 MB while a mainnet node might require 1.5TB. If syncing a node on mainnet, allow 1.5 TB to 2 TB for the full blockchain archive.
-
-* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
-
-  > **IMPORTANT:** Pantheon requires Java 8+ to compile; earlier versions are not supported.
-
-* [Git](https://git-scm.com/downloads) or [GitHub Desktop](https://desktop.github.com/)
-
 
 #### Install Pantheon
 
-Log in to your [GitHub](https://github.com) account and open **Settings > Developer Settings > Personal Access Token**. Create and copy a personal access token (PAT) for your GitHub account in order to clone the Pantheon repo. In **Scopes**, select **repo**, and click **Generate**. When GitHub lists the generated token, click the clipboard icon to copy its value. Save this value, as you can only view it once.
-
 In Git bash, go to your working directory for repositories. Clone the **PegaSysEng/pantheon** repo into this directory. This will create a `pantheon` directory under Git revision control, and will contain the cloned PegaSysEng/pantheon repo contents.
 
-When you invoke `git clone`, Git will prompt you for your username and password. Enter the PAT instead of your password. The command and response should look like the following:
 ```
 $ git clone --recursive https://github.com/PegaSysEng/pantheon
-Cloning into 'pantheon'...
-Username: <username>
-Password: <personal-access-token>
 ```
 
 #### Build Pantheon
