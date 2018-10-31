@@ -1,1 +1,1 @@
-##See [Private Network Quickstart](Private-Network-Quickstart)
+See [Private Network Quickstart](Private-Network-Quickstart)
