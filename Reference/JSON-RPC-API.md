@@ -1615,7 +1615,7 @@ None
 
 ##### Returns 
 
-`result`:_object_ - Map of account addresses and boolean values. 
+`result`:_object_ - List of account addresses with corresponding boolean values indicating the proposal for each account. 
 
 If the boolean value is `true`, the proposal is to add a signer. If `false`, the proposal is to remove a signer. 
 

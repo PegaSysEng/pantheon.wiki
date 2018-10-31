@@ -112,7 +112,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#exposing-ports). 
 <br>
   <dt><code>--rpc-api=&lt;api name>[,<api name>...]...</code></dt>
-  <dd>Comma-separated APIs to enable on the JSON-RPC channel. The <code>--rpc-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3, CLIQUE, IBFT</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
+  <dd>Comma-separated APIs to enable on the JSON-RPC channel. When you use this option, the <code>--rpc-enabled</code> option must also be specified. The available API options are: <code>ETH</code>, <code>NET</code>, <code>WEB3</code>, <code>CLIQUE</code>, <code>IBFT</code>, <code>DEBUG</code>, and <code>MINER</code>. The default is: <code>ETH</code>, <code>NET</code>, <code>WEB3</code>, <code>CLIQUE</code>, <code>IBFT</code>.</dd>
 
 > **Note:** IBFT is not currently supported. Support for IBFT is in active development. 
 <br>
@@ -142,7 +142,7 @@ For development purposes, you can use `"all"` to accept requests from any domain
 <br>
   <dt><code>--ws-api=&lt;api name>[,<api name>...]...
 </code></dt>
-  <dd>Comma-separated APIs to enable on Websockets channel. The <code>--ws-enabled</code> option must be specified with this option. The default is: <code>ETH, NET, WEB3, CLIQUE, IBFT</code>. The <code>DEBUG</code> and <code>MINER</code> APIs can also be enabled.</dd>
+  <dd>Comma-separated APIs to enable on Websockets channel. When you use this option, the <code>--ws-enabled</code> option must also be specified. The available API options are: <code>ETH</code>, <code>NET</code>, <code>WEB3</code>, <code>CLIQUE</code>, <code>IBFT</code>, <code>DEBUG</code>, and <code>MINER</code>. The default is: <code>ETH</code>, <code>NET</code>, <code>WEB3</code>, <code>CLIQUE</code>, <code>IBFT</code>.</dd>
 
 > **Note:** IBFT is not currently supported. Support for IBFT is in active development. 
 <br>
