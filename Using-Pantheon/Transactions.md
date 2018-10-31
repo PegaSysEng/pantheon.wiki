@@ -18,7 +18,7 @@ Example JS scripts are provided to create signed raw transaction strings to:
 
 > **Note:** [Node.js](https://nodejs.org/en/download/) must be installed to run JS scripts. 
 
-The example JS scripts can be used to create raw transactions to send in the private network created by the [Docker Quickstart](Docker-Quickstart#docker-quickstart-tutorial). The `JSON-RPC endpoint` in the examples must be updated to the endpoint for the private network displayed after running the `quickstart/runPantheonPrivateNetwork.sh` script. 
+The example JS scripts can be used to create raw transactions to send in the private network created by the [Private Network Quickstart](Private-Network-Quickstart#private-network-quickstart-tutorial). The `JSON-RPC endpoint` in the examples must be updated to the endpoint for the private network displayed after running the `quickstart/runPantheonPrivateNetwork.sh` script. 
 
 To create and display the transaction string, run the JS script. For example:
 
