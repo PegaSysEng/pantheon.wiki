@@ -62,7 +62,7 @@ const addressTo = '0xf17f52151EbEF6C7334FAD080c5704D77216b732'
 const valueInEther = 2000
 
 // Get the address transaction count - required so we use the correct nonce)
-txnCount = web3.eth.getTransactionCount(addressFrom);
+txnCount = web3.eth.getTransactionCount(addressFrom, "pending");
 
 // Create the transaction object
 var txObject = {
@@ -105,7 +105,7 @@ const privKey = Buffer.from('8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefb
 const contractData = '0x608060405234801561001057600080fd5b5060dc8061001f6000396000f3006080604052600436106049576000357c0100000000000000000000000000000000000000000000000000000000900463ffffffff1680633fa4f24514604e57806355241077146076575b600080fd5b348015605957600080fd5b50606060a0565b6040518082815260200191505060405180910390f35b348015608157600080fd5b50609e6004803603810190808035906020019092919050505060a6565b005b60005481565b80600081905550505600a165627a7a723058202bdbba2e694dba8fff33d9d0976df580f57bff0a40e25a46c398f8063b4c00360029'
 
 // Get the address transaction count (so we use the correct nonce)
-txnCount = web3.eth.getTransactionCount(addressFrom);
+txnCount = web3.eth.getTransactionCount(addressFrom, "pending");
 
 var txObject = {
    nonce: web3.toHex(txnCount),

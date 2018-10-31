@@ -64,7 +64,7 @@ The block parameter can have the following values:
 * `blockNumber` : `quantity` - Block number. Can be specified in hexadecimal or decimal. 0 represents the genesis block.
 * `earliest` : `tag` - Earliest (genesis) block. 
 * `latest` : `tag` - Last block mined.
-* `pending` : `tag` - Last block mined plus pending transactions.
+* `pending` : `tag` - Last block minded plus pending transactions. Use only with [eth_getTransactionCount](#eth_gettransactioncount).  
 
 ## Account Management Not Supported by Pantheon
 
@@ -75,8 +75,6 @@ Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transacti
 Use wallets for [account management](Account-Management). 
 
 ## JSON-RPC Methods
-
-**[*Note for Alpha release: The following lists only the Pantheon JSON-RPC API commands that are currently fully or partially implemented.*]**
 
 The following lists the Pantheon JSON-RPC API commands:
 
