@@ -67,7 +67,7 @@ This is followed by a list of the endpoints:
 ```
 ****************************************************************
 JSON-RPC HTTP service endpoint      : http://localhost:32770/jsonrpc   *
-JSON-RPC WebSocket service endpoint : http://localhost:32770/jsonws   *
+JSON-RPC WebSocket service endpoint : ws://localhost:32770/jsonws   *
 Web block explorer address          : http://localhost:32770   *                                                                             
 ****************************************************************
 ```
