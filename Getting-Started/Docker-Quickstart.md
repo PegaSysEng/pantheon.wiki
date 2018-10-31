@@ -73,7 +73,7 @@ Web block explorer address          : http://localhost:32770   *
 ```
 
 - Use the **JSON-RPC HTTP service endpoint** to access the RPC node service from your Dapp or from cryptocurrency wallets such as Metamask.
-- Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp.
+- Use the **JSON-RPC WebSocket service endpoint** to access the web socket node service from your Dapp. Use the form `ws://localhost:32770/jsonws`.
 - Use the **Web block explorer address** to display the block explorer web application. View the block explorer by entering the URL in your web browser.
 
 > On Linux/Mac, to display the list of endpoints again, run the following shell command:
@@ -90,13 +90,13 @@ quickstart\docker-compose -f docker-compose.yml port explorer 80
 
 ## Block Explorer
 
-This tutorial uses the [Alethio block explorer](https://aleth.io/).
+This tutorial uses the [Alethio light block explorer](https://aleth.io/).
 
 ### Run the Block Explorer
 
 Access the explorer by copying and pasting the `Web block explorer address` displayed when starting the private network to your browser.
 
-The block explorer displays a summary of the private network.
+The block explorer displays a summary of the private network:
 
 ![Block Explorer](images/ExplorerSummary.png)
 
@@ -112,16 +112,15 @@ You can search for a specific block, transaction hash, or address by clicking th
 
 ![Explorer Search](images/ExplorerSearch.png)
 
-Now lets play with some requests.
+## Run JSON-RPC Requests 
 
-## Run cURL JSON-RPC requests 
+Now we're ready to run requests.
 
-You can run RPC requests on `rpcnode`, the node that is exposed to the host in order to listen for requests.
+You can run RPC requests on `rpcnode`, the node that is exposed to the host in order to listen for requests. This tutorial uses [cURL](https://curl.haxx.se/download.html) to make JSON-RPC requests.
 
-In this tutorial, the `http://localhost:http-rpc-port` placeholder is `http://localhost:32770/jsonrpc`.
+> **On Windows:** We suggest using Postman or a similar client to make RPC requests from Windows. Using curl via Command Prompt or Windows PowerShell might not work.
 
-> **Note:** Make sure to replace `port` with the one provided in the `quickstart/listQuickstartServices.sh` command `JSON-RPC HTTP service endpoint`.
-The dynamic docker port mapping changes each time you run the network.
+This tutorial uses the placeholder `http://localhost:http-rpc-port`. When you run this tutorial, replace `http-rpc-port` with the JSON-RPC HTTP service endpoint provided when you list the endpoints. (For example, `http://localhost:32770/jsonrpc`.) The dynamic docker port mapping changes each time you run the network.
 
 ### Requesting the Node Version
 
