@@ -2,7 +2,7 @@
 - Getting Started
     - [Installation](Installation)
     - [Basic Quickstart](Quickstart)
-    - [Docker Quickstart](Docker-Quickstart)
+    - [Private Network Quickstart](Private-Network-Quickstart)
     - [Starting Pantheon](Starting-Pantheon)
     - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Using Pantheon
