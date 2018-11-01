@@ -1,6 +1,6 @@
 # Pantheon Installation
 
-> **Note**  If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), you do not need to follow the procedures in this section. You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> **Note**  If you have installed Pantheon from the [packaged binaries](https://bintray.com/consensys/pegasys-repo/pantheon/0.8.1#files) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), you do not need to follow the procedures in this section. You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 
 ## Contents
