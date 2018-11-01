@@ -1513,11 +1513,13 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_discard","params":["0xFE3
 
 ##### Result
 
+```json
 {
   "jsonrpc" : "2.0",
   "id" : 1,
   "result" : true
 }
+```
 
 #### clique_getSigners
 
@@ -1615,7 +1617,7 @@ None
 
 ##### Returns 
 
-`result`:_object_ - List of account addresses with corresponding boolean values indicating the proposal for each account. 
+`result`:_object_ - Map of account addresses to corresponding boolean values indicating the proposal for each account. 
 
 If the boolean value is `true`, the proposal is to add a signer. If `false`, the proposal is to remove a signer. 
 
