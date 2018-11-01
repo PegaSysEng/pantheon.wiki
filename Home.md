@@ -2,13 +2,11 @@
 
 Welcome to the Pantheon wiki! Pantheon documentation is published here.
 
-**[*This is preliminary content for the Pantheon Alpha release.*]**
-
 * [Overview](https://github.com/PegaSysEng/pantheon/wiki/Overview)
 * Getting Started
     * [Installation](https://github.com/PegaSysEng/pantheon/wiki/Installation)
     * [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Quickstart)
-    * [Docker Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Docker-Quickstart)
+    * [Private Network Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Private-Network-Quickstart)
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
     * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
 * Using Pantheon
