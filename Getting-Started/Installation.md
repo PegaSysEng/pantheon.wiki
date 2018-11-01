@@ -1,8 +1,7 @@
 # Pantheon Installation
 
->**Note**  If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), the procedures in this section are not required. 
->
-> You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> **Note**  If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), you do not need to follow the procedures in this section. You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+
 
 ## Contents
 
@@ -36,7 +35,7 @@
 Clone the **PegaSysEng/pantheon** repo to your home directory (`/home/<user>`):
 
 ```
-$ git clone --recursive https://github.com/PegaSysEng/pantheon.git
+git clone --recursive https://github.com/PegaSysEng/pantheon.git
 ```
 
 #### Build Pantheon
@@ -56,10 +55,10 @@ Continue with [Basic Quickstart](Quickstart), [Private Network Quickstart](Priva
 
 #### Install Pantheon
 
-In Git bash, go to your working directory for repositories. Clone the **PegaSysEng/pantheon** repo into this directory. This will create a `pantheon` directory under Git revision control, and will contain the cloned PegaSysEng/pantheon repo contents.
+In Git bash, go to your working directory for repositories. Clone the `PegaSysEng/pantheon` repo into this directory. This creates a `pantheon` directory under Git revision control that will contain the cloned repo contents.
 
 ```
-$ git clone --recursive https://github.com/PegaSysEng/pantheon
+git clone --recursive https://github.com/PegaSysEng/pantheon
 ```
 
 #### Build Pantheon
@@ -67,24 +66,21 @@ $ git clone --recursive https://github.com/PegaSysEng/pantheon
 After the cloning process completes, navigate to the `pantheon` directory, which should contain the Gradle wrapper `gradlew`:
 
 ```
-cd <repos-dir>\pantheon
+cd pantheon
 ```
 
-Build the Pantheon JAR on Windows with `gradlew`:
+Now open a Windows command prompt (the following won't work in Git bash). Build the Pantheon JAR on Windows with `gradlew`:
 
 ```
-gradlew build
+gradlew build -x test
 ```
 
-Or build using `assembleDist`:
-```
-./gradlew assembleDist -x test
-```
+> **Note** We recommend you omit tests using the `-x test` option, otherwise the build might hang.
 
-> NOTE: To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation location.
+> **Note** To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation location.
 For example: `JAVA_HOME = C:\Program Files (x86)\Java\jdk1.8.0_181`.
 
-Pantheon should begin to build and the output will be displayed in the console.
+Pantheon should now build and the output is displayed in the console.
 
 
 ## Installation on VM
