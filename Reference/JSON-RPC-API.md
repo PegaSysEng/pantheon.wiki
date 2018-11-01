@@ -827,19 +827,16 @@ You can interact with contracts using [eth_sendRawTransaction or eth_call](Trans
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{"from":"0xdd37f65db31c107f773e82a4f85c693058fef7a9","to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0.1"}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_call","params":[{"to":"0x69498dd54bd25aa0c886cf1f8b8ae0856d55ff13","value":"0x1"}, "latest"],"id":53}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "error" : {
-    "code" : -32602,
-    "message" : "Invalid params"
-  }
+    "jsonrpc": "2.0",
+    "id": 53,
+    "result": "0x"
 }
 ```
 
