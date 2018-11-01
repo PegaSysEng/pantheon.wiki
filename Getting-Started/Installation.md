@@ -53,6 +53,8 @@ Continue with [Basic Quickstart](Quickstart), [Private Network Quickstart](Priva
 
 ## Installation on Windows
 
+> **Note**  Pantheon is currently supported only on 64-bit versions of Windows.
+
 #### Install Pantheon
 
 In Git bash, go to your working directory for repositories. Clone the `PegaSysEng/pantheon` repo into this directory. This creates a `pantheon` directory under Git revision control that will contain the cloned repo contents.
