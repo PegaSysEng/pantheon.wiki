@@ -28,7 +28,7 @@ To run a node on mainnet with the HTTP JSON-RPC service enabled:
 
 ## Run a Node on Ropsten Testnet 
 
-> **Note** If [building from source](Installation), use the [`--ropsten` option](Pantheon-CLI-Syntax#options). The following options are required for v0.8.1 only.
+> **Note** If [building from source](Installation), you can use the [`--ropsten` option](Pantheon-CLI-Syntax#options) instead of the following options. For v0.8.1, use the following options.
 
 Replace `<path>` with the path to the `/pantheon` directory. 
 

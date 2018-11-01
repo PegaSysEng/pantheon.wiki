@@ -6,6 +6,7 @@
     - [Starting Pantheon](Starting-Pantheon)
     - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Using Pantheon
+    - [Networking](Networking)
     - [Creating and Sending Transactions](Transactions)
     - [Using Wallets for Account Management](Account-Management)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
