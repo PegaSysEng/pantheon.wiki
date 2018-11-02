@@ -400,7 +400,7 @@ If you have not specified a coinbase, you will receive this message:
 ________________________________________
 #### eth_mining
 
-Indicates whether the client is actively mining new blocks. Mining is disabled while synchronizing with the network. 
+Indicates whether the client is actively mining new blocks. Mining is paused while the client synchronizes with the network regardless of command settings or methods called. 
 
 ##### Parameters
 

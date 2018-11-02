@@ -10,4 +10,4 @@ Where `<account>` is the account to which mining rewards are to be paid. For exa
 JSON-RPC API methods for mining are: 
 * [`miner_start`](JSON-RPC-API#miner_start) to start mining. 
 * [`miner_stop`](JSON-RPC-API#miner_stop) to stop mining. 
-* [`eth_mining`](JSON-RPC-API#eth_mining) to determine if client is actively mining new blocks.   
+* [`eth_mining`](JSON-RPC-API#eth_mining) to determine whether the client is actively mining new blocks.   
