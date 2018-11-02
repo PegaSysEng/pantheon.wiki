@@ -1,5 +1,5 @@
 - [Overview](Overview)
-- Getting Started
+- [Getting Started](Getting-Started)
     - [Installation](Installation)
     - [Basic Quickstart](Quickstart)
     - [Private Network Quickstart](Private-Network-Quickstart)
