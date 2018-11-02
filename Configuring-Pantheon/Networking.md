@@ -24,11 +24,11 @@ The `--p2p-listen` option specifies the host and port on which P2P peer discover
 
 Limiting peers reduces the bandwidth used by Pantheon. It also reduces the CPU time and disk access used to manage and respond to peers.  
  
-Use the `--max-peers` command line option to reduce the the maximum number of peers. The default is 25.
+Use the `--max-peers` command line option to reduce the maximum number of peers. The default is 25.
  
-Use the  `--max-trailing-peers` option to reduce the maximum P2P peer connections for peers that are trailing behind the chain head. The default is unlimited but does not override the value specified by `--max-peers`.
+Use the  `--max-trailing-peers` option to reduce the maximum P2P peer connections for peers that are trailing behind the local chain head. The default is unlimited but the number of trailing peers cannot exceed the value specified by `--max-peers`.
 
-Trailing peers cannot be used to get new blocks and are more likely to be requesting blocks from you. Limiting trailing peers may reduce the time taken to catch to the chain head when sychronizing. 
+Trailing peers cannot be used to get new blocks and are more likely to be requesting blocks from you. Limiting trailing peers may reduce the time taken to catch up to the chain head when synchronizing. 
 
 ## No Discovery
 
