@@ -57,30 +57,32 @@ Continue with [Basic Quickstart](Quickstart), [Private Network Quickstart](Priva
 
 #### Install Pantheon
 
-In Git bash, go to your working directory for repositories. Clone the `PegaSysEng/pantheon` repo into this directory. This creates a `pantheon` directory under Git revision control that will contain the cloned repo contents.
+In Git bash, go to your working directory for repositories. Clone the `PegaSysEng/pantheon` repo into this directory:
 
 ```
 git clone --recursive https://github.com/PegaSysEng/pantheon
 ```
 
+This creates a `pantheon` directory under Git revision control that will contain the cloned repo contents.
+
 #### Build Pantheon
 
-After the cloning process completes, navigate to the `pantheon` directory, which should contain the Gradle wrapper `gradlew`:
+Go to the `pantheon` directory:
 
 ```
 cd pantheon
 ```
 
-Now open a Windows command prompt. Build Pantheon on Windows with `gradlew`, omitting tests as follows:
+Open a Windows command prompt (the following won't work in Git bash). Build Pantheon with the Gradle wrapper `gradlew`, omitting tests as follows:
 
 ```
 gradlew build -x test
 ```
 
-> **Note** To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation location.
-For example: `JAVA_HOME = C:\Program Files (x86)\Java\jdk1.8.0_181`.
+> **Note** To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation directory.
+For example: `JAVA_HOME = C:\Program Files\Java\jdk1.8.0_181`.
 
-Pantheon will now build and the output will be displayed in the console.
+After the build completes, your system is ready to run Pantheon. See [Starting Pantheon](Starting-Pantheon) and other sections of [Getting Started](Getting-Started) for guidance on using Pantheon.
 
 
 ## Installation on VM
