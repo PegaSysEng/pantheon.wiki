@@ -114,7 +114,15 @@ Indicates whether the node is currently synchronizing. The result can either be 
 >> {"id": 1, "method": "eth_subscribe", "params": ["syncing"]}
 << {"jsonrpc":"2.0","id":2,"result":"0x4"}
 
-<< {"subscription":"0x4","result":{"syncing":true,"status":{"startingBlock":674427,"currentBlock":67400,"highestBlock":674432,"pulledStates":0,"knownStates":0}}}}
+<< {
+    "jsonrpc":"2.0",
+    "method":"eth_subscription",
+    "params":{"subscription":"0x6",
+      "result":{"startingBlock":"0x0",
+      "currentBlock":"0x3e80",
+      "highestBlock":"0x67b93c"}
+    }
+}
 ```
 
 ### Notifications
