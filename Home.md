@@ -3,7 +3,7 @@
 Welcome to the Pantheon wiki! Pantheon documentation is published here.
 
 * [Overview](https://github.com/PegaSysEng/pantheon/wiki/Overview)
-* Getting Started
+* [Getting Started](Getting-Started)
     * [Installation](https://github.com/PegaSysEng/pantheon/wiki/Installation)
     * [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Quickstart)
     * [Private Network Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Private-Network-Quickstart)
