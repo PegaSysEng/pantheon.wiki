@@ -71,18 +71,16 @@ After the cloning process completes, navigate to the `pantheon` directory, which
 cd pantheon
 ```
 
-Now open a Windows command prompt (the following won't work in Git bash). Build the Pantheon JAR on Windows with `gradlew`:
+Now open a Windows command prompt. Build Pantheon on Windows with `gradlew`, omitting tests as follows:
 
 ```
 gradlew build -x test
 ```
 
-> **Note** We recommend you omit tests using the `-x test` option, otherwise the build might hang.
-
 > **Note** To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation location.
 For example: `JAVA_HOME = C:\Program Files (x86)\Java\jdk1.8.0_181`.
 
-Pantheon should now build and the output is displayed in the console.
+Pantheon will now build and the output will be displayed in the console.
 
 
 ## Installation on VM
