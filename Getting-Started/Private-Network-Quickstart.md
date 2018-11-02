@@ -219,7 +219,7 @@ created during the genesis of this test network.
 
 #### Account 1
 
-This is the mining node codebase account:
+This is the mining node coinbase account:
   * Address: 0xfe3b557e8fb62b89f4916b721be55ceb828dbd73
   * Private key : 0x8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefbd1542c692be63
   * Initial balance : 0xad78ebc5ac6200000 (200000000000000000000 in decimal)  
