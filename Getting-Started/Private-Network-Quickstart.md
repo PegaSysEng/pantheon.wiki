@@ -350,7 +350,9 @@ quickstart/removePantheonPrivateNetwork.sh
 quickstart\docker-compose -f docker-compose.yml down
 ```
 
-## Stop and Restart the Private Network without Removing the Containers 
+> **Note** The quickstart creates a volume called `quickstart_public-keys`; you can remove this volume using `docker volume rm quickstart_public-keys`.
+
+## Stop and restart the Private Network without Removing the Containers 
 
 To shut down the network without deleting the containers:
 
@@ -363,7 +365,7 @@ quickstart/stopPantheonPrivateNetwork.sh
 > On Windows, run the following docker command:
 
 ```bash
-docker stop [container-name]
+docker stop $(docker ps -a -q)
 ```
 
 To restart the private network:
