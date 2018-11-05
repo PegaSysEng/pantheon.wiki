@@ -121,3 +121,22 @@ To run a node that mines blocks at a rate suitable for testing purposes with Web
 ```json
 docker run -p 8546:8546 --mount type=bind,source=/<myvolume/pantheon/testnode>,target=/var/lib/pantheon pegasyseng/pantheon:latest --dev-mode --bootnodes= --miner-enabled --miner-coinbase fe3b557e8fb62b89f4916b721be55ceb828dbd73 --rpc-cors-origins "all" --ws-enabled
 ```
+
+## Stopping Pantheon and Cleaning up Resources
+
+When you're done running nodes, you can shut down the node container without deleting resources. Alternatively, you can delete the container (after stopping it) and its associated volume. Run `docker container ls` and `docker volume ls` to obtain the container and volume names. Then run the following commands:
+
+To stop a container:
+```bash
+docker stop <container-name>
+```
+
+To delete a container:
+```bash
+docker rm <container-name>
+```
+
+To delete a container volume (optional):
+```bash
+docker volume rm <volume-name>
+```
