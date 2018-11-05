@@ -82,7 +82,7 @@ Web block explorer address          : http://localhost:32770   *
 quickstart/listQuickstartServices.sh
 ```
 
-> On Windows, to display the list of endpoints again run the following docker-compose command:
+> On Windows, to display the list of endpoints again, run the following docker-compose command:
 
 ```bash
 quickstart\docker-compose -f docker-compose.yml port explorer 80
@@ -334,7 +334,7 @@ truffle migrate --network quickstartWallet
 
 You're now able to see the transactions and contracts deployed on your local docker network on the block explorer.
 
-## Shut Down the Network and Remove the Nodes
+## Shut Down the Network and Remove the Containers
  
 To shut down the network and delete all containers:
 
@@ -344,20 +344,26 @@ To shut down the network and delete all containers:
 quickstart/removePantheonPrivateNetwork.sh
 ```
 
-> On Windows, run the following docker-compose commands:
+> On Windows, run the following docker-compose command:
 
 ```bash
 quickstart\docker-compose -f docker-compose.yml down
-
-quickstart\docker-compose -f docker-compose.yml rm -sfv
 ```
 
-## Stop and Start the Private Network without Removing the Containers 
+## Stop and Restart the Private Network without Removing the Containers 
 
-To stop the private network without removing the containers: 
+To shut down the network without deleting the containers:
+
+> On Linux/Mac, run the following shell command:
 
 ```bash
 quickstart/stopPantheonPrivateNetwork.sh
+```
+
+> On Windows, run the following docker command:
+
+```bash
+docker stop [container-name]
 ```
 
 To restart the private network:
