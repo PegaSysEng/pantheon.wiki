@@ -53,7 +53,7 @@ Continue with [Basic Quickstart](Quickstart), [Private Network Quickstart](Priva
 
 ## Installation on Windows
 
-> **Note**  Pantheon is currently supported only on 64-bit versions of Windows, and requires a 64-bit version of JDK/JRE.
+> **Note**  Pantheon is currently supported only on 64-bit versions of Windows, and requires a 64-bit version of JDK/JRE. We recommend that you also remove any 32-bit JDK/JRE installations.
 
 #### Install Pantheon
 
