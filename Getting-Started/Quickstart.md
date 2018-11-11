@@ -4,7 +4,7 @@ This tutorial shows you how to install Pantheon and invoke the Pantheon CLI to r
 
 * The node runs on the Ethereum mainnet and uses the default embedded mainnet genesis file.
 * The node does not perform mining.
-* P2P peer discovery is enabled on the default P2P port. There are a maximium of 25 P2P peer connections.
+* P2P peer discovery is enabled on the default P2P port. There are a maximum of 25 P2P peer connections.
 * Listen on the default RPC over HTTP host/port.
 * Use full synchronization mode.
 
