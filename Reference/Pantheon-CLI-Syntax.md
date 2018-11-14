@@ -85,6 +85,14 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 <br>
   <dt><code>--no-discovery</code></dt>
   <dd>Disables P2P peer discovery. The default is <code>false</code>.</dd>
+
+<br>
+  <dt><code>--node-private-key=&lt;PATH&gt;</code></dt>
+  <dd>The path to the private key file of the node. The default is set to a key file in the defined datadir. If no file exists it creates it, otherwise it uses the existing one.
+</dd>
+
+ > **Note:** for now the private key is not encrypted.. 
+
 <br>
   <dt><code>--ottoman</code></dt>
   <dd>Synchronize against the Ottoman test network. This is only useful if you are using an IBFT genesis file.  The default is <code>false</code>.</dd>
