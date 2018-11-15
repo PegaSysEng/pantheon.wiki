@@ -7,8 +7,10 @@
     - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Configuring Pantheon
     - [Networking](Networking)
+    - [Logging](Logging)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
     - [Proof of Authority](Proof-of-Authority)
+    - [Passing JVM Options](Passing-JVM-Options)
 - Using Pantheon
     - [Creating and Sending Transactions](Transactions)
     - [Using Wallets for Account Management](Account-Management)
