@@ -1,6 +1,6 @@
 # Passing JVM Options to Pantheon
 
-You can pass JVM options to Pantheon to performs tasks such as attaching a debugging or configuring the garbage collector. 
+You can pass JVM options to Pantheon to perform tasks such as attaching a debugger or configuring the garbage collector. 
 
 Pantheon passes the contents of the `PANTHEON_OPTS` environmental variable to the JVM.  You can set standard JVM options in the `PANTHEON_OPTS` variable.  
 

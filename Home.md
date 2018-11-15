@@ -11,8 +11,10 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
 * Configuring Pantheon 
     * [Networking](https://github.com/PegaSysEng/pantheon/wiki/Networking)
+    * [Logging](https://github.com/PegaSysEng/pantheon/wiki/Networking)
     * [Testing and Developing Nodes](https://github.com/PegaSysEng/pantheon/wiki/Testing-Developing-Nodes)
     * [Proof of Authority](https://github.com/PegaSysEng/pantheon/wiki/Proof-of-Authority)
+    * [Passing JVM Options](https://github.com/PegaSysEng/pantheon/wiki/Passing-JVM-Options)
 * Using Pantheon
     * [Using Wallets for Account Management](https://github.com/PegaSysEng/pantheon/wiki/Account-Management)
     * [Creating and Sending Transactions](https://github.com/PegaSysEng/pantheon/wiki/Transactions)
