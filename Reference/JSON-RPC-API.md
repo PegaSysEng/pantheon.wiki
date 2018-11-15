@@ -70,9 +70,9 @@ The block parameter can have the following values:
 
 Account management relies on private key management in the client which is not implemented by Pantheon. 
 
-Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transaction; `eth_sendTransaction` is not implemented. 
+Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transactions; `eth_sendTransaction` is not implemented. 
 
-Use wallets for [account management](Account-Management). 
+Use third-party wallets for [account management](Account-Management). 
 
 ## Protocols
 
