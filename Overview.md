@@ -25,9 +25,4 @@ Pantheon includes a [command line interface](https://github.com/PegaSysEng/panth
 
 The Pantheon client supports common smart contract and Dapp development, deployment, and operational use cases, using tools such as [Truffle](http://truffleframework.com/), [Remix](https://github.com/ethereum/remix), and [web3j](https://web3j.io/). The client supports common JSON-RPC API methods such as eth, net, web3, debug, and miner.
 
-### What doesn't Pantheon support? 
-
-Pantheon doesn't support:
-* [Account management](https://github.com/PegaSysEng/pantheon/wiki/Account-Management)
-* Whisper
-* Swarm. 
+Pantheon doesn't support [Account management](https://github.com/PegaSysEng/pantheon/wiki/Account-Management).

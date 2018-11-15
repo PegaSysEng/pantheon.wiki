@@ -64,13 +64,19 @@ The block parameter can have the following values:
 * `latest` : `tag` - Last block mined.
 * `pending` : `tag` - Last block mined plus pending transactions. Use only with [eth_getTransactionCount](#eth_gettransactioncount).  
 
-## Account Management Not Supported by Pantheon
+## Not Supported by Pantheon
+
+# Account Management 
 
 Account management relies on private key management in the client which is not implemented by Pantheon. 
 
 Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transaction; `eth_sendTransaction` is not implemented. 
 
 Use wallets for [account management](Account-Management). 
+
+## Protocols
+
+Pantheon does not implement the Whisper and Swarm protocols. 
 
 ## JSON-RPC Methods
 
