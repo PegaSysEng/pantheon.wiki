@@ -8,7 +8,7 @@ Pantheon uses Log4J for logging. There are two methods to configure logging beha
 
 ## Basic Log Level Setting
 
-Use the [`--logging` command line option](Pantheon-CLI-Syntax) to specify the logging verbosity. Changing the `--logging` option either increases or decreases the volume of events displayed in the log. 
+Use the [`--logging` command line option](Pantheon-CLI-Syntax) to specify the logging verbosity. The `--logging` option changes the volume of events displayed in the log. 
 
 ## Advanced Custom Logging
 
@@ -33,7 +33,7 @@ You can provide your own logging configuration using the standard Log4J configur
 </Configuration>
 ```
 
-To use your custom configuration, set the environmental variable `LOG4J_CONFIGURATION_FILE` to the location of your configuration file.  
+To use your custom configuration, set the environment variable `LOG4J_CONFIGURATION_FILE` to the location of your configuration file.  
 
 If you have more specific requirements, you can create your own [log4j2 configuration](https://logging.apache.org/log4j/2.x/manual/configuration.html).
 
