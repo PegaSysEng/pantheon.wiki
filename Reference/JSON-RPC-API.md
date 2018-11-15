@@ -66,7 +66,7 @@ The block parameter can have the following values:
 
 ## Not Supported by Pantheon
 
-# Account Management 
+### Account Management 
 
 Account management relies on private key management in the client which is not implemented by Pantheon. 
 
@@ -74,7 +74,7 @@ Use [`eth_sendRawTransaction`](#eth_sendrawtransaction) to send signed transacti
 
 Use third-party wallets for [account management](Account-Management). 
 
-## Protocols
+### Protocols
 
 Pantheon does not implement the Whisper and Swarm protocols. 
 
