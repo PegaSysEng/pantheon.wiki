@@ -27,8 +27,6 @@ To activate JSON-RPC using http or WebSocket, see [--rpc-listen and --ws-listen 
 The transport attributes are:
 * HTTP: Listens by default on port 8545
 * WebSockets: Listens by default on port 8546
-* IPC Socket: Listens by default on $BASE/jsonrpc.ipc
-
 
 ### HTTP and WebSocket Requests
 
