@@ -1,6 +1,6 @@
 # Logging
 
-Pantheon uses Log4J for logging. There are two methods to configure logging behavior: 
+Pantheon uses Log4J2 for logging. There are two methods to configure logging behavior: 
 * Basic - changes the log level. 
 * Advanced - configures the output and format of the logs. 
 
@@ -12,7 +12,7 @@ Use the [`--logging` command line option](Pantheon-CLI-Syntax) to specify the lo
 
 ## Advanced Custom Logging
 
-You can provide your own logging configuration using the standard Log4J configuration mechanisms.  For example, the following Log4J2 configuration is the same as the [default configuration](https://github.com/PegaSysEng/pantheon/blob/master/pantheon/src/main/resources/log4j2.xml) except logging of stack traces for exceptions is excluded.
+You can provide your own logging configuration using the standard Log4J2 configuration mechanisms.  For example, the following Log4J2 configuration is the same as the [default configuration](https://github.com/PegaSysEng/pantheon/blob/master/pantheon/src/main/resources/log4j2.xml) except logging of stack traces for exceptions is excluded.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
