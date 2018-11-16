@@ -39,10 +39,10 @@ quickstart/runPantheonPrivateNetwork.sh
 
 ```bash
 // Run the Docker containers
-quickstart\docker-compose -f docker-compose.yml up -d --scale node=4
+quickstart\docker-compose up -d --scale node=4
 
 // List the endpoints
-quickstart\docker-compose -f docker-compose.yml port explorer 80
+quickstart\docker-compose port explorer 80
 ```
 
 This script builds Pantheon, builds the images and runs the containers. It will also scale the regular node container to four containers to simulate a network with enough peers to synchronize.
@@ -85,7 +85,7 @@ quickstart/listQuickstartServices.sh
 > On Windows, to display the list of endpoints again, run the following docker-compose command:
 
 ```bash
-quickstart\docker-compose -f docker-compose.yml port explorer 80
+quickstart\docker-compose port explorer 80
 ```
 
 ## Block Explorer
@@ -347,10 +347,10 @@ quickstart/removePantheonPrivateNetwork.sh
 > On Windows, run the following docker-compose command:
 
 ```bash
-quickstart\docker-compose -f docker-compose.yml down
+quickstart\docker-compose down
 ```
 
-> **Note** The quickstart creates a volume called `quickstart_public-keys`; you can remove this volume using `docker volume rm quickstart_public-keys`.
+> **Note** On Windows, the quickstart creates a volume called `quickstart_public-keys`. Remove this volume using `docker volume rm quickstart_public-keys`.
 
 ## Stop and restart the Private Network without Removing the Containers 
 
@@ -365,10 +365,18 @@ quickstart/stopPantheonPrivateNetwork.sh
 > On Windows, run the following docker command:
 
 ```bash
-docker stop $(docker ps -a -q)
+docker-compose stop
 ```
+(This command will also stop other running containers unrelated to quickstart.)
 
 To restart the private network:
+
+> On Linux/Mac, run the following shell command:
 ```bash
 quickstart/resumePantheonPrivateNetwork.sh
+```
+
+> On Windows, run the following docker command:
+```bash
+docker-compose start
 ```
