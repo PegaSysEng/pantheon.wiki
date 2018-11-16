@@ -12,6 +12,10 @@ Runs the Pantheon Ethereum full node client.
 ## Options
 
 <dl>
+<dt><code>--banned-nodeids=&lt;bannedNodeId&gt[,&lt;bannedNodeId&gt;...]...</code></dt>
+  
+  <dd>List of node IDs to ban from the P2P network. The node ID is the public key of the node. The banned node IDs can be specified with or without the <code>0x</code> prefix.</dd>
+  <br>
   <dt><code>--bootnodes=&lt;enode://id@host:port&gt;[,&lt;enode://id@host:port&gt;...]...</code></dt>
   
   <dd>List of comma-separated enode URLs for P2P discovery bootstrap. </dd>
@@ -88,10 +92,10 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 
 <br>
   <dt><code>--node-private-key=&lt;PATH&gt;</code></dt>
-  <dd>The path to the private key file of the node. The default is set to a key file in the defined datadir. If no file exists it creates it, otherwise it uses the existing one.
+  <dd>Path to the private key file of the node. The default is the key file in the data directory. If no key file exists, a key file containing the generated private key is created; otherwise, the existing key file specifies the node private key.
 </dd>
 
- > **Note:** for now the private key is not encrypted.. 
+ > **Note** The private key is not encrypted. 
 
 <br>
   <dt><code>--ottoman</code></dt>
