@@ -96,6 +96,7 @@ The following lists the Pantheon JSON-RPC API commands:
 #### eth Methods
 
 * [eth_syncing](#eth_syncing)
+* [eth_chainId](#eth_chainId)
 * [eth_coinbase](#eth_coinbase)
 * [eth_mining](#eth_mining)
 * [eth_gasPrice](#eth_gasprice)
@@ -350,7 +351,34 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":51
   }
 ```
 
+________________________________________
+#### eth_chainId
 
+Returns chain ID.
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *quantity* - Chain ID in hexadecimal.
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":51}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 51,
+  "result" : "0x7e2"
+}
+```
 ________________________________________
 #### eth_coinbase
 
