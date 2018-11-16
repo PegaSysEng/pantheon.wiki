@@ -101,7 +101,7 @@ docker run -p 8545:8545 -p 30303:30303 --mount type=bind,source=/<myvolume/panth
 
 ## Run a Node on Ropsten Testnet 
 
-Save a local copy of the [Ropsten genesis file](https://github.com/PegaSysEng/pantheon/blob/master/ethereum/core/src/main/resources/ropsten.json). 
+Save a local copy of the [Ropsten genesis file](https://github.com/PegaSysEng/pantheon/blob/master/config/src/main/resources/ropsten.json). 
 
 To run a node on Ropsten: 
 ```json
