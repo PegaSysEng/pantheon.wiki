@@ -244,14 +244,14 @@ After you sign in to MetaMask, connect to the private network RPC endpoint by:
 
 Save the configuration and return to the MetaMask main screen. Your current network is now set to the private network RPC node.
 
-[Import one of the existing accounts above into metamask](https://consensys.zendesk.com/hc/en-us/articles/360004176551-Importing-an-Account-New-UI-)
+[Import one of the existing accounts above into metamask](https://metamask.zendesk.com/hc/en-us/articles/360015489331-Importing-an-Account-New-UI-)
 using the corresponding private key. 
 
 **NOTE that here we don't really care about securing the keys as it's just a tutorial, but be sure
 to secure your accounts when you run into a real usecase. This will be discussed in a more advanced
 chapter.**
 
-Once this is done, try to [create another account from scratch](https://consensys.zendesk.com/hc/en-us/articles/360004774951-Creating-Additional-MetaMask-Wallets-New-UI-)
+Once this is done, try to [create another account from scratch](https://metamask.zendesk.com/hc/en-us/articles/360015289452-Creating-Additional-MetaMask-Wallets-New-UI-)
 to send some ether to.
 
 _Of course remember that here we are dealing with valueless ether as we are not
@@ -261,7 +261,7 @@ In MetaMask, select the new account and copy the account address by clicking the
 
 In the block explorer, search for the new account by clicking on the magnifying glass and pasting the account address into the search box. The account is displayed with a zero balance. 
 
-[Send some ether](https://consensys.zendesk.com/hc/en-us/articles/360005055472-Sending-Ether-New-UI-) 
+[Send some ether](https://metamask.zendesk.com/hc/en-us/articles/360015488991-Sending-Ether-New-UI-) 
 from the first account (containing some ether) to the new one (that have a zero balance).
 
 Click refresh on the browser page displaying the new account. The updated balance is displayed and reflects the transaction completed using MetaMask. 
