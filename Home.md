@@ -10,7 +10,7 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
     * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
 * Configuring Pantheon 
-    * [Node-Keys](https://github.com/PegaSysEng/pantheon/wiki/Node-Keys)
+    * [Node Keys](https://github.com/PegaSysEng/pantheon/wiki/Node-Keys)
     * [Networking](https://github.com/PegaSysEng/pantheon/wiki/Networking)
     * [Accounts for Testing](https://github.com/PegaSysEng/pantheon/wiki/Accounts-for-Testing)
     * [Logging](https://github.com/PegaSysEng/pantheon/wiki/Logging)
