@@ -7,6 +7,7 @@
     - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Configuring Pantheon
     - [Networking](Networking)
+    - [Accounts for Testing](Accounts-for-Testing)
     - [Logging](Logging)
     - [Testing and Developing Nodes](Testing-Developing-Nodes)
     - [Proof of Authority](Proof-of-Authority)
