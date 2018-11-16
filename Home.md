@@ -11,6 +11,7 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
 * Configuring Pantheon 
     * [Networking](https://github.com/PegaSysEng/pantheon/wiki/Networking)
+    * [Accounts for Testing](https://github.com/PegaSysEng/pantheon/wiki/Accounts-for-Testing)
     * [Logging](https://github.com/PegaSysEng/pantheon/wiki/Logging)
     * [Testing and Developing Nodes](https://github.com/PegaSysEng/pantheon/wiki/Testing-Developing-Nodes)
     * [Proof of Authority](https://github.com/PegaSysEng/pantheon/wiki/Proof-of-Authority)
