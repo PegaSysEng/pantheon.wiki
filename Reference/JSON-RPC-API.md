@@ -356,6 +356,8 @@ ________________________________________
 
 Returns chain ID.
 
+> **Note** This method is only available from v0.8.2 or when [building from source](Installation). 
+
 ##### Parameters
 
 None
