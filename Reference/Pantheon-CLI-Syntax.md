@@ -58,13 +58,17 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 <br>
   <dt><code>--dev-mode</code></dt>
   <dd>
-  Set this option to <code>true</code> to run nodes in development mode which means you can run nodes in private or test networks. This is useful, for example, to do CPU mining more easily. In development mode, you use a custom genesis file that specifies a particular chain ID. When you set this option, you should also set the <code>--network-id</code> option to the specific network you use for development. The default is <code>false</code>.
+  Set this option to <code>true</code> to run in development mode. For example, specify this option to perform CPU mining more easily in a private test network. In development mode, a custom genesis configuration specifies the chain ID. When using this option, also set the <code>--network-id</code> option to the network you use for development. Default is <code>false</code>.
   </dd>
+  
+> **Note:** The `--dev-mode` option overrides the `--genesis` option. If both are specified, the development mode configuration is used.  
 <br>
   <dt><code>--genesis=&lt;PATH></code></dt>
-  <dd>The path to the genesis file. The default is the embedded genesis file in the Pantheon mainnet.</dd>
+  <dd>The path to the genesis file. The default is the embedded genesis file for the Ethereum mainnet.</dd>
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
+
+> **Note:** The `--genesis` option is overriden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
 <br>
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
   <dd>Specifies the maximum P2P peer connections that can be established. The default is 25.</dd>
