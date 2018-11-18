@@ -6,6 +6,7 @@
     - [Starting Pantheon](Starting-Pantheon)
     - [Running Pantheon from Docker Image](Run-Docker-Image)
 - Configuring Pantheon
+    - [Network ID and Chain ID](NetworkID-And-ChainID)
     - [Node Keys](Node-Keys)
     - [Networking](Networking)
     - [Accounts for Testing](Accounts-for-Testing)
