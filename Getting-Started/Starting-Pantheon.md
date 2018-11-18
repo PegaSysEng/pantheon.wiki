@@ -8,13 +8,15 @@ When connecting to a network other than the network previously connected to, you
 
 To delete the local block data, delete the `database` directory in the `pantheon/build/distribution/pantheon-0.8.0-<version>` directory.
 
-## Genesis Files Provided 
+## Genesis Configuration 
 
-The following genesis files are provided in the `/pantheon/ethereum/core/src/main/resources` directory:
-* `dev.json` - Default genesis file when `--dev-mode` specified. 
-* `mainnet.json` - Default genesis file when `--dev-mode` not specified.  
-* `rinkeby.json` - Used to connect to Rinkeby testnet when `--rinkeby` specified. 
-* `ropsten.json` - Specify using `--genesis` option when connecting to Ropsten testnet. 
+Pantheon specifies the genesis configuration, and sets the network ID and bootnodes when connecting to [mainnet](#run-a-node-on-ethereum--mainnet), [Rinkeby](#run-a-node-on-rinkeby-testnet), and [Ropsten](#run-a-node-on-ropsten-testnet). 
+
+When `--dev-mode` is specified, Pantheon uses the development mode genesis configuration.
+
+The genesis files defining the genesis configurations are in the [Pantheon source files](https://github.com/PegaSysEng/pantheon/tree/master/config/src/main/resources). 
+
+To define a genesis configuration, create a genesis file (for example, `genesis.json`) and specify the file using the `--genesis` option.
 
 ## Run a Node on Ethereum  Mainnet 
 
@@ -28,7 +30,7 @@ To run a node on mainnet with the HTTP JSON-RPC service enabled:
 
 ## Run a Node on Ropsten Testnet 
 
-> **Note** If [building from source](Installation), you can use the [`--ropsten` option](Pantheon-CLI-Syntax#options) instead of the following options. For v0.8.1, use the following options.
+> **Note** From v0.8.2 or when [building from source](Installation), use the [`--ropsten` option](Pantheon-CLI-Syntax#options) instead of the following options. For v0.8.1, use the following options.
 
 Replace `<path>` with the path to the `/pantheon` directory. 
 
