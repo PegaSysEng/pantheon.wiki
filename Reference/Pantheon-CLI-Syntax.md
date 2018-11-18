@@ -64,7 +64,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** The `--dev-mode` option overrides the `--genesis` option. If both are specified, the development mode configuration is used.  
 <br>
   <dt><code>--genesis=&lt;PATH></code></dt>
-  <dd>The path to the genesis file. The default is the embedded genesis file for the Ethereum mainnet. When using this option, also set the <code>--network-id</code> option.</dd>
+  <dd>The path to the genesis file. The default is the embedded genesis file for the Ethereum mainnet. When using this option, it is recommended to also set the <code>--network-id</code> option.</dd>
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
 
