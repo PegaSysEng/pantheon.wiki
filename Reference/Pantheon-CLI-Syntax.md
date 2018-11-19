@@ -98,7 +98,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 
 <br>
   <dt><code>--node-private-key=&lt;PATH&gt;</code></dt>
-  <dd>&lt;PATH&gt; is the path of the private key file of the node. The default is the key file in the data directory. If no key file exists, a key file containing the generated private key is created; otherwise, the existing key file specifies the node private key.
+  <dd><code>&lt;PATH&gt;</code> is the path of the private key file of the node. The default is the key file in the data directory. If no key file exists, a key file containing the generated private key is created; otherwise, the existing key file specifies the node private key.
 </dd>
 
  > **Note** The private key is not encrypted.
