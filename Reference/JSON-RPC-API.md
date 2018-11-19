@@ -384,12 +384,12 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":51
 ________________________________________
 #### eth_coinbase
 
-Returns the client coinbase address.
+Returns the client coinbase address. The coinbase address is the account to which mining rewards are paid. 
 
-To set a coinbase address, call the pantheon CLI with the `--miner-coinbase` option set to a valid Ethereum account address. You can get the Ethereum account address from a client such as MetaMask or Etherscan. For example:
+To set a coinbase address, start Pantheon with the `--miner-coinbase` option set to a valid Ethereum account address. You can get the Ethereum account address from a client such as MetaMask or Etherscan. For example:
 
 ```bash
-bin/pantheon --genesis=/home/donn/pantheon/ethereum/core/src/main/resources/ropsten.json --miner-coinbase="0xDD37f65dB31c107F773E82a4F85C693058fEf7a9" --dev-mode=true --rpc-enabled
+bin/pantheon --miner-coinbase="0xDD37f65dB31c107F773E82a4F85C693058fEf7a9" --rpc-enabled
 ```
 
 ##### Parameters
@@ -398,7 +398,7 @@ None
 
 ##### Returns
 
-`result` (*DATA, 20 bytes*) - Current coinbase address.
+`result` : *data* - Coinbase address.
 
 ##### Request
 
@@ -413,21 +413,6 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_coinbase","params":[],"id":5
   "jsonrpc" : "2.0",
   "id" : 53,
   "result" : "0xdd37f65db31c107f773e82a4f85c693058fef7a9"
-}
-```
-
-##### Errors
-
-If you have not specified a coinbase, you will receive this message:
-
-```json
-{
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "error" : {
-    "code" : -32000,
-    "message" : "Coinbase must be explicitly specified"
-  }
 }
 ```
 
