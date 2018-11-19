@@ -14,7 +14,7 @@ Runs the Pantheon Ethereum full node client.
 <dl>
 <dt><code>--banned-nodeids=&lt;bannedNodeId&gt[,&lt;bannedNodeId&gt;...]...</code></dt>
   
-  <dd>List of node IDs with which this node will not peer. The node ID is the public key of the node. You can specficy the banned node IDs with or without the <code>0x</code> prefix.</dd>
+  <dd>List of node IDs with which this node will not peer. The node ID is the public key of the node. You can specify the banned node IDs with or without the <code>0x</code> prefix.</dd>
   
   >**Note** This option is only available from v0.8.2 or when [building from source](Installation). 
  
