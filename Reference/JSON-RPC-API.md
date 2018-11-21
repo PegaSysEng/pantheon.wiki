@@ -354,7 +354,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":51
 ________________________________________
 #### eth_chainId
 
-Returns chain ID.
+Returns the [chain ID](NetworkID-And-ChainID).
 
 > **Note** This method is only available from v0.8.2 or when [building from source](Installation). 
 
@@ -455,7 +455,7 @@ None
 
 ##### Returns
 
-`result` (*QUANTITY*) - Integer value representing the current gas unit price in wei.
+`result` : *quantity* - Current gas unit price in wei as a hexadecimal value.
 
 ##### Request
 
