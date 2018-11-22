@@ -31,7 +31,7 @@ The types of events that you can subscribe to are:
 
 This subscription sends a notification each time a new header is appended to the chain. This includes chain reorganizations. You can use the bloom filter to determine if the block contains logs of interest. In case of a chain reorganization the subscription will emit all new headers for the new chain. Therefore the subscription can emit multiple headers on the same height.
 
-You can filter blocks using elements from the [Block Object](Using-JSON-RPC-API#block-object). For example, you can use the `logsBloom` parameter to filter blocks containing logs of interest to you.
+You can filter blocks using elements from the [Block Object](Objects#block-object). For example, you can use the `logsBloom` parameter to filter blocks containing logs of interest to you.
 
 The following is an example of `newHeads` notifications:
 
@@ -203,4 +203,4 @@ None
 
 `subscription` : `string` - The subscription ID. 
 
-`result` : `object` - An object containing relevant block data. For example, for pending transactions the returned data is a transaction hash. For detailed information on this data, see [Block Object](Using-JSON-RPC-API#block-object).
+`result` : `object` - An object containing relevant block data. For example, for pending transactions the returned data is a transaction hash. For detailed information on this data, see [Block Object](Objects#block-object).
