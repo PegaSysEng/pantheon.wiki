@@ -27,3 +27,6 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
 * Reference    
     * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
     * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
+        * [Using the JSON-RPC API](Using-JSON-RPC-API)
+        * [JSON-RPC API Methods](JSON-RPC-API-Methods)
+        * [JSON-RPC API Objects](Objects)
