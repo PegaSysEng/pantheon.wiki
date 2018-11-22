@@ -40,8 +40,8 @@ Parameter for [eth_newFilter](JSON-RPC-API-Methods#eth_newfilter) and [eth_getLo
 
 | Key   |   Type            | Required/Optional | Value  |  
 |-------|:-----------------:|:-----------------:|------|
-| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-parameter). Default is `latest`.|
-| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](#block-parameter). Default is `latest`.|
+| `fromBlock`| Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](Using-JSON-RPC-API#block-parameter). Default is `latest`.|
+| `toBlock` | Quantity &#124;Tag | Optional | Integer block number or `latest`, `pending`, `earliest`. See [Block Parameter](Using-JSON-RPC-API#block-parameter). Default is `latest`.|
 | `address`| Data &#124; Array | Optional | Contract address or array of addresses from which logs originate.|
 | `topics` | Array of Data, 32 bytes each | Optional| Array of 32-byte topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options. |
 
@@ -53,7 +53,7 @@ Parameter for [eth_newFilter](JSON-RPC-API-Methods#eth_newfilter) and [eth_getLo
 
 #### Log Object 
 
-Returned by [eth_getFilterChanges](JSON-RPC-API-Methods#eth_getfilterchanges) and [transaction receipt objects](JSON-RPC-API-Methods#transaction-receipt-object) can contain an array of log objects.  
+Returned by [eth_getFilterChanges](JSON-RPC-API-Methods#eth_getfilterchanges) and [transaction receipt objects](Objects#transaction-receipt-object) can contain an array of log objects.  
 
 | Key   |   Type            |  Value  |  
 |------------|:-----------------:|------|
