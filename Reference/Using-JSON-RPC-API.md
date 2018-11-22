@@ -1,11 +1,18 @@
 ## Contents
 
+- [Postman](#postman)
 - [Endpoint Address and Port](#endpoint-address-and-port)
 - [HTTP and WebSocket Requests](#http-and-websocket-requests)
 - [Block Parameter](#block-parameter)
 - [Not Supported by Pantheon](#not-supported-by-pantheon)
 
 ## Using the Pantheon JSON-RPC API
+
+### Postman
+
+Use the button to import our collection of examples to [Postman](https://www.getpostman.com/). 
+
+[![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/cffe1bc034b3ab139fa7)
 
 ### Endpoint Address and Port
 
