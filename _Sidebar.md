@@ -22,7 +22,10 @@
     - [Debugging Pantheon](Debugging)
 - Reference
     - [Pantheon CLI Reference](Pantheon-CLI-Syntax)
-    - [JSON-RPC API Reference](JSON-RPC-API)
+    - [Pantheon JSON-RPC API](JSON-RPC-API)
+        - [Using the JSON-RPC API](Using-JSON-RPC-API)
+        - [JSON-RPC API Methods](JSON-RPC-API-Methods)
+        - [JSON-RPC API Objects](Objects)  
 
 
 
