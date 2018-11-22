@@ -25,8 +25,8 @@ Welcome to the Pantheon wiki! Pantheon documentation is published here.
     * [RPC Pub/Sub](https://github.com/PegaSysEng/pantheon/wiki/RPC-PubSub)
     * [Debugging Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Debugging)
 * Reference    
-    * [Pantheon CLI Reference](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
-    * [Pantheon JSON-RPC API Reference](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
+    * [Pantheon Command Line](https://github.com/PegaSysEng/pantheon/wiki/Pantheon-CLI-Syntax)
+    * [Pantheon JSON-RPC API](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API)
         * [Using the JSON-RPC API](Using-JSON-RPC-API)
         * [JSON-RPC API Methods](JSON-RPC-API-Methods)
         * [JSON-RPC API Objects](Objects)
