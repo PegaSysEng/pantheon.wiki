@@ -45,7 +45,7 @@ After the connection is established, the terminal will display a '>' prompt. Sen
 
 ### Block Parameter
 
-When you make requests that might have different results depending on the block accessed, the block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](#eth_gettransactionbyblocknumberandindex), have a block parameter.
+When you make requests that might have different results depending on the block accessed, the block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](JSON-RPC-API-Methods#eth_gettransactionbyblocknumberandindex), have a block parameter.
 
 The block parameter can have the following values:
 * `blockNumber` : `quantity` - Block number. Can be specified in hexadecimal or decimal. 0 represents the genesis block.
