@@ -1,8 +1,8 @@
 # Transactions
 
-You can send signed transactions using the [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction) JSON-RPC API method.
+You can send signed transactions using the [`eth_sendRawTransaction`](JSON-RPC-API-Methods#eth_sendrawtransaction) JSON-RPC API method.
 
-These examples describe how to create a signed raw transaction that can be passed to [`eth_sendRawTransaction`](https://github.com/PegaSysEng/pantheon/wiki/JSON-RPC-API#eth_sendrawtransaction).
+These examples describe how to create a signed raw transaction that can be passed to [`eth_sendRawTransaction`](JSON-RPC-API-Methods#eth_sendrawtransaction).
 
 **To avoid exposing your private keys, create signed transactions offline.**  
 
@@ -125,7 +125,7 @@ console.log("Raw transaction string=" + rawTxHex);
 
 ## eth_call or eth_sendRawTransaction
 
-You can interact with contracts using [eth_call](JSON-RPC-API#eth_call) or [eth_sendRawTransaction](JSON-RPC-API#eth_sendrawtransaction). 
+You can interact with contracts using [eth_call](JSON-RPC-API-Methods#eth_call) or [eth_sendRawTransaction](JSON-RPC-API-Methods#eth_sendrawtransaction). 
 
 |eth_call  | eth_sendRawTransaction |
 |--------|--------|
