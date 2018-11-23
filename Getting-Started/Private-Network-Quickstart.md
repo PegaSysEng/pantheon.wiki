@@ -234,7 +234,7 @@ This is the mining node coinbase account:
   * Private key : 0xae6ae8e5ccbfb04590405997ee2d52d2b330726137b875053c36d94e974d162f
   * Initial balance : 0x90000000000000000000000 (2785365088392105618523029504 in decimal)
 
-> **Note:** Pantheon does not provide an accounts management system, so if you want to create your own account, you will have to use a third party tool like Metamask.
+> **Note** Pantheon does not provide an accounts management system, so if you want to create your own account, you will have to use a third party tool like Metamask.
 
 ### Creating a Transaction Using MetaMask
 
@@ -266,42 +266,48 @@ from the first account (containing some ether) to the new one (that have a zero 
 
 Click refresh on the browser page displaying the new account. The updated balance is displayed and reflects the transaction completed using MetaMask. 
 
-### Playing with the Truffle Pet Shop Tutorial
+### Truffle Pet Shop Tutorial
 
-This step is inspired by [the PetShop tutorial on Truffle website](https://truffleframework.com/tutorials/pet-shop).
-
-Use the following instructions to run it with the quick-start Pantheon Docker network and a wallet to manage keys.
+With a couple of modifications, we can use the private network in this tutorial as the blockchain for [the PetShop tutorial on Truffle website](https://truffleframework.com/tutorials/pet-shop).
 
 #### Prerequisites
 
-* Install Truffle :
+* [Node.js v6+ LTS and npm](https://nodejs.org/en/) (comes with Node)
+
+#### Install Truffle and Unpack Truffle Box
+
+Install Truffle :
 
 ```bash
 npm install -g truffle
 ```
-* Grab the tutorial [as indicated in the Truffle site](https://truffleframework.com/tutorials/pet-shop#creating-a-truffle-project-using-a-truffle-box):
+> **Note** `npm` requires `sudo` on Linux.  
+
+Create a `pet-shop-tutorial` directory and move into it:
 
 ```bash
 mkdir pet-shop-tutorial
 cd pet-shop-tutorial
-truffle unbox pet-shop
 ```
+Unpack Pet Shop [truffle box](https://truffleframework.com/boxes): 
 
-* Install the [Wallet](https://www.npmjs.com/package/truffle-privatekey-provider) by running the following command:
+`truffle unbox pet-shop`
+
+Install the [wallet](https://www.npmjs.com/package/truffle-privatekey-provider):
 
 ```bash
 npm install truffle-privatekey-provider
 ```
+> **Note** `npm` requires `sudo` on Linux.
 
 #### Modify the Pet Shop Example
 
-We are going to modify the `truffle.js` file to add our wallet provider.
-So modify the file to look like the following :
+Modify the `truffle.js` file in the `pet-shop-tutorial` directory to add our wallet provider:
 
 ```javascript
 const PrivateKeyProvider = require("truffle-privatekey-provider");
 const privateKey = "8f2a55949038a9610f50fb23b5883af3b4ecb3c3bb792cbcefbd1542c692be63";
-const privateKeyProvider = new PrivateKeyProvider(privateKey, "[YOUR HTTP RPC NODE ENDPOINT]");
+const privateKeyProvider = new PrivateKeyProvider(privateKey, "<YOUR HTTP RPC NODE ENDPOINT>");
 
 module.exports = {
   // See <http://truffleframework.com/docs/advanced/configuration>
@@ -320,19 +326,79 @@ module.exports = {
 };
 ```
 
-Then replace the `[YOUR HTTP RPC NODE ENDPOINT]` placeholder with your HTTP RPC node endpoint. `http://localhost:32770/jsonrpc` in this case.
+Replace `<YOUR HTTP RPC NODE ENDPOINT>` with your HTTP RPC node endpoint (for example, `http://localhost:32770/jsonrpc`).
 
-The private address indicated in the file is the miner address so we know we will have funds in it. You don't need to change it.
+The private key is the miner address which means it will have funds. 
 
-Once this is done, you can go through the regular tutorial steps.
+Once this is done, you can continue with the [regular tutorial steps](https://truffleframework.com/tutorials/pet-shop#directory-structure) on the Truffle website until Step 3 in the [Migration section](https://truffleframework.com/tutorials/pet-shop#migration).
 
-When you have to run a truffle command, you only have to indicate the right network to use, as in the following command using the `--network quickstartWallet` option :
+#### Use Pantheon Private Network Instead of Genache
+
+We are going to use our private network instead of Genache, so skip steps 3, 4, and 5 in the [Migration section](https://truffleframework.com/tutorials/pet-shop#migration). 
+
+In step 4, specify our private network: 
 
 ```bash
 truffle migrate --network quickstartWallet
 ```
 
-You're now able to see the transactions and contracts deployed on your local docker network on the block explorer.
+Output similar to the following is displayed (your addresses will differ):
+
+```json
+Using network 'quickstartWallet'.
+
+Running migration: 1_initial_migration.js
+  Deploying Migrations...
+  ... 0xfc1dbc1eaa14fa283c2c4415364579da0d195b3f2f2fefd7e0edb600a6235bdb
+  Migrations: 0x9a3dbca554e9f6b9257aaa24010da8377c57c17e
+Saving successful migration to network...
+  ... 0x77cc6e9966b886fb74268f118b3ff44cf973d32b616ed4f050b3eabf0a31a30e
+Saving artifacts...
+Running migration: 2_deploy_contracts.js
+  Deploying Adoption...
+  ... 0x5035fe3ea7dab1d81482acc1259450b8bf8fefecfbe1749212aca86dc765660a
+  Adoption: 0x2e1f232a9439c3d459fceca0beef13acc8259dd8
+Saving successful migration to network...
+  ... 0xa7b5a36e0ebc9c25445ce29ff1339a19082d0dda516e5b72c06ee6b99a901ec0
+Saving artifacts...
+```
+
+Search for the deployed contracts and transactions in the block explorer using the addresses displayed in your output.
+
+Continue with the regular tutorial steps in the [Testing the smart contract section](https://truffleframework.com/tutorials/pet-shop#testing-the-smart-contract).
+
+To run the tests in the [Running the tests section](https://truffleframework.com/tutorials/pet-shop#running-the-tests), specify our private network: 
+
+```bash
+truffle test --network quickstartWallet
+```
+
+Output similar to the following is displayed: 
+```json
+Using network 'quickstartWallet'.
+
+Compiling ./contracts/Adoption.sol...
+Compiling ./test/TestAdoption.sol...
+Compiling truffle/Assert.sol...
+Compiling truffle/DeployedAddresses.sol...
+
+
+  TestAdoption
+    ✓ testUserCanAdoptPet (2071ms)
+    ✓ testGetAdopterAddressByPetId (6070ms)
+    ✓ testGetAdopterAddressByPetIdInArray (6077ms)
+
+
+  3 passing (37s)
+```
+
+Continue with the regular tutorial steps in the [Creating a user interface to interact with the smart contract section](https://truffleframework.com/tutorials/pet-shop#creating-a-user-interface-to-interact-with-the-smart-contract).
+
+We have already connected our private network to MetaMask so you can skip the [Installing and configuring MetaMask section](https://truffleframework.com/tutorials/pet-shop#installing-and-configuring-metamask).
+
+Continue with the regular tutorial steps from the [Installing and configuring lite-server section](https://truffleframework.com/tutorials/pet-shop#installing-and-configuring-lite-server) to the end of the tutorial.
+
+When you adopt pets in the browser and approve the transaction in MetaMask, you will be able to see the transactions in the block explorer. 
 
 ## Shut Down the Network and Remove the Containers
  
