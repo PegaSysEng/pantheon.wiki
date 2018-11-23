@@ -1,31 +1,21 @@
-# Pantheon Installation
-
-> **Note**  If you have installed Pantheon from the [packaged binaries](https://bintray.com/consensys/pegasys-repo/pantheon/_latestVersion#files) or are running the [Docker image](https://hub.docker.com/r/pegasyseng/pantheon/), you do not need to follow the procedures in this section. You can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
-
-
-## Contents
-
-* [Prerequisites](#prerequisites)
-
-### Running Locally
-
-* [Installation on Linux / Unix / Mac OS X](#installation-on-linux--unix--mac-os-x)
-* [Installation on Windows](#installation-on-windows)
-
-### Running Virtually
-
-* [Installation on VM](#installation-on-vm)
-
+# Building Pantheon from Source
 
 ## Prerequisites
-
-* Disk space and RAM: Your computer should have at least 4 GB RAM. Disk space needed varies depending on the network on which you run nodes. A small test network might require 200 MB while a mainnet node might require 1.5TB. If syncing a node on mainnet, allow 1.5 TB to 2 TB for the full blockchain archive.
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
   > **IMPORTANT:** Pantheon requires Java 8+ to compile; earlier versions are not supported.
 
 * [Git](https://git-scm.com/downloads) or [GitHub Desktop](https://desktop.github.com/)
+
+## Running Locally
+
+* [Installation on Linux / Unix / Mac OS X](#installation-on-linux--unix--mac-os-x)
+* [Installation on Windows](#installation-on-windows)
+
+## Running Virtually
+
+* [Installation on VM](#installation-on-vm)
 
 
 ## Installation on Linux / Unix / Mac OS X
@@ -48,7 +38,23 @@ Build the pantheon executable using `gradlew`. You can use the `-x test` option 
 ./gradlew build -x test
 ```
 
-Continue with [Basic Quickstart](Quickstart), [Private Network Quickstart](Private-Network-Quickstart), or [Starting Pantheon](Starting-Pantheon).
+Go to the distribution directory: 
+```json
+cd build/distributions/
+```
+
+Expand the distribution archive: 
+```json
+tar -xzf pantheon-<version>.tar.gz
+```
+
+Move to the expanded folder and display the Pantheon help to confirm installation. 
+````json
+cd pantheon-<version>/
+bin/pantheon --help
+````
+
+Continue with the [Private Network Quickstart](Private-Network-Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 
 ## Installation on Windows
@@ -82,7 +88,23 @@ gradlew build -x test
 > **Note** To run `gradlew`, you must have the **JAVA_HOME** system variable set to the Java installation directory.
 For example: `JAVA_HOME = C:\Program Files\Java\jdk1.8.0_181`.
 
-After the build completes, your system is ready to run Pantheon. See [Starting Pantheon](Starting-Pantheon) and other sections of [Getting Started](Getting-Started) for guidance on using Pantheon.
+Go to the distribution directory: 
+```json
+cd build\distributions
+```
+
+Expand the distribution archive: 
+```json
+tar -xzf pantheon-<version>.tar.gz
+```
+
+Move to the expanded folder and display the Pantheon help to confirm installation. 
+````json
+cd pantheon-<version>
+bin\pantheon --help
+````
+
+Continue with the [Private Network Quickstart](Private-Network-Quickstart) or [Starting Pantheon](Starting-Pantheon).
 
 
 ## Installation on VM

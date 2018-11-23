@@ -2,9 +2,9 @@
 
 This tutorial describes how to use Pantheon to run a private network of Pantheon nodes in a Docker container.
 
->**Note** To run the Private Network Quickstart, you must install Pantheon by [cloning and building](https://github.com/PegaSysEng/pantheon/wiki/Installation). 
+>**Note** To run the Private Network Quickstart, you must install Pantheon by [cloning and building](https://github.com/PegaSysEng/pantheon/wiki/Build-From-Source). 
 >
-> If you have installed Pantheon from the [packaged binaries](https://pegasys.tech/) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), you can proceed with the [Basic Quickstart](Quickstart) or [Starting Pantheon](Starting-Pantheon).
+> If you have installed Pantheon from the [packaged binaries](Install-Binaries) or are running the [Docker image](https://hub.docker.com/u/pegasyseng/), you can proceed with [Starting Pantheon](Starting-Pantheon).
 
 
 ## Prerequisites

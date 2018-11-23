@@ -2,11 +2,15 @@
 
 Pantheon nodes can be used for varying purposes as described in the [Overview](Overview). Nodes can connect to the Ethereum mainnet, public testnets such as Ropsten, or private networks.
 
+## Prerequisites
+
+[Pantheon Installed](Installation)
+
 ## Local Block Data
 
 When connecting to a network other than the network previously connected to, you must either delete the local block data or use the `--datadir` option to specify a different data directory. 
 
-To delete the local block data, delete the `database` directory in the `pantheon/build/distribution/pantheon-0.8.0-<version>` directory.
+To delete the local block data, delete the `database` directory in the `pantheon/build/distribution/pantheon-<version>` directory.
 
 ## Genesis Configuration 
 
@@ -17,6 +21,34 @@ When `--dev-mode` is specified, Pantheon uses the development mode genesis confi
 The genesis files defining the genesis configurations are in the [Pantheon source files](https://github.com/PegaSysEng/pantheon/tree/master/config/src/main/resources). 
 
 To define a genesis configuration, create a genesis file (for example, `genesis.json`) and specify the file using the `--genesis` option.
+
+## Confirm Node is Running
+
+If you have started Pantheon with the `--rpc-enabled` option, use [cURL](https://curl.haxx.se/) to call [JSON-RPC API methods](JSON-RPC-API) to confirm the node is running. For example:
+
+* `eth_chainId` returns the chain ID of the network. 
+
+    ```
+    curl -X POST --data '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' 127.0.0.1:8545
+    ```
+
+* `eth_syncing` returns the starting, current, and highest block. 
+
+   ```json
+   curl -X POST --data '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":1}' 127.0.0.1:8545
+    ``` 
+    For example, after connecting to mainnet `eth_syncing` will return something similar to: 
+    
+    ```json
+    {
+      "jsonrpc" : "2.0",
+      "id" : 1,
+      "result" : {
+        "startingBlock" : "0x0",
+        "currentBlock" : "0x2d0",
+        "highestBlock" : "0x66c0"
+      }
+   ```
 
 ## Run a Node on Ethereum  Mainnet 
 

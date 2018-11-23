@@ -3,12 +3,13 @@
 Welcome to the Pantheon wiki! Pantheon documentation is published here.
 
 * [Overview](https://github.com/PegaSysEng/pantheon/wiki/Overview)
+* [Installation](https://github.com/PegaSysEng/pantheon/wiki/Installation)
+    * [Install Binary Distribution](https://github.com/PegaSysEng/pantheon/wiki/Install-Binaries)
+    * [Build from Source](https://github.com/PegaSysEng/pantheon/wiki/Build-From-Source)
 * [Getting Started](Getting-Started)
-    * [Installation](https://github.com/PegaSysEng/pantheon/wiki/Installation)
-    * [Basic Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Quickstart)
-    * [Private Network Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Private-Network-Quickstart)
     * [Starting Pantheon](https://github.com/PegaSysEng/pantheon/wiki/Starting-Pantheon)
     * [Running Pantheon from Docker Image](https://github.com/PegaSysEng/pantheon/wiki/Run-Docker-Image)
+    * [Private Network Quickstart](https://github.com/PegaSysEng/pantheon/wiki/Private-Network-Quickstart)    
 * Configuring Pantheon 
     * [Network ID and Chain ID](https://github.com/PegaSysEng/pantheon/wiki/NetworkID-And-ChainID)
     * [Node Keys](https://github.com/PegaSysEng/pantheon/wiki/Node-Keys)
