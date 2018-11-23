@@ -268,7 +268,7 @@ Click refresh on the browser page displaying the new account. The updated balanc
 
 ### Truffle Pet Shop Tutorial
 
-With a couple of modifications, we can use the private network in this tutorial as the blockchain for [the PetShop tutorial on Truffle website](https://truffleframework.com/tutorials/pet-shop).
+With a couple of modifications, we can use the private network in this tutorial as the blockchain for the [PetShop tutorial on Truffle website](https://truffleframework.com/tutorials/pet-shop).
 
 #### Prerequisites
 
