@@ -6,7 +6,7 @@
 
 * [Homebrew](https://brew.sh/)
 
-### Installation Using Homebrew
+### Install Using Homebrew
 
 ```json
 brew tap pegasyseng/pantheon
@@ -19,6 +19,14 @@ pantheon --help
 ```
 
 ## Windows / Linux / Unix
+
+### Prerequsites
+
+* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+  > **IMPORTANT:** Pantheon requires Java 8+ to compile; earlier versions are not supported.
+
+### Install from Packaged Binaries
 
 Download the Pantheon [packaged binaries](https://bintray.com/consensys/pegasys-repo/pantheon/_latestVersion#filesß).
 
