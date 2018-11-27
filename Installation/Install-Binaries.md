@@ -24,8 +24,9 @@ pantheon --help
 
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
 
-  > **IMPORTANT:** Pantheon requires Java 8+ to compile; earlier versions are not supported.
-
+  > **Important:** Pantheon requires Java 8+ to compile; earlier versions are not supported.
+  > 
+  >Pantheon is currently supported only on 64-bit versions of Windows, and requires a 64-bit version of JDK/JRE. We recommend that you also remove any 32-bit JDK/JRE installations.
 ### Install from Packaged Binaries
 
 Download the Pantheon [packaged binaries](https://bintray.com/consensys/pegasys-repo/pantheon/_latestVersion#filesß).

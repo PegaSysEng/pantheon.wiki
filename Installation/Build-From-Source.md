@@ -30,9 +30,9 @@ git clone --recursive https://github.com/PegaSysEng/pantheon.git
 
 #### Build Pantheon
 
-After the cloning process completes, go to the `pantheon` repo directory and run `git branch` to make sure you're in the branch in which you cloned the Pantheon source code (by default this is the `master` branch).
+After cloning, go to the `pantheon` directory.
 
-Build the pantheon executable using `gradlew`. You can use the `-x test` option to exclude tests, which can take a long time to run and are not necessary for initial build:
+Build Pantheon with the Gradle wrapper `gradlew`, omitting tests as follows:
 
 ```
 ./gradlew build -x test
@@ -69,8 +69,6 @@ In Git bash, go to your working directory for repositories. Clone the `PegaSysEn
 git clone --recursive https://github.com/PegaSysEng/pantheon
 ```
 
-This creates a `pantheon` directory under Git revision control that will contain the cloned repo contents.
-
 #### Build Pantheon
 
 Go to the `pantheon` directory:
@@ -79,7 +77,7 @@ Go to the `pantheon` directory:
 cd pantheon
 ```
 
-Open a Windows command prompt (the following won't work in Git bash). Build Pantheon with the Gradle wrapper `gradlew`, omitting tests as follows:
+Open a Windows command prompt. Build Pantheon with the Gradle wrapper `gradlew`, omitting tests as follows:
 
 ```
 gradlew build -x test
