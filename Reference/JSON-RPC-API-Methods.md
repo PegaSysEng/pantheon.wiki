@@ -1637,7 +1637,7 @@ None
 
 ##### Returns
 
-`result` :  `boolean | integer` - `true` if the mining start request was received successfully; otherwise returns an error. 
+`result` :  `boolean` - `true` if the mining start request was received successfully; otherwise returns an error. 
 
 ##### Request
 
@@ -1667,7 +1667,7 @@ None
 
 ##### Returns
 
-`result` :  `boolean | integer` - `true` if the mining stop request was received successfully; otherwise returns an error. 
+`result` :  `boolean` - `true` if the mining stop request was received successfully; otherwise returns an error. 
 
 ##### Request
 
