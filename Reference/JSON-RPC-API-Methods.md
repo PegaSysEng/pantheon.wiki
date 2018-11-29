@@ -1629,7 +1629,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","params"
 ________________________________________
 #### miner_start
 
-Starts the CPU mining process on the client.
+Starts the CPU mining process. To start mining, a miner coinbase must be specified using the [`--miner-coinbase` command line option](Pantheon-CLI-Syntax).  
 
 ##### Parameters
 
@@ -1637,7 +1637,7 @@ None
 
 ##### Returns
 
-`result` :  `boolean | integer` - `true` if the mining start request was received successfully; otherwise returns an error. An example of an error condition would be when a coinbase has not been specified.
+`result` :  `boolean | integer` - `true` if the mining start request was received successfully; otherwise returns an error. 
 
 ##### Request
 
@@ -1648,7 +1648,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}
 ##### Result
 
 ```json
-{...}
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": true
+}
 ```
 
 
@@ -1663,7 +1667,7 @@ None
 
 ##### Returns
 
-`result` :  `boolean | integer` - `true` if the mining stop request was received successfully; otherwise returns an error. An example of an error condition would be when a coinbase has not been specified.
+`result` :  `boolean | integer` - `true` if the mining stop request was received successfully; otherwise returns an error. 
 
 ##### Request
 
@@ -1674,7 +1678,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"miner_stop","params":[],"id":1}'
 ##### Result
 
 ```json
-{...}
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": true
+}
 ```
 
 

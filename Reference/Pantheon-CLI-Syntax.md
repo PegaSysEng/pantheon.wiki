@@ -77,10 +77,12 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>Specifies the maximum P2P peer connections for peers that are trailing behind the local chain head. The default is unlimited but the number of trailing peers cannot exceed the value specified by <code>--max-peers</code>.</dd>
 <br>
   <dt><code>--miner-coinbase=&lt;Ethereum account address&gt;</code></dt>
-  <dd>The account to which mining rewards are to be paid. You must specify a coinbase if you enable mining.</dd>
+  <dd>Account to which mining rewards are paid. A coinbase is required if you enable mining using the <code>--miner-enabled</code> option or the <code>miner_start</code> JSON RPC-API method.</dd>
 <br>
   <dt><code>--miner-enabled</code></dt>
-  <dd>Set this option to <code>true</code> when the node performs mining. The default is <code>false</code>.</dd>
+  <dd>Enables mining when the node is started. Default is <code>false</code>.
+  
+  </dd>
 <br>
   <dt><code>--miner-extraData=&lt;Extra data&gt;</code></dt>
   <dd>A hex string representing the 32 bytes to be included in the extra data field of a mined block. The default is 0x.</dd>
