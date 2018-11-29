@@ -27,7 +27,7 @@ pantheon --help
 
 ### Prerequsites
 
-* [Chocolatey](Install-Chocolatey.md)
+* [Chocolatey](Install-Chocolatey)
 
 ### Install Using Chocolatey
 
