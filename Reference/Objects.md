@@ -67,6 +67,33 @@ Returned by [eth_getFilterChanges](JSON-RPC-API-Methods#eth_getfilterchanges) an
 | `data` | Data | Non-indexed arguments of log. | 
 | `topics` |  Array of Data, 32 bytes each | 0 to 4 indexed log arguments. In Solidity, the first topic is the hash of the signature of the event (for example, `Deposit(address, bytes32, unit256)`) except you declare the event with an anonymous specifier.) 
 
+### Trace Object
+
+Returned by [debug_traceTransaction](JSON-RPC-API-Methods#debug_traceTransaction).
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `gas` | Integer | Gas used by the transaction|
+| `failed` | Boolean | True if transaction failed; otherwise, false|
+| `returnValue` | String | Bytes returned from transaction execution (without a `0x` prefix)|
+| `structLogs` | Array | Array of structured log objects |
+
+#### Structured Log Object
+
+Part of the [Trace object](#trace-object). 
+
+| Key   |   Type            |  Value  |  
+|------------|:-----------------:|------|
+| `pc` | Integer | Current program counter|
+| `op` | String | Current OpCode |
+| `gas` | Integer | Gas remaining |
+| `gasCost` | Integer | Cost in wei of each gas unit |
+| `depth` | Integer | Execution depth |
+| `exceptionalHaltReasons` | Array | One or more strings representing an `ExceptionalHaltReason`. These indicate that EVM execution terminated for reasons such as running out of gas or attempting to execute an unknown instruction.  Generally a single exceptional halt reason is returned but it is possible for more than one to occur at once.| 
+| `stack` | Array of 32 byte arrays | EVM execution stack |
+| `memory` | Array of 32 byte arrays | Memory space of the contract | 
+| `storage` | Object | Storage entries changed by the current transaction |
+
 ### Transaction Object
 
 Returned by [eth_getTransactionByHash](JSON-RPC-API-Methods#eth_gettransactionbyhash), [eth_getTransactionByBlockHashAndIndex](JSON-RPC-API-Methods#eth_gettransactionbyblockhashandindex), and [eth_getTransactionsByBlockNumberAndIndex](JSON-RPC-API-Methods#eth_gettransactionbyblocknumberandindex).

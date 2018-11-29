@@ -1578,46 +1578,51 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ________________________________________
 #### debug_traceTransaction
 
-Attempts to run the transaction as it was executed on the network. It will replay transactions that might already have been executed before it attempts to execute the transaction that corresponds to the specified hash.
+>**Note** [Remix](https://remix.ethereum.org/) uses `debug_traceTransaction` to implement debugging. Use the _Debugger_ tab in Remix rather than calling `debug_traceTransaction` directly.  
 
-You can use this method with tools such as Remix when you want to execute a transaction step-by-step.
+Reruns the transaction with the same state as when the transaction was executed. 
 
 ##### Parameters
 
-`transactionHash` : `data` - The transaction hash.
+`transactionHash` : `data` - Transaction hash.
 
-`options` : `string` - (Optional) Specifies request options as follows:
-* `disableStorage` : `BOOL` - `true` disables storage capture. The default is `false`.
-* `disableMemory` : `BOOL` - `true` disables memory capture. The default is `false`.
-* `disableStack` : `BOOL` - `true` disables stack capture. The default is `false`.
-* `tracer` : `STRING` - A tracer object that enables JavaScript-based transaction tracing. If you specify a tracer object, the previous four arguments are ignored. A tracer object has two methods, `step` and `result`:
-  * `step` is a function that takes two arguments, `log` and `db`. This function is called for each step of the EVM, or when an error occurs, as the specified transaction is traced.
-  * `log` has the following fields:
-    * `pc` : `number` - The current program counter.
-    * `op` : `object` - An `OpCode` object representing the current opcode.
-    * `gas` : `number` - The amount of gas remaining.
-    * `gasPrice` : `number` - The cost in wei of each unit of gas.
-    * `memory` : `object` - A structure representing the contract's memory space.
-    * `stack` : `array[big.Int]` - The EVM execution stack.
-    * `depth` : `number` - The execution depth.
-    * `account` : `data` - The address of the account executing the current operation.
-    * `err` : If an error occured, this field contains information about the error. If `err` is non-null, you can ignore all other fields.
-* `timeout` : `STRING` - A duration string that overrides the default timeout of 5 seconds for JavaScript-based tracing calls. A duration string is a signed sequence of decimal numbers, each with an optional fraction and a unit suffix, such as "300ms", "-1.5h" or "2h45m". Valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
+`Object` - request options (all optional and default to `false`):
+* `disableStorage` : `boolean` - `true` disables storage capture. 
+* `disableMemory` : `boolean` - `true` disables memory capture. 
+* `disableStack` : `boolean` - `true` disables stack capture. 
 
 ##### Returns
 
-A `tracer` object, as described above.
+`result`:`object` - [Trace object](Objects#trace-object). 
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","params”:[“0xaaaaaaaaaaaaaaaaaaa”,{“disableStorage":true}],"id”:1}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","params":["0x2cc6c94c21685b7e0f8ddabf277a5ccf98db157c62619cde8baea696a74ed18e",{"disableStorage":true}],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
 ```json
-{...}
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : {
+    "gas" : 21000,
+    "failed" : false,
+    "returnValue" : "",
+    "structLogs" : [ {
+      "pc" : 0,
+      "op" : "STOP",
+      "gas" : 0,
+      "gasCost" : 0,
+      "depth" : 1,
+      "stack" : [ ],
+      "memory" : [ ],
+      "storage" : null
+    } ]
+  }
+}
 ```
 
 
