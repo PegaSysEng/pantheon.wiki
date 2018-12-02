@@ -253,11 +253,11 @@ None
 
   If you start with an empty blockchain, the starting block is the beginning of the blockchain (`startingBlock` = 0).
 
-  If you import a block file using `pantheon import <block-file>`, the synchronization starts at the head of the blockchain, and the starting block is the next block synchronized. (For example, if you imported 1000 blocks, the import would include blocks 0 to 999, so startingBlock = 1000.)
+  If you import a block file using `pantheon import <block-file>`, the synchronization starts at the head of the blockchain, and the starting block is the next block synchronized. For example, if you imported 1000 blocks, the import would include blocks 0 to 999, so in that case `startingBlock` = 1000.
 
 * `currentBlock` : *quantity* - Index of the latest block (also known as the best block) for the current node. This is the same index that [eth_blockNumber](#eth_blocknumber) returns.
 
-* `highestBlock`: *quantity* - Index of the highest known block in the peer network (that is, the highest block that can be discovered through peer discovery). This is the same value as `currentBlock` if the current node has no peers.
+* `highestBlock`: *quantity* - Index of the highest known block in the peer network (that is, the highest block so far discovered among peer nodes). This is the same value as `currentBlock` if the current node has no peers.
 
 ##### Request
 
