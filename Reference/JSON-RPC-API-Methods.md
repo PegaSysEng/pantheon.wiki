@@ -283,7 +283,7 @@ ________________________________________
 
 Returns the [chain ID](NetworkID-And-ChainID).
 
-> **Note** This method is only available from v0.8.2 or when [building from source](Installation). 
+> **Note** This method is only available from v0.8.2 or when you [build from source](Installation). 
 
 ##### Parameters
 
