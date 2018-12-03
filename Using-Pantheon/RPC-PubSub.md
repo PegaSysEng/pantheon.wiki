@@ -1,206 +1,233 @@
 # RPC Pub/Sub
 
-## Contents
+## Contents 
 
-* Event Publication and Subscription
-* Creating Subscriptions
-* Canceling Subscriptions
+* [Introduction](#introduction) 
+* [Subscribing](#subscribing)
+* [Unsubscribing](#unsubscribing)
 
+## Introduction 
 
-## Event Publication and Subscription
+Use the RPC Pub/Sub methods over [WebSockets](Using-JSON-RPC-API#endpoint-address-and-port) to wait for events instead of polling for them. For example, if a Dapp submits a transaction to the network, you can use the RPC Pub/Sub interface to wait for the transaction confirmation followed by a specified number of new blocks before confirming the transaction to the user.
 
-Pantheon supports event publication and subscription with the RPC Pub/Sub methods. Using these methods, your client can wait for events instead of polling for them. You invoke the RPC Pub/Sub methods over WebSockets. (Note that these methods cannot be called over HTTP.)
+The RPC Pub/Sub methods are: 
 
-* Your client calls `eth_subscribe` to create a subscription that waits for particular events.
-* Your client calls `eth_unsubscribe` to cancel an existing subscription.
-* The server invokes `eth_subscription` to publish (report) notifications of event occurrences to your client. Your client never calls this method.
+* `eth_subscribe` - call to create a subscription for specific events.
+* `eth_unsubscribe` - call to cancel a subscription.
+* `eth_subscription` - invoked to publish event notifications to your client. 
+   >**Note** Notifications are published by `eth_subscription`; you do not need to call `eth_subscription`.
 
+>**Note** Unlike other [JSON RPC-API methods](JSON-RPC-API-Methods), the RPC Pub/Sub methods cannot be called over HTTP as well as WebSockets. 
 
-### Subscriptions
+### Subscription ID
 
-When you subscribe to particular events (using `eth_subscribe`), the node returns a subscription ID. For each matching event that occurs, the node uses `eth_subscription` to return a notification with relevant data and the subscription ID.
+`eth_subscribe` returns a subscription ID for each subscription created. Notifications include the subscription ID. For example, to create a synchonizing subscription:
+```json
+{"id": 1, "method": "eth_subscribe", "params": ["syncing"]}
+```
+The result includes the subscription ID of `"0x1"`: 
+```json
+{"jsonrpc":"2.0","id":1,"result":"0x1"}
+```
+The notifications also include the subscription ID of `"0x1"`: 
+```json
+{"jsonrpc":"2.0","method":"eth_subscription","params":{"subscription":"0x1","result":{"startingBlock":"0x0","currentBlock":"0x50","highestBlock":"0x343c19"}}}
+```
 
-Subscriptions require a full duplex connection, so you need to invoke the RPC Pub/Sub methods over WebSockets. You can use a tool such as [wscat](https://github.com/websockets/wscat), a Node.js based command-line tool.
+### Notifications when Synchronizing
 
-Subscriptions are coupled to a connection. If the connection is closed, all subscriptions that have been created over this connection will be removed.
+Subscribing to some events (for example, logs) can cause a flood of notifications while the node is sychronizing.
 
-The types of events that you can subscribe to are:
+Notifications are stored in an internal buffer to be sent to the client. If the client falls behind and the number of buffered notifications reaches the limit of 10,000, the connection is closed.
 
+## Subscribing
 
-#### New Headers (newHeads)
+Use `eth_subscribe` to create subscriptions for the following event types:
 
-This subscription sends a notification each time a new header is appended to the chain. This includes chain reorganizations. You can use the bloom filter to determine if the block contains logs of interest. In case of a chain reorganization the subscription will emit all new headers for the new chain. Therefore the subscription can emit multiple headers on the same height.
+* [New headers](#new-headers)
+* [Logs](#logs)
+* [Pending transactions](#pending-transactions)
+* [Sychronizng](#synchronizing) 
 
-You can filter blocks using elements from the [Block Object](Objects#block-object). For example, you can use the `logsBloom` parameter to filter blocks containing logs of interest to you.
+If the WebSockets connection is closed, all subscriptions are removed. 
 
-The following is an example of `newHeads` notifications:
+#### New Headers
+
+Use the `newHeads` parameter with `eth_subscribe` to be notified each time a new header is added to the blockchain.  
+
+If a chain reorganization occurs, the subscription publishes notifications for headers in the new chain. This means the subscription can publish notifications for multiple headers at the same height on the blockchain.
+
+The new headers notification returns [Block Objects](Objects#block-object). Use the `logsBloom` parameter to filter blocks to determine which blocks have logs of interest to you. 
+
+To subscribe to new header notifications:
 
 ```json
->> {"id": 1, "method": "eth_subscribe", "params": ["newHeads"]}
-<< {"jsonrpc":"2.0","id":2,"result":"0x1"}
+{"id": 1, "method": "eth_subscribe", "params": ["newHeads"]}
+```
 
-<< {
+Example result: 
+```json
+{"jsonrpc":"2.0","id":2,"result":"0x1"}
+```
+
+Example notification: 
+
+```json
+{
   "jsonrpc": "2.0",
   "method": "eth_subscription",
-  "params": {
+  "params":{
+    "subscription":"0x1",
     "result": {
-      "difficulty": "0x15d9223a23aa",
-      "extraData": "0xd983010305844765746887676f312e342e328777696e646f7773",
-      "gasLimit": "0x47e7c4",
-      "gasUsed": "0x38658",
-      "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "miner": "0xf8b483dba2c3b7176a3da549ad41a48bb3121069",
-      "nonce": "0x084149998194cc5f",
-      "number": "0x1348c9",
-      "parentHash": "0x7736fab79e05dc611604d22470dadad26f56fe494421b5b333de816ce1f25701",
-      "receiptRoot": "0x2fab35823ad00c7bb388595cb46652fe7886e00660a01e867824d3dceb1c8d36",
-      "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-      "stateRoot": "0xb3346685172db67de536d8765c43c31009d0eb3bd9c501c9be3229203f15f378",
-      "timestamp": "0x56ffeff8",
-      "transactionsRoot": "0x0167ffa60e3ebc0b080cdb95f7c0087dd6c0e61413140e39d94d3468d7c9689f"
-    },
-    "subscription": "0x1"
+      "number":"0x40c22",
+      "hash":"0x16af2ee1672203c7ac13ff280822008be0f38e1e5bdc675760015ae3192c0e3a",
+      "parentHash":"0x1fcf5dadfaf2ab4d985eb05d40eaa23605b0db25d736610c4b87173bfe438f91",
+      "nonce":"0x0000000000000000",
+      "sha3Uncles":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+      "logsBloom":"0x00008000000000080000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000040000000000000000000000000000000000000000001000000000000000000000040000000000000000000000000000000000000400000000010000000000000000100000000000020000000000000000000000000000000000010000000000000000000000000000000000000000000",
+      "transactionsRoot":"0x5b2e3c1a49352f1ca9fb5dfe74b7ffbbb6d70e23a12693444e26058d8a8e6296",
+      "stateRoot":"0xbe8d3bc58bd982421a3ea8b66753404502df0f464ae78a17661d157c406dd38b",
+      "receiptsRoot":"0x81b175ec1f4d44fbbd6ba08f1bd3950663b307b7cb35751c067b535cc0b58f12",
+      "miner":"0x0000000000000000000000000000000000000000",
+      "difficulty":"0x1",
+      "totalDifficulty":"0x7c16e",
+      "extraData":"0xd783010600846765746887676f312e372e33856c696e757800000000000000002160f780bb1f61eda045c67cdb1297ba37d8349df8035533cb0cf82a7e45f23f3d72bbec125a9f499b3eb110b7d1918d466cb2ede90b38296cfe2aaf452c513f00",
+      "size":"0x3a1",
+      "gasLimit":"0x47e7c4",
+      "gasUsed":"0x11ac3a",
+      "timestamp":"0x592afc24",
+      "uncles":[],
+      "transactions":["0x419c69d21b14e2e8f911def22bb6d0156c876c0e1c61067de836713043364d6c","0x70a5b2cb2cee6e0b199232a1757fc2a9d6053a4691a7afef8508fd88aeeec703","0x4b3035f1d32339fe1a4f88147dc197a0fe5bbd63d3b9dec2dad96a3b46e4fddd"],
+      },
   }
 }
 ```
 
-#### Logs (logs)
+#### Logs
 
-Returns logs included in new imported blocks and match the given filter criteria. In a chain reorganization, previous sent logs from the old chain are resent with the removed property set to `true`. Logs from transactions included in the new chain are sent. Therefore a subscription can send logs for the same transaction multiple times.
+Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks.  
 
-`logs` subscriptions can take as a parameter an `object` with the following fields:
+Logs subscriptions have an `object` parameter with the following fields:
 
   - `address` - (optional) Either an address or an array of addresses. Returns only logs created from these addresses.
   - `topics` - (optional) Returns only logs that match the specified topics.
 
-The following is an example of `logs` notifications:
+If a chain reorganization occurs, the subscription publishes notifications for logs from the old chain with the `removed` property in the [log object]((Objects#log-object)) set to `true`. This means the subscription can publish notifications for multiple logs for the same transaction.
 
+The logs subscription returns [Log objects](Objects#log-object). 
+
+To subscribe to all logs notifications:
 ```json
->> {"id": 1, "method": "eth_subscribe", "params": ["logs", {"address": "0x8320fe7702b96808f7bbc0d4a888ed1468216cfd", "topics": ["0xd78a0cb8bb633d06981248b816e7bd33c2a35a6089241d099fa519e361cab902"]}]}
-<< {"jsonrpc":"2.0","id":2,"result":"0x3"}
-
-<< {"jsonrpc":"2.0","method":"eth_subscription","params": {"subscription":"0x3","result":{"address":"0x8320fe7702b96808f7bbc0d4a888ed1468216cfd","blockHash":"0x61cdb2a09ab99abf791d474f20c2ea89bf8de2923a2d42bb49944c8c993cbf04","blockNumber":"0x29e87","data":"0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000003","logIndex":"0x0","topics":["0xd78a0cb8bb633d06981248b816e7bd33c2a35a6089241d099fa519e361cab902"],"transactionHash":"0xe044554a0a55067caafd07f8020ab9f2af60bdfe337e395ecd84b4877a3d1ab4","transactionIndex":"0x0"}}}
+ {"id": 1, "method": "eth_subscribe", "params": ["logs",{}]}
+```
+To subscribe to logs for a specific address and topic: 
+```json
+{"id": 1, "method": "eth_subscribe", "params": ["logs", {"address": "0x8320fe7702b96808f7bbc0d4a888ed1468216cfd", "topics": ["0xd78a0cb8bb633d06981248b816e7bd33c2a35a6089241d099fa519e361cab902"]}]}
 ```
 
-#### Pending Transactions (pendingTransactions)
-
-Returns the hash of transactions in the pending state and signed with a key available in the node. If a transaction that was previously part of the canonical chain isn't in the new canonical chain after a reorganization, it will be sent again.
-
-`pendingTransactions` takes no parameters.
-
-The returned data is a transaction hash.
-
-The following is an example of `pendingTransactions` notifications:
-
+Example result:
 ```json
->> {"id": 1, "method": "eth_subscribe", "params": ["pendingTransactions"]}
-<< {"jsonrpc":"2.0","id":2,"result":"0x2"}
-
-<< {
-        "jsonrpc":"2.0",
-        "method":"eth_subscription",
-        "params":{
-            "subscription":"0x2",
-            "result":"0xd6fdc5cc41a9959e922f30cb772a9aef46f4daea279307bc5f7024edc4ccd7fa"
-        }
-    }
+{"jsonrpc":"2.0","id":1,"result":"0x2"}
 ```
-
-#### Syncing (syncing)
-
-Indicates whether the node is currently synchronizing. The result can either be a `boolean` indicating that the synchronization has finished (`false`) or an `object` with various progress indicators, indicating that synchronization is in progress.
-
+Example notification: 
 ```json
->> {"id": 1, "method": "eth_subscribe", "params": ["syncing"]}
-<< {"jsonrpc":"2.0","id":2,"result":"0x4"}
-
-<< {
-    "jsonrpc":"2.0",
-    "method":"eth_subscription",
-    "params":{"subscription":"0x6",
-      "result":{"startingBlock":"0x0",
-      "currentBlock":"0x3e80",
-      "highestBlock":"0x67b93c"}
-    }
+{
+  "jsonrpc":"2.0",
+  "method":"eth_subscription",
+  "params":{
+    "subscription":"0x2",
+    "result":{
+      "logIndex":"0x0",
+      "removed":false,
+      "blockNumber":"0x2174",
+      "blockHash":"0x7bc83837534aa13df55ff7db77784b1d1ba666d4c4bdd223cae9fe09c7c37eba",
+      "transactionHash":"0x942179373e413824c6bc7045e92295aff91b679215446549b4aeb084da46495b",
+      "transactionIndex":"0x0",
+      "address":"0x9b8397f1b0fecd3a1a40cdd5e8221fa461898517",
+      "data":"0x",
+      "topics":["0x199cd93e851e4c78c437891155e2112093f8f15394aa89dab09e38d6ca072787","0x0000000000000000000000000000000000000000000000000000000000000005"],
+     },
+   },
 }
 ```
 
-### Notifications
+#### Pending Transactions
 
-Notifications are sent for current events only, not past events.
+Use the `newPendingTransactions` parameter with `eth_subscribe` to be notified of new pending transactions of which your node is aware. 
 
-Notifications are stored in an internal buffer to be sent to the client. If the client falls behind and the number of buffered notifications reaches a limit (currently 10k), the connection will be closed. Keep in mind that subscribing to certain events can cause a flood of notifications; for example, listening for all logs when the node synchronizes.
+The pending transactions subscription returns the transaction hashes of the pending transactions. 
 
+If a chain reorganization occurs, transactions are resubmitted to be included in the new canonical chain. This means the subscription can publish notifications for the same pending transaction more than once.
 
-## Creating Subscriptions
-
-`eth_subscribe` creates a subscription that waits for particular events. If successful, it returns the subscription ID.
-
-#### Parameters
-
-When you call `eth_subscribe`, supply the type of event to subscribe to, plus optional arguments.
-
-`subscriptionType` : `string` - A type of event to which to subscribe:
-
-- `newHeads`
-- `logs`
-- `pendingTransactions`
-- `syncing`
-
-Optional arguments are described above for each of the subscription types.
-
-
-#### Returns
-
-`subscriptionID` : - The ID of the subscription.
-
-#### Request
+To subscribe to pending transaction notifications:
 
 ```json
->> {"id": 1, "method": "eth_subscribe", "params": ["newHeads", {"includeTransactions": true}]}
+{"id": 1, "method": "eth_subscribe", "params": ["newPendingTransactions"]}
 ```
 
-#### Result
-
+Example result:
 ```json
-<< {"id": 1, "jsonrpc": "2.0", "result": "0x5"}
+{"jsonrpc":"2.0","id":1,"result":"0x1"}
 ```
 
 
-## Canceling Subscriptions
-
-`eth_unsubscribe` cancels an existing subscription. It returns a boolean indicating whether the subscription was cancelled successfully.
-
-> **Note:** Only the connection that created a subscription is able to unsubscribe from it. If another connection tries to unsubscribe, it will receive a `SubscriptionNotFound` response with no information about existing subscriptions.
-
-#### Parameters
-
-`subscriptionID` : - The ID of the subscription to cancel. You receive this ID from `eth_subscribe`.
-
-#### Returns
-
-`result` : `boolean` - `true` if the subscription was cancelled successfully; otherwise `false`.
-
-#### Request
+Example notification: 
 ```json
->> {"id": 1, "method": "eth_unsubscribe", "params": ["0x1"]}
+{
+  "jsonrpc":"2.0",
+  "method":"eth_subscription",
+  "params":{
+    "subscription":"0x1",
+    "result":"0x5705bc8bf875ff03e98adb98489428835892dc6ba6a6b139fee1becbc26db0b8",
+  },
+}
 ```
 
-#### Result
+#### Synchronizing
+
+Use the `syncing` parameter with `eth_subscribe` to be notified about synchronization progress.
+
+The sychronizing subscription either returns `false` indicating the synchronization has finished or an `object` indicating the synchronization progress.
+
+To subscribe to synchronizing notifications:
 ```json
-<< {"jsonrpc":"2.0","id":1,"result":true}
+{"id": 1, "method": "eth_subscribe", "params": ["syncing"]}
 ```
 
-## Publishing Subscriptions
+Example result:
+```json
+{"jsonrpc":"2.0","id":1,"result":"0x4"}
+```
 
-`eth_subscription` is the method the node uses to publish (report) notifications of event occurrences. You do not call this method. The node invokes `eth_subscription` to return a notification with relevant data and the subscription ID for each matching event that occurs.
+Example notification: 
 
-#### Parameters
+```json
+{
+  "jsonrpc":"2.0",
+  "method":"eth_subscription",
+  "params":{
+    "subscription":"0x4",
+    "result":{
+      "startingBlock":"0x0",
+      "currentBlock":"0x3e80",
+      "highestBlock":"0x67b93c",
+     }
+  }
+}
+```
 
-None
+## Unsubscribing
 
-#### Returns
+Use the [subscription ID](#subscription-id) with `eth_unsubscribe` to cancel a subscription. 
 
-`subscription` : `string` - The subscription ID. 
+To unsubscribe from a subsciption with subscription ID of `0x1`:
+```json
+{"id": 1, "method": "eth_unsubscribe", "params": ["0x1"]}
+```
 
-`result` : `object` - An object containing relevant block data. For example, for pending transactions the returned data is a transaction hash. For detailed information on this data, see [Block Object](Objects#block-object).
+`eth_unsubscribe` returns `true` if subscription succuessfully unsubscribed; otherwise, an error is returned. 
+
+Example result: 
+```json
+{"jsonrpc":"2.0","id":1,"result":true}
+```

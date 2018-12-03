@@ -50,6 +50,8 @@ After the connection is established, the terminal will display a '>' prompt. Sen
 {"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}
 ```
 
+The [RPC Pub/Sub methods](RPC-PubSub) can also be used over WebSockets.
+
 ### Block Parameter
 
 When you make requests that might have different results depending on the block accessed, the block parameter specifies the block. Several methods, such as [eth_getTransactionByBlockNumberAndIndex](JSON-RPC-API-Methods#eth_gettransactionbyblocknumberandindex), have a block parameter.
