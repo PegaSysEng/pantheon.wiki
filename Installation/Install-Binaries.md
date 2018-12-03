@@ -7,7 +7,7 @@
 
 ## Mac OS 
 
-### Prerequsites
+### Prerequisites
 
 * [Homebrew](https://brew.sh/)
 
@@ -23,9 +23,9 @@ Display Pantheon command line help to confirm installation:
 pantheon --help
 ```
 
-## Windows
+## Windows with Chocolatey 
 
-### Prerequsites
+### Prerequisites
 
 * [Chocolatey](Install-Chocolatey)
 
@@ -43,7 +43,15 @@ Display Pantheon command line help to confirm installation:
 pantheon --help
 ```
 
-## Linux / Unix
+## Linux / Unix / Windows without Chocolatey
+
+### Prerequisites 
+
+* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+
+  > **Note** Pantheon requires Java 8+ to compile; earlier versions are not supported.
+  >
+  > **Note**  Pantheon is currently supported only on 64-bit versions of Windows, and requires a 64-bit version of JDK/JRE. We recommend that you also remove any 32-bit JDK/JRE installations.
 
 ### Install from Packaged Binaries
 
