@@ -189,7 +189,7 @@ None
 
 ##### Returns
 
-`result` (*BOOLEAN*) - `true` if the client is actively listening for network connections; otherwise false.
+`result` (*BOOLEAN*) - `true` if the client is actively listening for network connections; otherwise `false`.
 
 ##### Request
 
@@ -239,7 +239,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":
 ________________________________________
 #### eth_syncing
 
-Returns an object with data about the sync status, or FALSE if not syncing.
+Returns an object with data about the synchronization status, or `false` if not synchronizing.
 
 ##### Parameters
 
@@ -247,10 +247,17 @@ None
 
 ##### Returns
 
-`result` : *Object|Boolean* - An object with sync status data or FALSE, when not syncing:
-* `startingBlock` : *QUANTITY* - The block at which the import started (will only be reset, after the sync reached his head).
-* `currentBlock` : *QUANTITY* - The current block, same as [eth_blockNumber](#eth_blocknumber).
-* `highestBlock`: *QUANTITY* - The estimated highest block.
+`result` : *Object|Boolean* - Object with synchronization status data or `false`, when not synchronizing:
+
+* `startingBlock` : *quantity* - Index of the highest block on the blockchain when the network synchronization starts.
+
+  If you start with an empty blockchain, the starting block is the beginning of the blockchain (`startingBlock` = 0).
+
+  If you import a block file using `pantheon import <block-file>`, the synchronization starts at the head of the blockchain, and the starting block is the next block synchronized. For example, if you imported 1000 blocks, the import would include blocks 0 to 999, so in that case `startingBlock` = 1000.
+
+* `currentBlock` : *quantity* - Index of the latest block (also known as the best block) for the current node. This is the same index that [eth_blockNumber](#eth_blocknumber) returns.
+
+* `highestBlock`: *quantity* - Index of the highest known block in the peer network (that is, the highest block so far discovered among peer nodes). This is the same value as `currentBlock` if the current node has no peers.
 
 ##### Request
 
@@ -265,9 +272,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":51
   "jsonrpc" : "2.0",
   "id" : 51,
   "result" : {
-    "startingBlock" : "0x1d4bff",
-    "currentBlock" : "0x1d4bff",
-    "highestBlock" : "0x0"
+    "startingBlock" : "0x5a0",
+    "currentBlock" : "0xad9",
+    "highestBlock" : "0xad9"
   }
 ```
 
@@ -981,9 +988,9 @@ Object - [Transaction object](Objects#transaction-object), or `null` when no tra
 
 ##### Request
 
-This request returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+This request returns the third transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
 
-**Note:** You must be synchronized to at least the block containing the transaction for the request to return it.  
+**Note:** Your node must be synchronized to at least the block containing the transaction for the request to return it.  
 
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockHashAndIndex","params":["0xbf137c3a7a1ebdfac21252765e5d7f40d115c2757e4a4abee929be88c624fdb7", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
@@ -1031,9 +1038,9 @@ Object - [Transaction object](Objects#transaction-object), or `null` when no tra
 
 ##### Request
 
-This request returns the 3rd transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan. 
+This request returns the third transaction in the 82990 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/txs?block=82990) and [transaction](https://ropsten.etherscan.io/tx/0xfc766a71c406950d4a4955a340a092626c35083c64c7be907060368a5e6811d6) on Etherscan.
 
-**Note:** You must be synchronized to at least the block containing the transaction for the request to return it.
+**Note:** Your node must be synchronized to at least the block containing the transaction for the request to return it.
 
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionByBlockNumberAndIndex","params":["82990", "0x2"], "id":1}' <JSON-RPC-endpoint:port>
@@ -1366,7 +1373,7 @@ Same as [eth_getFilterChanges](#eth_getfilterchanges).
 
 The request above returns the logs for the 82893 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/block/82983) on Etherscan. 
 
-**Note:** You must be synchronised to at least the requested block for the request to return the logs.
+**Note:** You must be synchronized to at least the requested block for the request to return the logs.
 
 ```json
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"blockhash":"0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a"}], "id":1}' <JSON-RPC-endpoint:port>
