@@ -34,4 +34,6 @@ Trailing peers cannot be used to get new blocks and are more likely to be reques
 
 The `--no-discovery` command line option disables P2P peer discovery.  Only use this option if you are running a test node or a test network with fixed nodes.
 
+## Monitoring Peer Connections
 
+Use the [`debug_metrics`](JSON-RPC-API-Methods#debug_metrics) JSON-RPC API method to obtain information about peer connections.   

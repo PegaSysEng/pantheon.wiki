@@ -50,6 +50,7 @@ The following lists the Pantheon JSON-RPC API commands:
 
 ### debug Methods
 
+* [debug_metrics](#debug_metrics)
 * [debug_TraceTransaction](#debug_tracetransaction)
 
 ### miner Methods
@@ -1579,6 +1580,132 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
     "result": {
         "0x42eb768f2244c8811c63729a21a3569731535f07": false,
         "0x12eb759f2222d7711c63729a45c3585731521d01": true
+    }
+}
+```
+________________________________________
+#### debug_metrics
+
+Returns metrics related to the JVM, blockchain, and peers. 
+
+The metrics displayed for the JVM vary depending on the JVM and the metrics displayed for the blockchain and peers may change from time to time. 
+
+The metric types are: 
+* Timer
+* Counter
+* Gauge
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result`:`object`
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"debug_metrics","params":[],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "jvm": {
+            "memory_bytes_init": {
+                "heap": 268435456,
+                "nonheap": 2555904
+            },
+            "threads_current": 41,
+            "memory_bytes_used": {
+                "heap": 696923976,
+                "nonheap": 63633456
+            },
+            "memory_pool_bytes_used": {
+                "PS Eden Space": 669119360,
+                "Code Cache": 19689024,
+                "Compressed Class Space": 4871144,
+                "PS Survivor Space": 2716320,
+                "PS Old Gen": 25088296,
+                "Metaspace": 39073288
+            },
+            ...
+        },
+        "process": {
+            "open_fds": 546,
+            "cpu_seconds_total": 67.148992,
+            "start_time_seconds": 1543897699.589,
+            "max_fds": 10240
+        },
+        "rpc": {
+            "request_time": {
+                "debug_metrics": {
+                    "bucket": {
+                        "+Inf": 2,
+                        "0.01": 1,
+                        "0.075": 2,
+                        "0.75": 2,
+                        "0.005": 1,
+                        "0.025": 2,
+                        "0.1": 2,
+                        "1.0": 2,
+                        "0.05": 2,
+                        "10.0": 2,
+                        "0.25": 2,
+                        "0.5": 2,
+                        "5.0": 2,
+                        "2.5": 2,
+                        "7.5": 2
+                    },
+                    "count": 2,
+                    "sum": 0.015925392
+                }
+            }
+        },
+        "blockchain": {
+            "difficulty_total": 3533501,
+            "announcedBlock_ingest": {
+                "bucket": {
+                    "+Inf": 0,
+                    "0.01": 0,
+                    "0.075": 0,
+                    "0.75": 0,
+                    "0.005": 0,
+                    "0.025": 0,
+                    "0.1": 0,
+                    "1.0": 0,
+                    "0.05": 0,
+                    "10.0": 0,
+                    "0.25": 0,
+                    "0.5": 0,
+                    "5.0": 0,
+                    "2.5": 0,
+                    "7.5": 0
+                },
+                "count": 0,
+                "sum": 0
+            },
+            "height": 1908793
+        },
+        "peers": {
+            "disconnected_total": {
+                "remote": {
+                    "SUBPROTOCOL_TRIGGERED": 5
+                },
+                "local": {
+                    "TCP_SUBSYSTEM_ERROR": 1,
+                    "SUBPROTOCOL_TRIGGERED": 2,
+                    "USELESS_PEER": 3
+                }
+            },
+            "peer_count_current": 2,
+            "connected_total": 10
+        }
     }
 }
 ```
