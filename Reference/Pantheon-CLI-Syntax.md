@@ -77,10 +77,13 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>Specifies the maximum P2P peer connections for peers that are trailing behind the local chain head. The default is unlimited but the number of trailing peers cannot exceed the value specified by <code>--max-peers</code>.</dd>
 <br>
   <dt><code>--miner-coinbase=&lt;Ethereum account address&gt;</code></dt>
-  <dd>Account to which mining rewards are paid. A coinbase is required if you enable mining using the <code>--miner-enabled</code> option or the <code>miner_start</code> JSON RPC-API method.</dd>
+  <dd>Account to which mining rewards are paid. You must specify a valid coinbase when you enable mining using the <code>--miner-enabled</code> option or the <code>miner_start</code> JSON RPC-API method.</dd>
+
+> **Note:** This option is ignored in networks using the [Clique Proof-of-Authority (PoA) consensus protocol](https://github.com/PegaSysEng/pantheon/wiki/Proof-of-Authority). 
 <br>
+
   <dt><code>--miner-enabled</code></dt>
-  <dd>Enables mining when the node is started. Default is <code>false</code>.
+  <dd>Enables mining when the node is starts. Default is <code>false</code>.
   
   </dd>
 <br>

@@ -1636,7 +1636,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"debug_traceTransaction","params"
 ________________________________________
 #### miner_start
 
-Starts the CPU mining process. To start mining, a miner coinbase must be specified using the [`--miner-coinbase` command line option](Pantheon-CLI-Syntax).  
+Starts the CPU mining process. To start mining, a miner coinbase must have been previously specified using the [`--miner-coinbase`](Pantheon-CLI-Syntax) command line option.  
 
 ##### Parameters
 
