@@ -1585,7 +1585,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ________________________________________
 #### debug_traceTransaction
 
->**Note** [Remix](https://remix.ethereum.org/) uses `debug_traceTransaction` to implement debugging. Use the _Debugger_ tab in Remix rather than calling `debug_traceTransaction` directly.  
+[Remix](https://remix.ethereum.org/) uses `debug_traceTransaction` to implement debugging. Use the _Debugger_ tab in Remix rather than calling `debug_traceTransaction` directly.  
 
 Reruns the transaction with the same state as when the transaction was executed. 
 

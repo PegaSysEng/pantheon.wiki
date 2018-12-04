@@ -89,9 +89,9 @@ Part of the [Trace object](#trace-object).
 | `gas` | Integer | Gas remaining |
 | `gasCost` | Integer | Cost in wei of each gas unit |
 | `depth` | Integer | Execution depth |
-| `exceptionalHaltReasons` | Array | One or more strings representing an `ExceptionalHaltReason`. These indicate that EVM execution terminated for reasons such as running out of gas or attempting to execute an unknown instruction.  Generally a single exceptional halt reason is returned but it is possible for more than one to occur at once.| 
-| `stack` | Array of 32 byte arrays | EVM execution stack |
-| `memory` | Array of 32 byte arrays | Memory space of the contract | 
+| `exceptionalHaltReasons` | Array | One or more strings representing an error condition that caused the EVM execution to terminate. These indicate that EVM execution terminated for reasons such as running out of gas or attempting to execute an unknown instruction.  Generally a single exceptional halt reason is returned but it is possible for more than one to occur at once.| 
+| `stack` | Array of 32 byte arrays | EVM execution stack before executing current operation|
+| `memory` | Array of 32 byte arrays | Memory space of the contract before executing current operation | 
 | `storage` | Object | Storage entries changed by the current transaction |
 
 ### Transaction Object
