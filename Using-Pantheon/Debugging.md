@@ -6,4 +6,4 @@ Ensure quotes have not been automatically converted to smart quotes or hyphens c
 
 ### How can I monitor node performance and connectivity? 
 
-Using the [`debug_metrics`](JSON-RPC-API-Methods#debug_metrics) JSON-RPC API method..  
+Using the [`debug_metrics`](JSON-RPC-API-Methods#debug_metrics) JSON-RPC API method.  
