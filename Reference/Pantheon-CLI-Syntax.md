@@ -111,6 +111,17 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
  >**Note** This option is only available from v0.8.2 or when [building from source](Installation). 
 
 <br>
+  <dt><code>--nodes-whitelist=[&lt;enode://id@host:port>[,&lt;enode://id@host:port>...]...]</code></dt>
+  <dd>Comma-separated enode URLs for permissioned networks. 
+</dd>
+<br>
+
+ >**Note** This option is only available from v0.8.3 or when [building from source](Installation). 
+
+> **Note:** Permissioning is not currently supported. Support for permissioning is in active development.
+<br>
+
+<br>
   <dt><code>--ottoman</code></dt>
   <dd>Synchronize against the Ottoman test network. This is only useful if you are using an IBFT genesis file.  The default is <code>false</code>.</dd>
 
