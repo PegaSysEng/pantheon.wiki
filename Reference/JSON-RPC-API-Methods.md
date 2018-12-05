@@ -1586,7 +1586,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ________________________________________
 #### debug_metrics
 
-Returns metrics related to the JVM, blockchain, and peers. 
+Returns metrics related for the JVM, blockchain, and peers. 
 
 The metrics displayed for the JVM vary depending on the JVM and the metrics displayed for the blockchain and peers may change from time to time. 
 
