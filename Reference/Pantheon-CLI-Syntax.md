@@ -68,7 +68,7 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
 
-> **Note:** The `--genesis` option is overriden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
+> **Note:** The `--genesis` option is overridden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
 <br>
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
   <dd>Specifies the maximum P2P peer connections that can be established. The default is 25.</dd>
