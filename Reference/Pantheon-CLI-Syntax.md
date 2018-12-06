@@ -41,7 +41,6 @@ ws-listen="9.10.11.12:9101" # IP:port
 
 # Chain
 genesis="~/genesis.json" # Path to the custom genesis file
-sync-mode="fast"# should be FAST or FULL (or fast or full)
 
 # Mining
 miner-enabled=true
