@@ -10,9 +10,9 @@
 
 From v0.8.3, incoming HTTP requests are only accepted from hostnames specified using the `--host-whitelist` option. If not specified, the default value for `--host-whitelist` is `localhost`. 
 
-If using the URL `http://127.0.0.1` to make JSON-RPC calls, use `--host-whitelist` to specify the hostname `127.0.0.1` or update the hostanme to `localhost`. 
+If using the URL `http://127.0.0.1` to make JSON-RPC calls, use `--host-whitelist` to specify the hostname `127.0.0.1` or update the hostname to `localhost`. 
 
-If your application publishing RPC ports, specify the hostnames when starting Pantheon. For example:  
+If your application publishes RPC ports, specify the hostnames when starting Pantheon. For example:  
 ```json
 pantheon --host-whitelist=foo.com
 ```
