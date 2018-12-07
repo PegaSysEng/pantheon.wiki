@@ -59,7 +59,7 @@ The following lists the Pantheon JSON-RPC API commands:
 ### debug Methods
 
 * [debug_metrics](#debug_metrics)
-* [debug_TraceTransaction](#debug_tracetransaction)
+* [debug_traceTransaction](#debug_tracetransaction)
 
 ### miner Methods
 
