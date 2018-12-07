@@ -1644,7 +1644,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ________________________________________
 #### debug_metrics
 
->**Note** This option is only available only from v0.8.3 or when [building from source](Installation).
+>**Note** This method is only available only from v0.8.3 or when [building from source](Installation).
 
 Returns metrics providing information on the internal operation of Pantheon. 
 
