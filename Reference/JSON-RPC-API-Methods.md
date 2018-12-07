@@ -1,6 +1,14 @@
+## Breaking Change in v0.8.3
+
+From v0.8.3, incoming HTTP requests are only accepted from hostnames specified using the [`--host-whitelist` option](Using-JSON-RPC-API#breaking-change-in-v0.8.3). 
+
 ## JSON-RPC Methods
 
 The following lists the Pantheon JSON-RPC API commands:
+
+#### admin Methods
+
+* [admin_peers](#admin_peers)
 
 #### web3 Methods
 
@@ -73,6 +81,57 @@ ________________________________________
 ## JSON-RPC API Reference
 
 ________________________________________
+#### admin_peers
+
+Returns networking information about connected remote nodes. 
+
+##### Parameters
+
+None
+
+##### Returns
+
+`result` : *array* of *objects* - Object returned for each remote node. 
+
+Properties of the remote node object are: 
+* `version` - P2P protocol version
+* `name` - Client name
+* `caps` - P2P message capabilities 
+* `network` - Addresses of local node and remote node
+* `port` - Port
+* `id` - Node public key. Excluding the `0x` prefix, the node public key is the ID in the enode URL `enode://<id ex 0x>@<host:port>`. 
+
+##### Request
+
+```json
+curl -X POST --data '{"jsonrpc":"2.0","method":"admin_peers","params":[],"id":1}' <JSON-RPC-endpoint:port>
+```
+
+##### Result
+
+```json
+{
+  "jsonrpc" : "2.0",
+  "id" : 1,
+  "result" : [ 
+    {
+      "version" : "0x5",
+      "name" : "Geth/v1.8.20-unstable-92639b67/linux-amd64/go1.11.1",
+      "caps" : [
+        "eth/62", 
+        "eth/63"
+        ],
+      "network" : {
+        "localAddress" : "192.168.1.229:51279",
+        "remoteAddress" : "52.3.158.184:30303"
+      },
+      "port" : "0x0",
+      "id" : "0x343149e4feefa15d882d9fe4ac7d88f885bd05ebb735e547f12e12080a9fa07c8014ca6fd7f373123488102fe5e34111f8509cf0b7de3f5b44339c9f25e87cb8"
+    } 
+  ]
+}
+```
+________________________________________
 #### web3_clientVersion
 
 Returns the current client version.
@@ -85,13 +144,12 @@ None
 
 `result` : *string* - Current client version.
 
-##### Request Data
+##### Request
 
 ```json
-{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":53}
+curl -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
-For an explanation of how to make an HTTP or WebSockets request using this data, see [HTTP and WebSocket Requests](Using-JSON-RPC-API#http-and-websocket-requests).
 
 ##### Result
 
@@ -1585,6 +1643,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ```
 ________________________________________
 #### debug_metrics
+
+>**Note** This option is only available only from v0.8.3 or when [building from source](Installation).
 
 Returns metrics related for the JVM, blockchain, and peers. 
 

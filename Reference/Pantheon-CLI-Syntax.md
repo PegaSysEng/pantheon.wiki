@@ -69,6 +69,13 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 
 > **Note:** The `--genesis` option is overridden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
 <br>
+
+`--host-whitelist=<hostname>` Comma-separated list of hostnames to allow access to the HTTP JSON-RPC API. Default is `localhost`. 
+
+To allow all hostnames, use `*` or `all`. We don't recommend this for production code.
+
+> **Note:** This option is only available from v0.8.3 or when [building from source](Installation). Earlier versions allow access by all hostnames. 
+
   <dt><code>--max-peers=&lt;INTEGER></code></dt>
   <dd>Specifies the maximum P2P peer connections that can be established. The default is 25.</dd>
 <br>
@@ -131,10 +138,13 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 <br>
   <dt><code>--rinkeby</code></dt>
   <dd>Uses the Rinkeby test network. Default is <code>false</code>.</dd>
+  
+  <br>
+  <br>
   <dt><code>--ropsten</code></dt>
   <dd>Uses the Ropsten test network. Default is <code>false</code>.</dd>
 
-> **Note** This option is only available when [building from source](Installation). For v0.8.1, refer [here](Starting-Pantheon#run-a-node-on-ropsten-testnet). 
+> **Note** This option is only available only from v0.8.2 or when [building from source](Installation). For v0.8.1, refer [here](Starting-Pantheon#run-a-node-on-ropsten-testnet). 
 <br>
   <dt><code>--rpc-enabled</code></dt>
   <dd>Set to <code>true</code> to enable the JSON-RPC service (RPC over HTTP). The default is <code>false</code>.</dd>
