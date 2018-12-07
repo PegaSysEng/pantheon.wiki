@@ -120,8 +120,8 @@ To allow all hostnames, use `*` or `all`. We don't recommend this for production
  >**Note** This option is only available from v0.8.2 or when [building from source](Installation). 
 
 <br>
-  <dt><code>--nodes-whitelist=[&lt;enode://id@host:port>[,&lt;enode://id@host:port>...]...]</code></dt>
-  <dd>Comma-separated enode URLs for permissioned networks. 
+  <dt><code>--nodes-whitelist[=&lt;enode://id@host:port>[,&lt;enode://id@host:port>...]...]</code></dt>
+  <dd>Comma-separated enode URLs for permissioned networks. If you specify an empty list or <code>--nodes-whitelist</code> without a list, your node will not connect to any other nodes.
 </dd>
 
  >**Note** This option is only available from v0.8.3 or when [building from source](Installation). 
