@@ -1646,9 +1646,9 @@ ________________________________________
 
 >**Note** This option is only available only from v0.8.3 or when [building from source](Installation).
 
-Returns metrics related for the JVM, blockchain, and peers. 
+Returns metrics providing information on the internal operation of Pantheon. 
 
-The metrics displayed for the JVM vary depending on the JVM and the metrics displayed for the blockchain and peers may change from time to time. 
+The available metrics may change over time. The JVM metrics may vary based on the JVM implementation being used. 
 
 The metric types are: 
 * Timer
