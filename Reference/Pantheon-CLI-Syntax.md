@@ -70,7 +70,10 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** The `--genesis` option is overridden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
 <br>
 
-`--host-whitelist=<hostname>` Comma-separated list of hostnames to allow access to the HTTP JSON-RPC API. Default is `localhost`. 
+
+ <dt><code>--host-whitelist=&lt;hostname></code></dt>
+
+<dd>Comma-separated list of hostnames allowed access to the HTTP JSON-RPC API. Default is <code>localhost</code>. </dd>
 
 To allow all hostnames, use `*` or `all`. We don't recommend this for production code.
 

@@ -1,6 +1,6 @@
 ## Breaking Change in v0.8.3
 
-From v0.8.3, incoming HTTP requests are only accepted from hostnames specified using the [`--host-whitelist` option](Using-JSON-RPC-API#breaking-change-in-v0.8.3). 
+From v0.8.3, incoming HTTP requests are only accepted from hostnames specified using the [`--host-whitelist` option](Using-JSON-RPC-API#breaking-change-in-v083). 
 
 ## JSON-RPC Methods
 
