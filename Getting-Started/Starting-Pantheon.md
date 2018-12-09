@@ -82,6 +82,14 @@ To run a node on Rinkeby specifying a data directory:
 
 `$ bin/pantheon --rinkeby --datadir=<path>/rinkebyDataDir`
 
+## Run a Node on Goerli Testnet
+
+Replace `<path>` with the path where the [Goerli](https://github.com/goerli/testnet) chain data is to be saved. 
+
+To run a node on Goerli specifying a data directory: 
+
+`$ bin/pantheon --goerli --datadir=<path>/goerliDataDir`
+
 ## Run a Node for Testing 
 
 To run a node that mines blocks at a rate suitable for testing purposes: 

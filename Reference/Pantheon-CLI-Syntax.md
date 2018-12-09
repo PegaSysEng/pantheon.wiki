@@ -66,10 +66,17 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
   <dd>The path to the genesis file. The default is the embedded genesis file for the Ethereum mainnet. When using this option, it is recommended to also set the <code>--network-id</code> option.</dd>
 
 > **Note:** This option is not used when running Pantheon from the [Docker image](Run-Docker-Image#custom-genesis-file). 
+<br>
 
 > **Note:** The `--genesis` option is overridden by the `--dev-mode` option. If both are specified, the specified genesis file is ignored and the development mode configuration used. 
 <br>
 
+<dt><code>--goerli</code></dt>
+  <dd>Uses the Goerli test network. Default is <code>false</code></dd>
+<br>
+
+> **Note:** This option is only available from v0.8.3 or when [building from source](Installation).  
+<br>
 
  <dt><code>--host-whitelist=&lt;hostname></code></dt>
 
