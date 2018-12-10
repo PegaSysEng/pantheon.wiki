@@ -12,8 +12,8 @@ Use the RPC Pub/Sub API to wait for events instead of polling for them. For exam
 
 The RPC Pub/Sub methods are: 
 
-* `eth_subscribe` - call to create a subscription for specific events.
-* `eth_unsubscribe` - call to cancel a subscription.
+* `eth_subscribe` - create a subscription for specific events.
+* `eth_unsubscribe` - cancel a subscription.
 
 >**Note** Unlike other [JSON RPC-API methods](JSON-RPC-API-Methods), the RPC Pub/Sub methods cannot be called over HTTP. 
 
@@ -55,15 +55,13 @@ Use `eth_subscribe` to create subscriptions for the following event types:
 * [Pending transactions](#pending-transactions)
 * [Synchronizing](#synchronizing) 
 
-If the WebSockets connection is closed, all subscriptions are removed. 
-
 #### New Headers
 
-Use the `newHeads` parameter with `eth_subscribe` to be notified each time a new block is added to the blockchain.  
+Use the `newHeads` parameter with `eth_subscribe` to be notified each time a block is added to the blockchain.  
 
 If a chain reorganization occurs, the subscription publishes notifications for blocks in the new chain. This means the subscription can publish notifications for multiple blocks at the same height on the blockchain.
 
-The new headers notification returns [Block Objects](Objects#block-object). 
+The new headers subscription returns [Block Objects](Objects#block-object). 
 
 To subscribe to new header notifications:
 
@@ -71,7 +69,7 @@ To subscribe to new header notifications:
 {"id": 1, "method": "eth_subscribe", "params": ["newHeads", {"includeTransactions": true}]}
 ```
 
-The second parameter is optional.  If specified, whole [transaction objects](Ojbects#transaction-object) are included in the result. Otherwise, the transaction hashes are included. 
+The second parameter is optional.  If specified, whole [transaction objects](Ojbects#transaction-object) are included in the notifications. Otherwise, the transaction hashes are included. 
 
 Example result: 
 ```json
@@ -147,16 +145,16 @@ Example notification with the `{"includeTransactions": true}` parameter included
 
 #### Logs
 
-Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Object#filter-ojbect) to receive notifications only for logs matching your filter.  
+Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Objects#filter-ojbect) to receive notifications only for logs matching your filter.  
 
 Logs subscriptions have an filter object parameter with the following fields:
 
   - `address` - (optional) Either an address or an array of addresses. Returns only logs created from these addresses.
   - `topics` - (optional) Returns only logs that match the specified topics.
 
->**Note** The `fromBlock` and `toBlock` attributes are not included in the filter object for the logs subscription in the RPC Pub/Sub API because the subscription waits for logs rather than requesting them. 
+>**Note** The `fromBlock` and `toBlock` attributes are not included in the filter object for the logs subscription because the subscription waits for logs rather than requesting them. 
 
-If a chain reorganization occurs, the subscription publishes notifications for logs from the old chain with the `removed` property in the [log object]((Objects#log-object)) set to `true`. This means the subscription can publish notifications for multiple logs for the same transaction.
+If a chain reorganization occurs, the subscription publishes notifications for logs from the old chain with the `removed` property in the [log object](Objects#log-object) set to `true`. This means the subscription can publish notifications for multiple logs for the same transaction.
 
 The logs subscription returns [Log objects](Objects#log-object). 
 
@@ -222,8 +220,8 @@ Example notification:
   "method":"eth_subscription",
   "params":{
     "subscription":"0x1",
-    "result":"0x5705bc8bf875ff03e98adb98489428835892dc6ba6a6b139fee1becbc26db0b8",
-  },
+    "result":"0x5705bc8bf875ff03e98adb98489428835892dc6ba6a6b139fee1becbc26db0b8"
+  }
 }
 ```
 
