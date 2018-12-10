@@ -69,7 +69,7 @@ To subscribe to new header notifications:
 {"id": 1, "method": "eth_subscribe", "params": ["newHeads", {"includeTransactions": true}]}
 ```
 
-The second parameter is optional.  If specified, whole [transaction objects](Ojbects#transaction-object) are included in the notifications. Otherwise, the transaction hashes are included. 
+The second parameter is optional.  If specified, whole [transaction objects](Objects#transaction-object) are included in the notifications. Otherwise, the transaction hashes are included. 
 
 Example result: 
 ```json
@@ -145,7 +145,7 @@ Example notification with the `{"includeTransactions": true}` parameter included
 
 #### Logs
 
-Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Objects#filter-ojbect) to receive notifications only for logs matching your filter.  
+Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Objects#filter-object) to receive notifications only for logs matching your filter.  
 
 Logs subscriptions have an filter object parameter with the following fields:
 
