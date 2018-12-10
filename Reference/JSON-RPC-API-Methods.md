@@ -98,7 +98,7 @@ Properties of the remote node object are:
 * `name` - Client name
 * `caps` - P2P message capabilities 
 * `network` - Addresses of local node and remote node
-* `port` - Port
+* `port` - Port on remote node on which P2P peer discovery is listening
 * `id` - Node public key. Excluding the `0x` prefix, the node public key is the ID in the enode URL `enode://<id ex 0x>@<host:port>`. 
 
 ##### Request
@@ -115,18 +115,22 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"admin_peers","params":[],"id":1}
   "id" : 1,
   "result" : [ 
     {
-      "version" : "0x5",
-      "name" : "Geth/v1.8.20-unstable-92639b67/linux-amd64/go1.11.1",
-      "caps" : [
-        "eth/62", 
-        "eth/63"
-        ],
-      "network" : {
-        "localAddress" : "192.168.1.229:51279",
-        "remoteAddress" : "52.3.158.184:30303"
+      "version": "0x5",
+      "name": "Parity-Ethereum/v2.3.0-nightly-1c2e121-20181116/x86_64-linux-gnu/rustc1.30.0",
+      "caps": [
+         "eth/62",
+         "eth/63",
+         "par/1",
+         "par/2",
+         "par/3",
+         "pip/1"
+      ],
+      "network": {
+         "localAddress": "192.168.1.229:50115",
+         "remoteAddress": "168.61.153.255:40303"
       },
-      "port" : "0x0",
-      "id" : "0x343149e4feefa15d882d9fe4ac7d88f885bd05ebb735e547f12e12080a9fa07c8014ca6fd7f373123488102fe5e34111f8509cf0b7de3f5b44339c9f25e87cb8"
+      "port": "0x9d6f",
+      "id": "0xea26ccaf0867771ba1fec32b3589c0169910cb4917017dba940efbef1d2515ce864f93a9abc846696ebad40c81de7c74d7b2b46794a71de8f95a0d019f494ff3"
     } 
   ]
 }
