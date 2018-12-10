@@ -83,7 +83,7 @@ ________________________________________
 ________________________________________
 #### admin_peers
 
-Returns networking information about connected remote nodes. 
+Returns networking information about connected nodes. 
 
 ##### Parameters
 
@@ -346,7 +346,7 @@ ________________________________________
 
 Returns the [chain ID](NetworkID-And-ChainID).
 
-> **Note** This method is only available from v0.8.2 or when you [build from source](Installation). 
+> **Note** This method is only available from v0.8.2. 
 
 ##### Parameters
 
@@ -1648,7 +1648,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"clique_proposals","params":[], "
 ________________________________________
 #### debug_metrics
 
->**Note** This method is only available only from v0.8.3 or when [building from source](Installation).
+>**Note** This method is only available only from v0.8.3.
 
 Returns metrics providing information on the internal operation of Pantheon. 
 
