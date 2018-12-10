@@ -80,7 +80,7 @@ Returned by [debug_traceTransaction](JSON-RPC-API-Methods#debug_traceTransaction
 
 #### Structured Log Object
 
-Part of the [Trace object](#trace-object). 
+Log information returned as part of the [Trace object](#trace-object). 
 
 | Key   |   Type            |  Value  |  
 |------------|:-----------------:|------|
