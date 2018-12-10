@@ -145,7 +145,7 @@ Example notification with the `{"includeTransactions": true}` parameter included
 
 #### Logs
 
-Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Objects#filter-object) to receive notifications only for logs matching your filter.  
+Use the `logs` parameter with `eth_subscribe` to be notified of logs included in new blocks. You can specify a [filter object](Objects#filter-options-object) to receive notifications only for logs matching your filter.  
 
 Logs subscriptions have an filter object parameter with the following fields:
 
