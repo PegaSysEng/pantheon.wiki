@@ -96,9 +96,9 @@ None
 Properties of the remote node object are: 
 * `version` - P2P protocol version
 * `name` - Client name
-* `caps` - P2P message capabilities 
-* `network` - Addresses of local node and remote node
-* `port` - Port on remote node on which P2P peer discovery is listening
+* `caps` - List of Ethereum sub-protocol capabilities 
+* `network` - Addresses of the local node and remote node
+* `port` - Port on the remote node on which P2P peer discovery is listening
 * `id` - Node public key. Excluding the `0x` prefix, the node public key is the ID in the enode URL `enode://<id ex 0x>@<host:port>`. 
 
 ##### Request

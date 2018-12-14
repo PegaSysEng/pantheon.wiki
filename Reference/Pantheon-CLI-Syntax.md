@@ -77,11 +77,11 @@ miner-coinbase="0x0000000000000000000000000000000000000002"
 > **Note:** This option is only available from v0.8.3.  
 <br>
 
- <dt><code>--host-whitelist=&lt;hostname></code></dt>
+ <dt><code>--host-whitelist=&lt;hostname>[,&lt;hostname> ...] or * or all</code></dt>
 
 <dd>Comma-separated list of hostnames to allow access to the HTTP JSON-RPC API. Default is <code>localhost</code>. </dd>
 
-To allow all hostnames, use `*` or `all`. We don't recommend this for production code.
+To allow all hostnames, use `*` or `all`. We don't recommend allowing all hostnames for production code.
 
 > **Note:** This option is only available from v0.8.3. Earlier versions allow access by all hostnames. 
 <br>
