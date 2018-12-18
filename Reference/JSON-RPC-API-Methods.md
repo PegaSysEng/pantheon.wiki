@@ -1183,20 +1183,22 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionReceipt","para
 ________________________________________
 #### eth_newFilter
 
-Creates a topic filter with the specified options to notify (log) when the state changes. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a logs filter to log when the state changes. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
 `Object` - [Filter options object](Objects#filter-options-object). 
 
-**Note:** Topics are order-dependent. A transaction with a log containing topics `[A, B]` would be matched with the following topic filters:
-* [] - Match any topic
-* [A] - Match A in first position (and any topic thereafter)
-* [null, B] - Match any topic in first position AND B in second position (and any topic thereafter)
-* [A, B] - Match A in first position AND B in second position (and any topic thereafter)
-* [[A, B], [A, B]] - Match (A OR B) in first position AND (A OR B) in second position (and any topic thereafter)
+Topics are order-dependent. A transaction with a log containing topics `[A, B]` would be matched with the following topic filters:
+* `[]` - Match any topic
+* `[A]` - Match A in first position (and any topic thereafter)
+* `[null, B]` - Match any topic in first position AND B in second position (and any topic thereafter)
+* `[A, B]` - Match A in first position AND B in second position (and any topic thereafter)
+* `[[A, B], [A, B]]` - Match (A OR B) in first position AND (A OR B) in second position (and any topic thereafter)
 
-For example, params could be specified as follows:
+>**Note** `fromBlock` and `toBlock` in the filter options object both default to `latest`. To obtain logs using `eth_getFilterLogs`, ensure `fromBlock` and `toBlock` are set appropriately.  
+
+Example parameters:
 ```json
 params: [{
   "fromBlock": "earliest",
@@ -1208,43 +1210,28 @@ params: [{
 
 ##### Returns
 
-`result` : *QUANTITY* - Filter ID.
+*data* - Filter ID hash
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"topics":[]}],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"topics":[]}],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : "0x3"
-}
-```
-
-Invalid params error:
-
-```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"fromBlock": "earliest","toBlock": "latest","address": "0xDD37f65dB31c107F773E82a4F85C693058fEf7a9","topics": []}],"id":53}' 127.0.0.1:8545
-
-{
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "error" : {
-    "code" : -32602,
-    "message" : "Invalid params"
-  }
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x1ddf0c00989044e9b41cc0ae40272df3"
 }
 ```
 
 ________________________________________
 #### eth_newBlockFilter
 
-Creates a filter in the node that notifies when a new block arrives. To determine whether the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a filter to log when a new block arrives. To check if new blocks have arrived, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1252,23 +1239,21 @@ None
 
 ##### Returns
 
-`QUANTITY` - Hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+*data* - Filter ID hash
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newBlockFilter","params":[],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newBlockFilter","params":[],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
-Assuming you have previously called `eth_newBlockFilter` two times, it will assign a filter ID of 3:
-
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : "0x3"
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x9d78b6780f844228b96ecc65a320a825"
 }
 ```
 
@@ -1276,7 +1261,7 @@ Assuming you have previously called `eth_newBlockFilter` two times, it will assi
 ________________________________________
 #### eth_newPendingTransactionFilter
 
-Creates a filter in the node that notifies when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a filter to log when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1284,23 +1269,21 @@ None
 
 ##### Returns
 
-`QUANTITY` - Hexadecimal integer filter ID. Each time you call this method, it creates a new filter, and the index is incremented by 1.
+*data* - Filter ID hash
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newPendingTransactionFilter","params":[],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newPendingTransactionFilter","params":[],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
-Assuming you have previously called `eth_newBlockFilter` three times, it will assign a filter ID of 4:
-
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : "0x4"
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0x443d6a77c4964707a8554c92f7e4debd"
 }
 ```
 
@@ -1308,14 +1291,11 @@ Assuming you have previously called `eth_newBlockFilter` three times, it will as
 ________________________________________
 #### eth_uninstallFilter
 
-Uninstalls a filter with the specified ID. This method should always be called when notification is no longer needed. Note that filters time out when they are not requested with [eth_getFilterChanges](#eth_getfilterchanges) for a period of time.
-
-This method deletes filters of any type: block filters, pending transaction filters, and state (topic) filters.
-
+Uninstalls filter with the specified ID. Call this method when a filter is no longer required. Filters time out when they are not requested by [eth_getFilterChanges](#eth_getfilterchanges) for a period of time.
 
 ##### Parameters
 
-`QUANTITY` - Hexadecimal integer filter ID specifying the filter to be deleted.
+*data* - Filter ID hash
 
 ##### Returns
 
@@ -1323,79 +1303,131 @@ This method deletes filters of any type: block filters, pending transaction filt
 
 ##### Request
 
-The following request deletes the block filter with an ID of 0x4:
-
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_uninstallFilter","params":["0x4"],"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_uninstallFilter","params":["0x70355a0b574b437eaa19fe95adfedc0a"],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : true
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": true
 }
 ```
 
 ________________________________________
 #### eth_getFilterChanges
 
-Polls the specified filter and returns an array of logs that have occurred since the last poll.
+Polls the specified filter and returns an array of changes that have occurred since the last poll.
 
 ##### Parameters
 
-`QUANTITY` - Hexadecimal integer filter ID.
+*data* - Filter ID hash
 
 ##### Returns
 
-`result` : `Array of Object` - List of logs, or an empty array if nothing has changed since the last poll.
+`result` : `Array` - If nothing has changed since the last poll, an empty list. Otherwise:
 
-* For filters created with `eth_newBlockFilter`, returns 32-byte *DATA* block hashes; for example `["0x3454645634534..."]`.
+* For filters created with `eth_newBlockFilter`, returns block hashes. 
 
-* For filters created with `eth_newPendingTransactionFilter`, returns transaction hashes (32-byte *DATA*); for example `["0x6345343454645..."]`.
+* For filters created with `eth_newPendingTransactionFilter`, returns transaction hashes. 
 
 * For filters created with `eth_newFilter`, returns [log objects](Objects#log-object). 
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterChanges","params":["0xa"]:"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterChanges","params":["0xf8bf5598d9e04fbe84523d42640b9b0e"],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
 
-The following response indicates that nothing has changed since the last poll:
+Example result from a filter created with `eth_newBlockFilter`:
 
 ```json
 {
-  "jsonrpc" : "2.0",
-  "id" : 53,
-  "result" : [ ]
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        "0xda2bfe44bf85394f0d6aa702b5af89ae50ae22c0928c18b8903d9269abe17e0b",
+        "0x88cd3a37306db1306f01f7a0e5b25a9df52719ad2f87b0f88ee0e6753ed4a812",
+        "0x4d4c731fe129ff32b425e6060d433d3fde278b565bbd1fd624d5a804a34f8786"
+    ]
+}
+```
+Example result from a filter created with `eth_newPendingTransactionFilter`:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        "0x1e977049b6db09362da09491bee3949d9362080ce3f4fc19721196d508580d46",
+        "0xa3abc4b9a4e497fd58dc59cdff52e9bb5609136bcd499e760798aa92802769be"
+    ]
 }
 ```
 
+Example result from a filter created with `eth_newFilter`:
+
+```json
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "logIndex": "0x0",
+            "removed": false,
+            "blockNumber": "0x233",
+            "blockHash": "0xfc139f5e2edee9e9c888d8df9a2d2226133a9bd87c88ccbd9c930d3d4c9f9ef5",
+            "transactionHash": "0x66e7a140c8fa27fe98fde923defea7562c3ca2d6bb89798aabec65782c08f63d",
+            "transactionIndex": "0x0",
+            "address": "0x42699a7612a82f1d9c36148af9c77354759b210b",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000004",
+            "topics": [
+                "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3"
+            ]
+        },
+        {
+            "logIndex": "0x0",
+            "removed": false,
+            "blockNumber": "0x238",
+            "blockHash": "0x98b0ec0f9fea0018a644959accbe69cd046a8582e89402e1ab0ada91cad644ed",
+            "transactionHash": "0xdb17aa1c2ce609132f599155d384c0bc5334c988a6c368056d7e167e23eee058",
+            "transactionIndex": "0x0",
+            "address": "0x42699a7612a82f1d9c36148af9c77354759b210b",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000007",
+            "topics": [
+                "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3"
+            ]
+        }
+    ]
+}
+```
 
 ________________________________________
 #### eth_getFilterLogs
 
 Returns an array of logs matching the filter with the specified ID.
 
+>**Note** `eth_getFilterLogs` is only used for filters created with `eth_newFilter`. 
+>
+> You can use `eth_getLogs` to specify a filter object and get logs without without creating a filter.
+
 ##### Parameters
 
-`QUANTITY` - Integer representing the filter ID.
+*data* - Filter ID hash
 
 ##### Returns
 
-Same as [eth_getFilterChanges](#eth_getfilterchanges).
+`array` - [Log objects](Objects#log-object)
 
 ##### Request
 
-The following example requests logs for filter ID 0x16 (22 decimal):
-
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterLogs","params":["0x3"]"id":53}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterLogs","params":["0x5ace5de3985749b6a1b2b0d3f3e1fb69"],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -1407,22 +1439,30 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getFilterLogs","params":["0x
   "result" : [ {
     "logIndex" : "0x0",
     "removed" : false,
-    "blockNumber" : "0x14427",
-    "blockHash" : "0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a",
-    "transactionHash" : "0x7bf9876a9de3c0add38495e21a17b96c81b3f18e0990a4a3aecdf9f47fea0eed",
+    "blockNumber" : "0xb3",
+    "blockHash" : "0xe7cd776bfee2fad031d9cc1c463ef947654a031750b56fed3d5732bee9c61998",
+    "transactionHash" : "0xff36c03c0fba8ac4204e4b975a6632c862a3f08aa01b004f570cc59679ed4689",
     "transactionIndex" : "0x0",
-    "address" : "0xe8fe77d1576d0972d453b49bfaa84d716173d133",
-    "data" : "0x0000000000000000000000001046c9bdec0e634fbd7cf91afebd93cc854432b10000000000000000000000002101416eeaf73acb66d124f79efde9631662a83a0000000000000000000000006f72045702a34c473da863945221965c61528bd3",
-    "topics" : [ "0xc36800ebd6079fdafc3a7100d0d1172815751804a6d1b7eb365b85f6c9c80e61", "0x000000000000000000000000b344324aa2a82a6fda8459e40923e1fd65bfac36" ]
+    "address" : "0x2e1f232a9439c3d459fceca0beef13acc8259dd8",
+    "data" : "0x0000000000000000000000000000000000000000000000000000000000000003",
+    "topics" : [ "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3" ]
+  }, {
+    "logIndex" : "0x0",
+    "removed" : false,
+    "blockNumber" : "0xb6",
+    "blockHash" : "0x3f4cf35e7ed2667b0ef458cf9e0acd00269a4bc394bb78ee07733d7d7dc87afc",
+    "transactionHash" : "0x117a31d0dbcd3e2b9180c40aca476586a648bc400aa2f6039afdd0feab474399",
+    "transactionIndex" : "0x0",
+    "address" : "0x2e1f232a9439c3d459fceca0beef13acc8259dd8",
+    "data" : "0x0000000000000000000000000000000000000000000000000000000000000005",
+    "topics" : [ "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3" ]
   } ]
 }
 ```
-
-
 ________________________________________
 #### eth_getLogs
 
-Returns an array of all logs matching a specified filter object.
+Returns an array of logs matching the specified filter object.
 
 ##### Parameters
 
@@ -1430,16 +1470,14 @@ Returns an array of all logs matching a specified filter object.
 
 ##### Returns
 
-Same as [eth_getFilterChanges](#eth_getfilterchanges).
+`array` - [Log objects](Objects#log-object)
 
 ##### Request
 
-The request above returns the logs for the 82893 block on the Ropsten testnet. You can also view this [block](https://ropsten.etherscan.io/block/82983) on Etherscan. 
-
-**Note:** You must be synchronized to at least the requested block for the request to return the logs.
+The following request returns all logs for the contract at address `0x2e1f232a9439c3d459fceca0beef13acc8259dd8`. 
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"blockhash":"0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a"}], "id":1}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"fromBlock":"earliest", "toBlock":"latest", "address": "0x2e1f232a9439c3d459fceca0beef13acc8259dd8", "topics":[]}], "id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -1451,13 +1489,23 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getLogs","params":[{"blockha
   "result" : [ {
     "logIndex" : "0x0",
     "removed" : false,
-    "blockNumber" : "0x14427",
-    "blockHash" : "0x677bf4b962464e6dfd548d6a30b6c703dd78c7cc3602825a7013a6e90a001d2a",
-    "transactionHash" : "0x7bf9876a9de3c0add38495e21a17b96c81b3f18e0990a4a3aecdf9f47fea0eed",
+    "blockNumber" : "0xb3",
+    "blockHash" : "0xe7cd776bfee2fad031d9cc1c463ef947654a031750b56fed3d5732bee9c61998",
+    "transactionHash" : "0xff36c03c0fba8ac4204e4b975a6632c862a3f08aa01b004f570cc59679ed4689",
     "transactionIndex" : "0x0",
-    "address" : "0xe8fe77d1576d0972d453b49bfaa84d716173d133",
-    "data" : "0x0000000000000000000000001046c9bdec0e634fbd7cf91afebd93cc854432b10000000000000000000000002101416eeaf73acb66d124f79efde9631662a83a0000000000000000000000006f72045702a34c473da863945221965c61528bd3",
-    "topics" : [ "0xc36800ebd6079fdafc3a7100d0d1172815751804a6d1b7eb365b85f6c9c80e61", "0x000000000000000000000000b344324aa2a82a6fda8459e40923e1fd65bfac36" ]
+    "address" : "0x2e1f232a9439c3d459fceca0beef13acc8259dd8",
+    "data" : "0x0000000000000000000000000000000000000000000000000000000000000003",
+    "topics" : [ "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3" ]
+  }, {
+    "logIndex" : "0x0",
+    "removed" : false,
+    "blockNumber" : "0xb6",
+    "blockHash" : "0x3f4cf35e7ed2667b0ef458cf9e0acd00269a4bc394bb78ee07733d7d7dc87afc",
+    "transactionHash" : "0x117a31d0dbcd3e2b9180c40aca476586a648bc400aa2f6039afdd0feab474399",
+    "transactionIndex" : "0x0",
+    "address" : "0x2e1f232a9439c3d459fceca0beef13acc8259dd8",
+    "data" : "0x0000000000000000000000000000000000000000000000000000000000000005",
+    "topics" : [ "0x04474795f5b996ff80cb47c148d4c5ccdbe09ef27551820caa9c2f8ed149cce3" ]
   } ]
 }
 ```
