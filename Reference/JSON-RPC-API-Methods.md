@@ -1183,11 +1183,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getTransactionReceipt","para
 ________________________________________
 #### eth_newFilter
 
-Creates a logs filter to log when the state changes. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a logs filter to log state changes. To poll for state changes, use [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
-`Object` - [Filter options object](Objects#filter-options-object). 
+`object` - [Filter options object](Objects#filter-options-object) 
 
 Topics are order-dependent. A transaction with a log containing topics `[A, B]` would be matched with the following topic filters:
 * `[]` - Match any topic
@@ -1196,26 +1196,16 @@ Topics are order-dependent. A transaction with a log containing topics `[A, B]` 
 * `[A, B]` - Match A in first position AND B in second position (and any topic thereafter)
 * `[[A, B], [A, B]]` - Match (A OR B) in first position AND (A OR B) in second position (and any topic thereafter)
 
->**Note** `fromBlock` and `toBlock` in the filter options object both default to `latest`. To obtain logs using `eth_getFilterLogs`, ensure `fromBlock` and `toBlock` are set appropriately.  
-
-Example parameters:
-```json
-params: [{
-  "fromBlock": "earliest",
-  "toBlock": "0x4",
-  "address": "0xc94770007dda54cF92009BFF0dE90c06F603a09f",
-  "topics": ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", null, ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x0000000000000000000000000aff3454fce5edbc8cca8697c15331677e6ebccc"]]
-}]
-```
+>**Note** `fromBlock` and `toBlock` in the filter options object default to `latest`. To obtain logs using `eth_getFilterLogs`, set `fromBlock` and `toBlock` appropriately.  
 
 ##### Returns
 
-*data* - Filter ID hash
+`data` - Filter ID hash
 
 ##### Request
 
 ```json
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"topics":[]}],"id":1}' <JSON-RPC-endpoint:port>
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"fromBlock":"earliest", "toBlock":"latest", "topics":[]}],"id":1}' <JSON-RPC-endpoint:port>
 ```
 
 ##### Result
@@ -1231,7 +1221,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newFilter","params":[{"topic
 ________________________________________
 #### eth_newBlockFilter
 
-Creates a filter to log when a new block arrives. To check if new blocks have arrived, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a filter to log when a new block arrives. To poll for new blocks, use [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1239,7 +1229,7 @@ None
 
 ##### Returns
 
-*data* - Filter ID hash
+`data` - Filter ID hash
 
 ##### Request
 
@@ -1261,7 +1251,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newBlockFilter","params":[],
 ________________________________________
 #### eth_newPendingTransactionFilter
 
-Creates a filter to log when new pending transactions arrive. To check if the state has changed, call [eth_getFilterChanges](#eth_getfilterchanges).
+Creates a filter to log when new pending transactions arrive. To poll for new pending transactions, use [eth_getFilterChanges](#eth_getfilterchanges).
 
 ##### Parameters
 
@@ -1291,11 +1281,13 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_newPendingTransactionFilter"
 ________________________________________
 #### eth_uninstallFilter
 
-Uninstalls filter with the specified ID. Call this method when a filter is no longer required. Filters time out when they are not requested by [eth_getFilterChanges](#eth_getfilterchanges) for a period of time.
+Uninstalls the filter with the specified ID. When a filter is no longer required, call this method. 
+
+Filters time out when they are not requested by [eth_getFilterChanges](#eth_getfilterchanges) for a period of time.
 
 ##### Parameters
 
-*data* - Filter ID hash
+`data` - Filter ID hash
 
 ##### Returns
 
@@ -1324,11 +1316,11 @@ Polls the specified filter and returns an array of changes that have occurred si
 
 ##### Parameters
 
-*data* - Filter ID hash
+`data` - Filter ID hash
 
 ##### Returns
 
-`result` : `Array` - If nothing has changed since the last poll, an empty list. Otherwise:
+`result` : `array` - If nothing has changed since the last poll, an empty list. Otherwise:
 
 * For filters created with `eth_newBlockFilter`, returns block hashes. 
 
@@ -1410,7 +1402,7 @@ Example result from a filter created with `eth_newFilter`:
 ________________________________________
 #### eth_getFilterLogs
 
-Returns an array of logs matching the filter with the specified ID.
+Returns an array of logs for the specified filter.
 
 >**Note** `eth_getFilterLogs` is only used for filters created with `eth_newFilter`. 
 >
@@ -1418,7 +1410,7 @@ Returns an array of logs matching the filter with the specified ID.
 
 ##### Parameters
 
-*data* - Filter ID hash
+`data` - Filter ID hash
 
 ##### Returns
 
